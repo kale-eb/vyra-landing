@@ -33,7 +33,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mb-12 text-[15px] text-[var(--foreground-subtle)]">
-          Effective Date: November 25, 2026
+          Effective Date: November 28, 2026
         </p>
 
         <div className="space-y-10 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
@@ -84,7 +84,7 @@ export default function PrivacyPage() {
                 We do not sell, rent, or trade your content, and we do not sell your
                 personal data for money. We never use your content to serve you
                 ads, and your videos, images, audio, and projects never go to our
-                advertising partners. Section 8 explains the limited app data they
+                advertising partners. Section 9 explains the limited app data they
                 do receive.
               </li>
               <li>
@@ -200,7 +200,7 @@ export default function PrivacyPage() {
               <li>Send important service updates</li>
               <li>
                 Measure whether our ads work and reach more people who may want
-                Vyra (see section 8)
+                Vyra (see section 9)
               </li>
             </ul>
           </section>
@@ -217,6 +217,12 @@ export default function PrivacyPage() {
               to train their own models or for any unrelated purpose.
             </p>
             <ul className="list-disc space-y-1 pl-6">
+              <li>
+                <span className="font-medium text-[var(--foreground)]">
+                  AI assistant:
+                </span>{" "}
+                OpenAI
+              </li>
               <li>
                 <span className="font-medium text-[var(--foreground)]">
                   AI video understanding &amp; scripting:
@@ -376,7 +382,150 @@ export default function PrivacyPage() {
           {/* 8 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              8. Advertising &amp; Attribution
+              8. Connected TikTok Accounts
+            </h2>
+            <p className="mb-3">
+              You can connect a TikTok account in Account &rarr; Add social media
+              account, or from the card the assistant shows when you ask it to
+              post to TikTok. You can connect more than one. Vyra only reads and
+              acts on the accounts you connect, and only for you.
+            </p>
+            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+              What we access
+            </h3>
+            <ul className="list-disc space-y-1 pl-6">
+              <li>Your profile: your TikTok account ID for Vyra, username, display name, profile picture, and which permissions you allowed. Your access tokens are stored encrypted. TikTok also sends your bio and whether your account is verified. We don&apos;t keep or use them.</li>
+              <li>Your account&apos;s numbers: followers, following, likes and video count.</li>
+              <li>Your public videos: the newest 100, with their caption, title, date, length, views, likes, comments, shares and link. TikTok doesn&apos;t give Vyra the video files, and we don&apos;t download them.</li>
+              <li>Before each post, what TikTok lets your account post right now: who can watch, whether comments, Duet and Stitch are allowed, and the longest video allowed.</li>
+              <li>The posts and drafts Vyra sends for you: whether each is a post or a draft, which video and project it came from, whether it went through (and TikTok&apos;s reason if it didn&apos;t), and its TikTok ID and link once TikTok gives them. For a post, also its caption, who can watch it, your comment, Duet and Stitch settings, and your content disclosure choices.</li>
+            </ul>
+            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+              How we get it
+            </h3>
+            <ul className="list-disc space-y-1 pl-6">
+              <li>When you connect, TikTok sends your profile.</li>
+              <li>After that, Vyra reads your numbers and public videos from TikTok only when you or the assistant ask about your TikTok.</li>
+              <li>Before each post, Vyra asks TikTok what your account can post right now.</li>
+            </ul>
+            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+              How we use it
+            </h3>
+            <ul className="list-disc space-y-1 pl-6">
+              <li>To post a finished video to your TikTok, only when you tap Post on Vyra&apos;s Post to TikTok screen, with the caption and settings you chose there. The assistant can suggest a caption, but it can&apos;t post.</li>
+              <li>To send a finished video to your TikTok inbox as a draft, only when you tap Send to TikTok drafts or ask the assistant for a draft. A draft isn&apos;t posted: you add the caption and settings and post it inside TikTok.</li>
+              <li>To show which TikTok account you&apos;re posting to, and whether each post or draft went through.</li>
+              <li>So the assistant can tell you how your TikTok videos and account are doing and answer questions about them. When a TikTok looks like the same video as one of your Instagram posts (similar caption, date and length), the assistant can watch the Instagram copy, since TikTok gives no video file.</li>
+              <li>While the assistant works on your request, the AI provider that runs it (section 5) processes this data on our behalf.</li>
+            </ul>
+            <p className="mt-3">
+              <span className="font-medium text-[var(--foreground)]">
+                TikTok data is never used for advertising, never sold, and never
+                used to train AI models.
+              </span>
+            </p>
+            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+              How long we keep it
+            </h3>
+            <ul className="list-disc space-y-1 pl-6">
+              <li>Your profile, permissions and tokens: while the account is connected.</li>
+              <li>Your public videos and their numbers: not stored. Vyra reads them from TikTok when it needs them and keeps them in memory for up to 10 minutes.</li>
+              <li>Your account&apos;s numbers: one entry for each day the assistant reads them, kept while you&apos;re connected so it can see how they change.</li>
+              <li>Tables the assistant saves while working with your TikTok data: until you delete them or disconnect your last TikTok account.</li>
+              <li>The record of each post and draft Vyra sent for you: kept with your Vyra account, so you and the assistant can see what was sent. It stays after you disconnect, until you delete your Vyra account or ask us to delete it.</li>
+            </ul>
+            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+              Comments and insights (TikTok&apos;s business features)
+            </h3>
+            <p className="mb-3">
+              These need TikTok&apos;s approval and aren&apos;t on yet. Once they
+              are, TikTok asks you on a second screen when you connect. This part
+              applies only if you allow them there.
+            </p>
+            <ul className="list-disc space-y-1 pl-6">
+              <li>
+                <span className="font-medium text-[var(--foreground)]">
+                  What we access:
+                </span>{" "}
+                Comments on your public posts (their text, the commenter&apos;s
+                username and display name, time, likes and replies, and whether
+                they&apos;re hidden); insights on your public posts (reach, saves,
+                watch time, how many watched to the end, how long viewers kept
+                watching, where views came from, new followers, profile views and
+                top countries); and your account&apos;s daily views, unique viewers,
+                profile views, likes, comments, shares, followers gained and lost,
+                and the age, gender, country and city breakdown of your followers.
+                Also whether your account is a business account, and a second set
+                of access tokens, stored encrypted. TikTok gives insights as
+                totals; we don&apos;t receive who viewed or followed you.
+              </li>
+              <li>
+                <span className="font-medium text-[var(--foreground)]">
+                  How we get it:
+                </span>{" "}
+                TikTok sends Vyra new comments on your posts as they arrive. Vyra
+                reads insights, and recent comments on your newest posts, when you
+                or the assistant ask about them.
+              </li>
+              <li>
+                <span className="font-medium text-[var(--foreground)]">
+                  How we use it:
+                </span>{" "}
+                So the assistant can tell you how your posts and audience are
+                doing and answer questions about your comments. To reply to, hide,
+                unhide or delete comments, or comment on your posts, only after you
+                say yes to that exact action. Vyra can delete only your own
+                comments. To run reply rules you set up with the assistant (for
+                example, a public reply to people who comment a word). A rule that
+                replies runs only after you approve exactly what it sends, and
+                waits for your approval again if that changes. Vyra doesn&apos;t
+                send TikTok direct messages.
+              </li>
+              <li>
+                <span className="font-medium text-[var(--foreground)]">
+                  How long we keep it:
+                </span>{" "}
+                While you&apos;re connected, we keep the comments (updated as
+                TikTok sends changes), one entry of your account&apos;s insights
+                for each day, your reply rules, a record of each reply or action
+                Vyra took (the comment, the text, and whether it went through),
+                and what each rule did for each comment. Insights on your posts and your follower
+                breakdown are not stored: Vyra reads them when it needs them and
+                keeps them in memory for up to 10 minutes.
+              </li>
+            </ul>
+            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+              Deleting it
+            </h3>
+            <p>
+              Disconnect in Account &rarr; TikTok, or remove Vyra in TikTok&apos;s
+              settings. Either way we delete your tokens, your profile details and
+              your daily numbers, and, if you allowed the business features, the
+              insights, reply rules and records of what Vyra did. When it&apos;s
+              your last TikTok account, we also delete the tables the assistant
+              saved. Comments on your posts are deleted once no Vyra account has
+              that TikTok account connected. When you disconnect in Vyra, we also
+              ask TikTok to end Vyra&apos;s access. If you turn off only the
+              business features in TikTok, Vyra can no longer read them, and what
+              it kept from them is deleted when you disconnect the account. The
+              record of posts and drafts Vyra sent stays with your Vyra account
+              until you delete your account or email us. Videos you posted, and
+              replies Vyra posted for you, stay on TikTok until you delete them
+              there. What you and the assistant said in chat stays in your chat
+              history like any other message, until you delete it or your
+              account. Deleting your Vyra account deletes all of the above (see
+              Data Retention). For anything else, email{" "}
+              <a href="mailto:caleb@usevyra.com" className="underline">
+                caleb@usevyra.com
+              </a>
+              .
+            </p>
+          </section>
+
+          {/* 9 */}
+          <section>
+            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+              9. Advertising &amp; Attribution
             </h2>
             <p className="mb-3">
               We advertise Vyra, and on our iPhone app we use these partners to see
@@ -419,8 +568,8 @@ export default function PrivacyPage() {
               section 3, your partner-specific anonymous ID, and an account
               identifier. They use it under their own policies as well as for us.
               They never receive your videos, images, audio, projects, or chat
-              messages, and data from a connected Instagram account is never used
-              for advertising. We will update this list before adding another
+              messages, and data from a connected Instagram or TikTok account is
+              never used for advertising. We will update this list before adding another
               advertising partner.
             </p>
             <p className="mb-3">
@@ -435,10 +584,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 9 */}
+          {/* 10 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              9. Data Sharing
+              10. Data Sharing
             </h2>
             <p className="mb-3">
               We do not sell your content, and we do not sell your personal
@@ -450,7 +599,7 @@ export default function PrivacyPage() {
                 to operate Vyra
               </li>
               <li>
-                With the advertising and measurement partners in section 8, as
+                With the advertising and measurement partners in section 9, as
                 described there
               </li>
               <li>
@@ -475,10 +624,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 10 */}
+          {/* 11 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              10. Data Security
+              11. Data Security
             </h2>
             <p>
               We implement strong, layered security measures, including encryption
@@ -490,10 +639,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 11 */}
+          {/* 12 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              11. International Data Transfers
+              12. International Data Transfers
             </h2>
             <p>
               Vyra is operated from the United States, and our infrastructure and
@@ -506,10 +655,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 12 */}
+          {/* 13 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              12. Cookies &amp; Local Storage
+              13. Cookies &amp; Local Storage
             </h2>
             <p>
               We use cookies and browser storage to maintain your login session
@@ -518,10 +667,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 13 */}
+          {/* 14 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              13. Data Retention
+              14. Data Retention
             </h2>
             <p>
               We retain your content and account data while your account is
@@ -540,10 +689,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 14 */}
+          {/* 15 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              14. Your Rights
+              15. Your Rights
             </h2>
             <p className="mb-2">
               Depending on where you live, you may have the right to:
@@ -563,7 +712,7 @@ export default function PrivacyPage() {
               - including the right to know, delete, and opt out of the
               &quot;sale&quot; or &quot;sharing&quot; of personal information.
               We do not sell personal information for money, but the advertising
-              activity in section 8 may count as &quot;sharing,&quot; or in some
+              activity in section 9 may count as &quot;sharing,&quot; or in some
               cases a &quot;sale,&quot; under California and similar state laws. To
               exercise any of these rights, including opting out of that activity,
               contact us at{" "}
@@ -577,10 +726,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 15 */}
+          {/* 16 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              15. Children&apos;s Privacy
+              16. Children&apos;s Privacy
             </h2>
             <p>
               Vyra is not intended for users under 13 (or the minimum age of
@@ -590,10 +739,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 16 */}
+          {/* 17 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              16. Changes to This Policy
+              17. Changes to This Policy
             </h2>
             <p>
               We may update this policy at any time, and will update the effective
@@ -606,10 +755,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 17 */}
+          {/* 18 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              17. Contact Us
+              18. Contact Us
             </h2>
             <p>Questions about this Privacy Policy? Contact us at:</p>
             <p className="mt-2">
