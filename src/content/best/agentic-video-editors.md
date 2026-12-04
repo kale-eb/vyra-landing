@@ -65,6 +65,7 @@ No. A generator makes new footage from a prompt. An agentic editor edits the foo
 
 ## Related
 
+- /agentic-video-editor
 - /answers/what-is-an-agentic-video-editor
 - /best/mcp-servers-for-video-editing
 - /answers/can-claude-edit-videos

@@ -100,4 +100,5 @@ Same server, same tools. Claude Code registers it with `claude mcp add --transpo
 - /mcp
 - /docs/mcp
 - /claude
+- /agentic-video-editor
 - /formats/app-walkthrough

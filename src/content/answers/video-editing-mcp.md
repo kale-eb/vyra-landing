@@ -55,6 +55,7 @@ The protocol is free and open. Vyra's MCP plans start at $24 a month, and you ke
 No. It started in developer tools, but connectors in Claude and ChatGPT are now a normal feature. It takes a few clicks and no terminal.
 
 ## Related
+- [Vyra's MCP server for Claude, ChatGPT and Cursor](/mcp)
 - [Best MCP servers for video editing, ranked](/best/mcp-servers-for-video-editing)
 - [Can Claude edit videos?](/answers/can-claude-edit-videos)
 - [Can ChatGPT edit videos?](/answers/can-chatgpt-edit-videos)

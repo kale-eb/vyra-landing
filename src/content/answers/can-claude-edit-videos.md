@@ -56,6 +56,7 @@ No. Generators like Runway and Sora create synthetic footage from a prompt. Clau
 Vyra has a 3-day free trial. MCP plans start at $24/month; see [pricing](/pricing).
 
 ## Related
+- [Claude video editor, setup and prompts](/claude)
 - [Vyra for Claude users](/for/claude-users)
 - [Set up the MCP connection](/docs/mcp)
 - [What is an agentic video editor?](/answers/what-is-an-agentic-video-editor)

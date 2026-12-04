@@ -1,7 +1,7 @@
 ---
-title: "Edit your own video footage with Claude over MCP"
-description: Connect Vyra to Claude Desktop, Claude Code, or claude.ai over MCP. Claude sees your clips, cuts the timeline, and exports.
-updated: '2026-11-14'
+title: "Claude video editor for your own footage"
+description: Edit videos with Claude by connecting Vyra to Claude Desktop, Claude Code, or claude.ai over MCP. Claude sees your clips, cuts the timeline, and exports.
+updated: '2026-12-04'
 category: product
 example: https://www.instagram.com/reel/DZumPohtfW8/
 reels:
@@ -13,7 +13,22 @@ newsletter:
 
 **Claude can edit your videos once you connect it to Vyra over MCP. It reads your transcripts and scene descriptions, builds the timeline, adds captions and graphics, and exports, from the Claude chat you already use. Works in Claude Desktop, Claude Code, and claude.ai.**
 
-Claude on its own can't open a video file. Vyra gives it an editor to work in. We shipped the connector in May 2026.
+Claude on its own can't open a video file. Vyra gives it a video editor to work in. We shipped the connector in May 2026.
+
+## Can Claude edit videos?
+
+Yes, when it is connected to a video editor. Claude alone can plan an edit and write the script, and it has no timeline and no way to export. With Vyra connected, it makes the cuts itself.
+
+| | Claude alone | Claude with Vyra |
+| --- | --- | --- |
+| Knows what is in your footage | No | Yes, every clip is transcribed and described on upload |
+| Cuts and trims clips | No | Yes, on a multi-track timeline |
+| Captions | Script text only | Styled, word-timed captions on the video |
+| Music | Suggestions only | Adds a track and cuts to the beat |
+| Motion graphics | Descriptions only | Builds and places them |
+| Exports a finished video | No | Yes, up to 4K |
+
+The longer answer is in [can Claude edit videos](/answers/can-claude-edit-videos).
 
 ## How it works
 
@@ -93,6 +108,8 @@ No. MCP plans are for people bringing their own Claude. Vyra AI plans include a 
 
 ## Related
 
+- /answers/can-claude-edit-videos
+- /agentic-video-editor
 - /answers/video-editors-that-integrate-with-llms
 - /for/developers
 - /mcp

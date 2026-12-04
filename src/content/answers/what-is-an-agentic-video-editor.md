@@ -18,7 +18,7 @@ category: answers
 
 | Tool | What's agentic about it | Where it stops |
 | --- | --- | --- |
-| **Vyra** | Built-in AI chat edits your real footage end to end; also drivable from Claude, ChatGPT, or Cursor over MCP; full timeline underneath | Web editor; no native mobile timeline yet |
+| **Vyra** | Built-in AI chat edits your real footage end to end; also drivable from Claude, ChatGPT, or Cursor over MCP; full timeline underneath | Edits footage you upload; it doesn't generate clips |
 | **Descript** | Text-based editing plus an assistant; Claude/ChatGPT integration for some actions | Editing model is transcript-first; strongest for talking content |
 | **invideo** | Markets itself as "the agentic video editor"; prompt-driven generation and edits | Leans toward generated and stock footage over your own |
 | **Opus Clip** | Agent-style clipping of long footage into shorts; Claude MCP setup for clipping | Clipping-only; not a general editor |
@@ -54,6 +54,7 @@ They replace the mechanical 95 percent, like review, rough cut, captions, and sy
 Model Context Protocol is the open standard that lets assistants like Claude and ChatGPT control external tools. It's how an AI you already use becomes the agent inside a video editor. Setup is in [the MCP docs](/docs/mcp).
 
 ## Related
+- [Vyra, an agentic video editor for your own footage](/agentic-video-editor)
 - [Best agentic video editors in 2026, ranked](/best/agentic-video-editors)
 - [Can Claude edit videos?](/answers/can-claude-edit-videos)
 - [Conversational editing vs traditional editing](/answers/conversational-editing-vs-traditional-editing)

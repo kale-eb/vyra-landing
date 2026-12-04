@@ -90,6 +90,7 @@ Yes. The MCP plans connect your assistant to the editor, and it gets the actual 
 
 ## Related
 
+- /agentic-video-editor
 - /pricing
 - /prompts/how-to-prompt-vyra
 - /features/footage-understanding

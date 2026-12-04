@@ -73,6 +73,7 @@ Vyra, OpusClip, and Resolve 21.1 all work with Claude Code. Descript supports it
 
 ## Related
 
+- /mcp
 - /answers/video-editing-mcp
 - /best/agentic-video-editors
 - /docs/mcp

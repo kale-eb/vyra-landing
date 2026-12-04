@@ -56,6 +56,7 @@ Yes. Claude, ChatGPT, and Cursor over MCP, or the built-in agent.
 ## Related
 
 - /ai-video-editor
+- /agentic-video-editor
 - /prompts/how-to-prompt-vyra
 - /features/footage-understanding
 - /how-to/cut-a-talking-head

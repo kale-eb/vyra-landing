@@ -4,6 +4,7 @@ const footerLinks = {
   product: [
     { label: "AI video editor", href: "/ai-video-editor" },
     { label: "Video editor", href: "/video-editor" },
+    { label: "Agentic video editor", href: "/agentic-video-editor" },
     { label: "iPhone app", href: "/ai-video-editor-app" },
     { label: "Online editor", href: "/ai-video-editor-online" },
     { label: "Free AI video editor", href: "/free-ai-video-editor" },

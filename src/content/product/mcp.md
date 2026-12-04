@@ -222,6 +222,8 @@ No. Describe the result. The full catalog is available through the standard MCP 
 
 ## Related
 
+- /answers/video-editing-mcp
+- /agentic-video-editor
 - /answers/video-editors-that-integrate-with-llms
 - /claude
 - /cursor
