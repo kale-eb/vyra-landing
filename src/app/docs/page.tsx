@@ -122,6 +122,25 @@ export default function DocsPage() {
           ))}
         </div>
 
+        <section className="mt-12">
+          <h2 className="mb-4 text-xl font-semibold text-[var(--foreground)]">Finish your edit</h2>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {[
+              ["/features/ai-captions", "Choose and correct captions", "Pick the audio source, word grouping and style, then fix the words that need it."],
+              ["/how-to/review-ai-video-edit-with-claude", "Review an edit with Claude", "Check the timeline and selected frames, then watch the finished file with sound."],
+              ["/answers/reference-video-vs-template-in-vyra", "Choose a reference or template", "Decide which parts of an example you want to follow before starting the edit."],
+              ["/tools/beat-sync-video-editor", "Cut your clips to music", "Describe the cut rhythm and where it changes, then listen back to the draft."],
+            ].map(([href, title, description]) => (
+              <li key={href}>
+                <Link href={href} className="block h-full rounded-xl border border-[var(--surface-border)] bg-white p-5 hover:border-[var(--surface-border-hover)]">
+                  <h3 className="font-semibold text-[var(--foreground)]">{title}</h3>
+                  <p className="mt-2 text-[13px] leading-relaxed text-[var(--foreground-muted)]">{description}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <div className="mt-16 border-t border-[var(--surface-border)] pt-8">
           <Link
             href="/"

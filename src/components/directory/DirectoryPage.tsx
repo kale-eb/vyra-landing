@@ -7,7 +7,8 @@ import WebSignupButton from "@/components/WebSignupButton";
 import ReelStrip from "./ReelStrip";
 import NewsletterCards from "./NewsletterCards";
 import MobileFaq from "./MobileFaq";
-import { reelEmbedUrl, reelUrl, resolveReels } from "@/lib/reels";
+import { displayedReels, reelUrl } from "@/lib/reels";
+import { videoJsonLd } from "@/lib/video-metadata";
 import { getNewsletterPosts } from "@/lib/newsletter";
 import { childLinks } from "@/lib/pseo/links";
 import {
@@ -138,45 +139,23 @@ function buildJsonLd(entry: Entry) {
     });
   }
 
-  for (const r of resolveReels(entry.reels)) {
-    graph.push({
-      "@context": "https://schema.org",
-      "@type": "VideoObject",
+  for (const r of displayedReels(entry.reels)) {
+    const video = videoJsonLd(reelUrl(r.id), {
       name: r.title,
       description: `${r.title}. A real Instagram reel by Sulan Zhang (@sulansart), used as an example on "${entry.title}".`,
-      thumbnailUrl: `${SITE_URL}/og-image.png`,
-      uploadDate: r.date,
-      embedUrl: reelEmbedUrl(r.id),
-      url: reelUrl(r.id),
-      author: AUTHOR,
-      interactionStatistic: {
-        "@type": "InteractionCounter",
-        interactionType: "https://schema.org/WatchAction",
-        userInteractionCount: viewsToNumber(r.views),
-      },
     });
+    if (video) graph.push(video);
   }
 
   if (entry.video) {
-    graph.push({
-      "@context": "https://schema.org",
-      "@type": "VideoObject",
+    const video = videoJsonLd(new URL(entry.video, SITE_URL).href, {
       name: entry.title,
       description: entry.description,
-      thumbnailUrl: `${SITE_URL}/og-image.png`,
-      uploadDate: entry.updated,
-      contentUrl: entry.video,
     });
+    if (video) graph.push(video);
   }
 
   return graph;
-}
-
-function viewsToNumber(v: string): number {
-  const m = v.match(/^([\d.]+)([KM]?)$/i);
-  if (!m) return 0;
-  const n = parseFloat(m[1]);
-  return Math.round(m[2].toUpperCase() === "M" ? n * 1e6 : m[2].toUpperCase() === "K" ? n * 1e3 : n);
 }
 
 /** Show the complete opening answer before any optional media or supporting facts. */
@@ -215,7 +194,7 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
     .filter((r): r is NonNullable<typeof r> => !!r)
     .slice(0, 6);
   const jsonLd = buildJsonLd(entry);
-  const reels = resolveReels(entry.reels).slice(0, 3);
+  const reels = displayedReels(entry.reels);
   const newsletterPosts = entry.newsletter.length
     ? getNewsletterPosts().filter((p) => entry.newsletter.includes(p.slug)).slice(0, 2)
     : [];

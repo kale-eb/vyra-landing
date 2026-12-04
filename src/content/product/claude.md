@@ -1,7 +1,7 @@
 ---
 title: "Edit your own video footage with Claude over MCP"
 description: Connect Vyra to Claude Desktop, Claude Code, or claude.ai over MCP. Claude sees your clips, cuts the timeline, and exports.
-updated: '2026-11-14'
+updated: '2026-12-04'
 category: product
 example: https://www.instagram.com/reel/DZumPohtfW8/
 reels:
@@ -29,6 +29,8 @@ Claude on its own can't open a video file. Vyra gives it an editor to work in. W
 4. Tell Claude what to make. Ask for a plan first if the footage is long.
 5. Claude uses the editing tools. Add, trim, split, captions, masks, motion graphics, effects, export.
 6. Check frames or read the timeline back, then fix one thing at a time.
+
+Before exporting, use the [Claude edit-review checklist](/how-to/review-ai-video-edit-with-claude). It separates the clip order and text Claude can inspect from the motion and audio you need to watch and hear yourself.
 
 ## What you can ask for
 

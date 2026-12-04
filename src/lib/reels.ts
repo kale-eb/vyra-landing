@@ -20,3 +20,8 @@ export function reelEmbedUrl(id: string) {
 export function resolveReels(ids: string[]): Reel[] {
   return ids.map((id) => BY_ID.get(id)).filter((r): r is Reel => !!r);
 }
+
+/** Keep visible embeds, structured data and the video sitemap on the same selection. */
+export function displayedReels(ids: string[]): Reel[] {
+  return resolveReels(ids).slice(0, 3);
+}
