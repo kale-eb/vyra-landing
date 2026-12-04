@@ -1,7 +1,7 @@
 ---
-title: "Edit your own video footage with ChatGPT over MCP"
-description: Connect Vyra to ChatGPT over MCP. ChatGPT reads your transcript, cuts the timeline, adds captions, and exports, all from the chat.
-updated: '2026-11-14'
+title: "ChatGPT video editor for your own footage"
+description: Edit videos with ChatGPT by connecting it to Vyra over MCP. ChatGPT reads your transcript, cuts the timeline, adds captions, and exports, all from the chat.
+updated: '2026-12-04'
 category: product
 reels:
   - DajEylHSiz8
@@ -10,7 +10,21 @@ reels:
 
 **ChatGPT can edit your videos once you connect it to Vyra over MCP. It gets the editing tools, reads your transcripts and scene descriptions, and builds the timeline on Vyra's servers, with no browser tab to keep open. You use the ChatGPT plan you already pay for.**
 
-ChatGPT is good at planning and writing. It can't open a video file. Vyra is the editor it drives.
+ChatGPT is good at planning and writing. It has no timeline to cut on. Vyra is the video editor it drives.
+
+## Can ChatGPT edit videos?
+
+Yes, when it is connected to a video editor. ChatGPT alone can write a script or a shot list, and it has no timeline and no way to export a finished edit. With Vyra connected, it makes the cuts itself.
+
+| | ChatGPT alone | ChatGPT with Vyra |
+| --- | --- | --- |
+| Knows what is in your footage | Not reliably | Yes, every clip is transcribed and described on upload |
+| Cuts and trims clips | No | Yes, on a multi-track timeline |
+| Captions | Script text only | Styled, word-timed captions on the video |
+| Music | Suggestions only | Adds a track and cuts to the beat |
+| Exports a finished video | No | Yes, up to 4K |
+
+The longer answer, including when you want Sora instead, is in [can ChatGPT edit videos](/answers/can-chatgpt-edit-videos).
 
 ## How it works
 
@@ -89,6 +103,9 @@ Yes. Same project, same timeline.
 
 ## Related
 
+- /answers/can-chatgpt-edit-videos
+- /tutorials/connect-chatgpt
+- /agentic-video-editor
 - /mcp
 - /docs/mcp
 - /prompts/how-to-prompt-vyra

@@ -49,6 +49,7 @@ Those assistants live inside their own apps. The connector approach means the AI
 Vyra has a 3-day free trial; connector (MCP) plans start at $24/month on top of the ChatGPT subscription you already have. See [pricing](/pricing).
 
 ## Related
+- [ChatGPT video editor, setup and prompts](/chatgpt)
 - [How to connect ChatGPT to Vyra](/tutorials/connect-chatgpt)
 - [Vyra for ChatGPT users](/for/chatgpt-users)
 - [What is an agentic video editor?](/answers/what-is-an-agentic-video-editor)
