@@ -1,24 +1,30 @@
-import { reelEmbedUrl, resolveReels } from "@/lib/reels";
-import { SITE_URL, SECTION_KEYS, getEntries, type SectionKey } from "@/lib/content";
+import { displayedReels, reelUrl } from "@/lib/reels";
+import { MCP_SETUP_VIDEO_URL, VIDEO_METADATA_UPDATED_AT, videoMetadataFor } from "@/lib/video-metadata";
+import { SITE_URL, SECTION_KEYS, getEntries, type Entry, type SectionKey } from "@/lib/content";
 import { getBlogPosts } from "@/lib/blog";
 import reviews from "@/content/reviews.json";
 import { getNewsletterPosts } from "@/lib/newsletter";
 import { FAMILIES } from "@/lib/pseo";
 
-export type SitemapVideo = { title: string; description: string; contentLoc?: string; playerLoc?: string; thumbnail: string; uploadDate: string };
+export type SitemapVideo = { title: string; description: string; contentLoc?: string; playerLoc?: string; thumbnail: string; uploadDate?: string };
 export type SitemapUrl = { loc: string; lastmod: string; video?: SitemapVideo; videos?: SitemapVideo[] };
 
 const STATIC_LASTMOD = "2026-09-24";
+
+// These pages' rendered media markup changed, even if the article text did not.
+function entryLastmod(entry: Entry) {
+  return entry.video || entry.reels.length ? [entry.updated, VIDEO_METADATA_UPDATED_AT].sort().at(-1)! : entry.updated;
+}
 
 const CORE_STATIC: SitemapUrl[] = [
   { loc: "/", lastmod: STATIC_LASTMOD },
   { loc: "/pricing", lastmod: STATIC_LASTMOD },
   { loc: "/about", lastmod: STATIC_LASTMOD },
   ...((reviews as unknown[]).length ? [{ loc: "/reviews", lastmod: STATIC_LASTMOD }] : []),
-  { loc: "/docs", lastmod: "2026-05-26" },
+  { loc: "/docs", lastmod: "2026-12-04" },
   { loc: "/docs/guide", lastmod: "2026-05-26" },
   { loc: "/docs/first-project", lastmod: "2026-05-26" },
-  { loc: "/docs/mcp", lastmod: "2026-10-24" },
+  { loc: "/docs/mcp", lastmod: "2026-12-04" },
   { loc: "/docs/api", lastmod: "2026-11-25" },
   { loc: "/app-support", lastmod: STATIC_LASTMOD },
   { loc: "/delete-account", lastmod: STATIC_LASTMOD },
@@ -30,10 +36,10 @@ const CORE_STATIC: SitemapUrl[] = [
 /** Hub plus hand-written pages. Generated pages go in their family's sitemap (see familyUrls). */
 function sectionUrls(section: SectionKey): SitemapUrl[] {
   const entries = getEntries(section).filter((e) => !e.generated);
-  const latest = entries.reduce((m, e) => (e.updated > m ? e.updated : m), "2026-09-24");
+  const latest = entries.reduce((m, e) => (entryLastmod(e) > m ? entryLastmod(e) : m), "2026-09-24");
   return [
     { loc: `/${section}`, lastmod: latest },
-    ...entries.map((e) => ({ loc: e.url, lastmod: e.updated })),
+    ...entries.map((e) => ({ loc: e.url, lastmod: entryLastmod(e) })),
   ];
 }
 
@@ -43,7 +49,7 @@ function familyUrls(): Record<string, SitemapUrl[]> {
   for (const f of FAMILIES) {
     out[f.sitemap] = getEntries(f.section)
       .filter((e) => e.generated === f.key)
-      .map((e) => ({ loc: e.url, lastmod: e.updated }));
+      .map((e) => ({ loc: e.url, lastmod: entryLastmod(e) }));
   }
   return out;
 }
@@ -51,7 +57,7 @@ function familyUrls(): Record<string, SitemapUrl[]> {
 /** Child sitemap names and their URL lists. Only non-empty children are listed in the index. */
 export async function childSitemaps(): Promise<Record<string, SitemapUrl[]>> {
   const blogPosts = await getBlogPosts();
-  const product = getEntries("product").map((e) => ({ loc: e.url, lastmod: e.updated }));
+  const product = getEntries("product").map((e) => ({ loc: e.url, lastmod: entryLastmod(e) }));
   const out: Record<string, SitemapUrl[]> = {
     core: [...CORE_STATIC, ...product, ...sectionUrls("features"), ...sectionUrls("templates")],
     tools: sectionUrls("tools"),
@@ -83,20 +89,25 @@ export async function childSitemaps(): Promise<Record<string, SitemapUrl[]>> {
     .filter((e) => !e.generated && (e.video || e.reels.length))
     .map((e) => {
       const videos: SitemapVideo[] = [];
-      if (e.video) {
-        videos.push({ title: e.title, description: e.description, contentLoc: e.video, thumbnail: `${SITE_URL}/og-image.png`, uploadDate: e.updated });
+      const ownVideo = e.video ? videoMetadataFor(new URL(e.video, SITE_URL).href) : undefined;
+      if (ownVideo) {
+        videos.push({ title: e.title, description: e.description, playerLoc: ownVideo.embedUrl, thumbnail: ownVideo.thumbnailUrl, uploadDate: ownVideo.uploadDate });
       }
-      for (const r of resolveReels(e.reels)) {
+      for (const r of displayedReels(e.reels)) {
+        const metadata = videoMetadataFor(reelUrl(r.id));
+        if (!metadata) continue;
         videos.push({
           title: r.title,
           description: `${r.title}. Instagram reel by Sulan Zhang (@sulansart), example on ${e.title}.`,
-          playerLoc: reelEmbedUrl(r.id),
-          thumbnail: `${SITE_URL}/og-image.png`,
-          uploadDate: r.date,
+          playerLoc: metadata.embedUrl,
+          thumbnail: metadata.thumbnailUrl,
+          uploadDate: metadata.uploadDate,
         });
       }
-      return { loc: e.url, lastmod: e.updated, videos };
-    });
+      return { loc: e.url, lastmod: entryLastmod(e), videos };
+    }).filter((entry) => entry.videos.length > 0);
+  const setupVideo = videoMetadataFor(MCP_SETUP_VIDEO_URL);
+  if (setupVideo) video.push({ loc: "/docs/mcp", lastmod: "2026-12-04", videos: [{ title: "Vyra MCP server setup walkthrough", description: "Connect an AI client to Vyra and edit your footage through chat.", playerLoc: setupVideo.embedUrl, thumbnail: setupVideo.thumbnailUrl, uploadDate: setupVideo.uploadDate }] });
   if (video.length) out.video = video;
   return out;
 }
@@ -114,7 +125,7 @@ export function renderUrlset(urls: SitemapUrl[]): string {
       const v = list
         .map(
           (vid) =>
-            `\n    <video:video>\n      <video:thumbnail_loc>${esc(vid.thumbnail)}</video:thumbnail_loc>\n      <video:title>${esc(vid.title)}</video:title>\n      <video:description>${esc(vid.description)}</video:description>\n      ${vid.contentLoc ? `<video:content_loc>${esc(vid.contentLoc)}</video:content_loc>` : `<video:player_loc>${esc(vid.playerLoc!)}</video:player_loc>`}\n      <video:publication_date>${vid.uploadDate}</video:publication_date>\n      <video:family_friendly>yes</video:family_friendly>\n    </video:video>`,
+            `\n    <video:video>\n      <video:thumbnail_loc>${esc(vid.thumbnail)}</video:thumbnail_loc>\n      <video:title>${esc(vid.title)}</video:title>\n      <video:description>${esc(vid.description)}</video:description>\n      ${vid.contentLoc ? `<video:content_loc>${esc(vid.contentLoc)}</video:content_loc>` : `<video:player_loc>${esc(vid.playerLoc!)}</video:player_loc>`}${vid.uploadDate ? `\n      <video:publication_date>${esc(vid.uploadDate)}</video:publication_date>` : ""}\n      <video:family_friendly>yes</video:family_friendly>\n    </video:video>`,
         )
         .join("");
       return `  <url>\n    <loc>${esc(SITE_URL + u.loc)}</loc>\n    <lastmod>${u.lastmod}</lastmod>${v}\n  </url>`;

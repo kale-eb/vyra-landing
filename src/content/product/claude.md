@@ -45,6 +45,8 @@ The longer answer is in [can Claude edit videos](/answers/can-claude-edit-videos
 5. Claude uses the editing tools. Add, trim, split, captions, masks, motion graphics, effects, export.
 6. Check frames or read the timeline back, then fix one thing at a time.
 
+Before exporting, use the [Claude edit-review checklist](/how-to/review-ai-video-edit-with-claude). It separates the clip order and text Claude can inspect from the motion and audio you need to watch and hear yourself.
+
 ## What you can ask for
 
 | You say | Claude does in Vyra |
