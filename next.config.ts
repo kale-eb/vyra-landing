@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
       // The API launch link: usevyra.com/api opens the app's sign-up with the API path chosen. First, so the
       // bare domain gets it in one hop. Exact path only: /docs/api and anything under /api/ are untouched.
       { source: "/api", destination: "https://app.usevyra.com/signup?for=api", statusCode: 302 },
+      // In-app links: usevyra.com/app/<path> opens a page in the phone apps (announcement buttons, pushes). Opened in a
+      // browser (an app from before that page, a computer), the web app sends it on to the matching web page, or to the
+      // store where it has none (marketing app v2/src/pages/AppLinkRedirect.tsx; the list is
+      // v2/backend/config/appLinks.json). First, so the bare domain gets it in one hop; the query string is kept.
+      { source: "/app", destination: "https://app.usevyra.com/app", statusCode: 302 },
+      { source: "/app/:path*", destination: "https://app.usevyra.com/app/:path*", statusCode: 302 },
       // Canonical host is www. Make the bare-domain redirect permanent (308).
       {
         source: "/:path*",
