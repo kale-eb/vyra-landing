@@ -17,6 +17,8 @@ reels:
 
 The [Vyra MCP editing documentation](/docs/mcp) covers styled captions and editable text overlays.
 
+Before choosing a look, decide which audio to caption and how many words should stay together. The [AI captions feature guide](/features/ai-captions) explains those choices and how to revise the result.
+
 ## How it works
 
 1. Open the Captions panel.

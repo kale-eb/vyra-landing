@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ClientTabs } from "./client-tabs";
 import { SITE_URL } from "@/lib/content";
+import { MCP_SETUP_VIDEO_URL, videoJsonLd } from "@/lib/video-metadata";
+
+const setupVideo = videoJsonLd(MCP_SETUP_VIDEO_URL, {
+  name: "Vyra MCP server setup walkthrough",
+  description: "How to connect Claude Code, Codex, or any MCP-compatible agent to the Vyra video editor and start driving the timeline from chat.",
+});
 
 export const metadata: Metadata = {
   title: "MCP Server - Vyra Docs",
@@ -75,25 +81,12 @@ export default function McpDocsPage() {
             >
               Watch on YouTube &rarr;
             </a>
-            <script
+            {setupVideo && <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  "@context": "https://schema.org",
-                  "@type": "VideoObject",
-                  name: "Vyra MCP server setup walkthrough",
-                  description:
-                    "How to connect Claude Code, Codex, or any MCP-compatible agent to the Vyra video editor and start driving the timeline from chat.",
-                  thumbnailUrl: [
-                    "https://i.ytimg.com/vi/NLVotJ3-Mng/maxresdefault.jpg",
-                    "https://i.ytimg.com/vi/NLVotJ3-Mng/hqdefault.jpg",
-                  ],
-                  uploadDate: "2026-05-26",
-                  embedUrl: "https://www.youtube.com/embed/NLVotJ3-Mng",
-                  contentUrl: "https://www.youtube.com/watch?v=NLVotJ3-Mng",
-                }),
+                __html: JSON.stringify(setupVideo),
               }}
-            />
+            />}
             <ClientTabs />
           </section>
 

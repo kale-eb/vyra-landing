@@ -28,6 +28,8 @@ A music edit has two separate jobs. Find useful beats, then decide which shot be
 
 6. **DaVinci Resolve.** A fit for hands-on timeline editing, with an important edition distinction. [Blackmagic's Resolve 20 New Features Guide](https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_20_New_Features_Guide.pdf#page=29) documents automatic beat detection and snapping in Studio. Beat detection identifies locations in the music; choosing the shots is still a separate editing decision. Do not assume this Studio feature comes with the free edition.
 
+For a request you can adapt to your own clips, follow the [Vyra beat-sync workflow](/tools/beat-sync-video-editor). It covers cut density, section changes and keeping your original clip audio under the song.
+
 ## Side by side
 
 | Tool | Documented beat workflow | What you still decide |

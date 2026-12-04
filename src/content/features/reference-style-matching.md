@@ -1,7 +1,7 @@
 ---
 title: "Match a reference video's style to your footage"
 description: Attach a reference video and tell Vyra what to copy. Pacing, captions, music behavior, color. It applies that to your own footage.
-updated: '2026-11-26'
+updated: '2026-12-04'
 category: feature
 reels:
   - DY75P9PtMhO
@@ -15,6 +15,8 @@ reels:
 Give Vyra the clips you filmed, an example of the edit you want and the song or voiceover to use. Ask it to assemble your footage, follow the reference’s pacing and transitions, and time the cuts to your audio. Identify the reference as a guide so its footage and soundtrack stay separate from your inputs.
 
 The [clips, reference and audio workflow](/how-to/match-a-reference-video-on-iphone) includes the iPhone steps and a request you can copy.
+
+If you want to keep the pacing of an example but change its structure, check [reference video versus template](/answers/reference-video-vs-template-in-vyra) before choosing your starting point. It explains what each input controls.
 
 ## How it works
 
