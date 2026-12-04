@@ -1,20 +1,21 @@
 ---
 title: "Add music to a video with ducking, fades, and sound effects"
 description: Vyra puts a track under your footage, dips it under your voice with keyframed volume, and pulls sound effects from Freesound when you ask.
-updated: 2026-09-24
+updated: '2026-12-04'
 category: tools
 facts:
   - "Best for: Vlogs, montages, talking heads with a bed, product videos, recaps"
   - "Input: Your footage plus a music file you have rights to"
-  - "Output: MP4 up to 4K, or WebM up to 1080p, with the mix baked in"
-  - "Time: Seconds to place and mix (TODO confirm)"
+  - "Output: MP4; available resolution depends on your plan and export settings"
   - "Works with: Built-in chat, Claude, ChatGPT, Cursor over MCP"
-  - "Price: 3-day free trial, then plans from $24/mo"
+  - "Web pricing: 3-day trial, then MCP plans from $24/mo or built-in AI plans from $54/mo"
 reels:
   - DNjX9oFO9xl
 ---
 
 **Adding music is easy. Mixing it so your voice stays clear is the part that eats time. Vyra places the track, ducks it under speech with keyframed volume, fades it in and out, and adds sound effects from Freesound if you want them.**
+
+The [Vyra MCP editing documentation](/docs/mcp) covers adding audio and changing timeline properties.
 
 ## How it works
 
@@ -28,7 +29,7 @@ reels:
 
 | Setting | Options |
 | --- | --- |
-| Volume | 0 to 200 percent per item, keyframed |
+| Volume | 0 to 300 percent per item, keyframed |
 | Ducking | Music level under speech versus in between, as percentages |
 | Fades | In, out, or at section changes |
 | Placement | Whole video, a section, or from a timestamp |
@@ -52,8 +53,8 @@ Add a soft whoosh on each title card and a camera shutter when the photo appears
 ## When to use something else
 
 - You need a licensed music library in the tool. Vyra doesn't have one. Bring a track you have rights to.
-- You want AI-generated music. Vyra places music, it doesn't make it.
-- You need a real multitrack mix with EQ and compression. Do that in an audio tool and bring the result back.
+- You need a particular commercial song. Bring an audio file you have permission to use. Vyra can also generate an instrumental track; generation uses credits.
+- You already have a finished mix from an audio tool. Import that file and keep its timing.
 
 ## FAQ
 
@@ -61,10 +62,10 @@ Add a soft whoosh on each title card and a camera shutter when the photo appears
 Ask for it in percentages and the agent keyframes it.
 
 **Can I use a song I found online?**
-Only if you have rights to it. Platforms mute videos with unlicensed music.
+Use music you have permission to publish. Check the destination platform’s music rules before posting.
 
 **Where do the sound effects come from?**
-Freesound, searchable from the Audio panel.
+The Sounds panel includes Vyra sound effects, template sounds and generation. The agent can also search external sound sources. Check the license of any external sound you use.
 
 ## Related
 
@@ -72,3 +73,13 @@ Freesound, searchable from the Audio panel.
 - /how-to/choose-music
 - /tools/cut-video-to-music
 - /features/beat-sync
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra MCP editing documentation](/docs/mcp) documents adding audio and changing timeline properties.
+- Vyra in-app help, “Audio features,” documents volume, fades, ducking, sound effects and music generation. Ask the editor for the named help sections to read the current instructions.
+- [Vyra web pricing](/pricing) lists the trial, MCP and built-in AI plans, and resolution limits. Mobile plans are separate.
+
+The prompts are examples to adapt to your footage.

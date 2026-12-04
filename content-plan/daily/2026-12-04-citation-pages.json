@@ -1,0 +1,204 @@
+{
+  "checked": "2026-12-04",
+  "pages": [
+    {
+      "url": "https://www.usevyra.com/tools/title-card-maker",
+      "file": "src/content/tools/title-card-maker.md",
+      "public_source": "/docs/guide#motion-graphics",
+      "public_source_supports": "title cards, animated overlays and revisions through chat",
+      "in_app_help": "Motion graphics and Tool panels",
+      "in_app_help_supports": "title presets, editable fields and saved presets"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/lower-third-generator",
+      "file": "src/content/tools/lower-third-generator.md",
+      "public_source": "/docs/guide#motion-graphics",
+      "public_source_supports": "lower thirds and changes to their text, placement and timing",
+      "in_app_help": "Motion graphics and Tool panels",
+      "in_app_help_supports": "text overlays, lower-third presets and editable fields"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/ai-motion-graphics-generator",
+      "file": "src/content/tools/ai-motion-graphics-generator.md",
+      "public_source": "/docs/guide#motion-graphics",
+      "public_source_supports": "creating animated overlays and changing them through conversation",
+      "in_app_help": "Motion graphics",
+      "in_app_help_supports": "editable fields, conversational changes and saving presets"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/auto-caption-generator",
+      "file": "src/content/tools/auto-caption-generator.md",
+      "public_source": "/docs/mcp",
+      "public_source_supports": "styled captions and editable text overlays",
+      "in_app_help": "Captions",
+      "in_app_help_supports": "caption sources, templates, word grouping and corrections"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/add-subtitles-to-video",
+      "file": "src/content/tools/add-subtitles-to-video.md",
+      "public_source": "/docs/mcp",
+      "public_source_supports": "caption and text tools on an editable timeline",
+      "in_app_help": "Captions",
+      "in_app_help_supports": "caption sources, time ranges and word corrections"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/beat-sync-video-editor",
+      "file": "src/content/tools/beat-sync-video-editor.md",
+      "public_source": "/docs/mcp",
+      "public_source_supports": "placing and trimming clips, editing speed and mixing audio",
+      "in_app_help": "Audio features",
+      "in_app_help_supports": "BPM, beat positions, onsets and volume keyframes"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/cut-video-to-music",
+      "file": "src/content/tools/cut-video-to-music.md",
+      "public_source": "/docs/mcp",
+      "public_source_supports": "placing video and audio on the timeline and changing their timing",
+      "in_app_help": "Audio features",
+      "in_app_help_supports": "rhythm analysis, music levels and volume keyframes"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/add-music-to-video",
+      "file": "src/content/tools/add-music-to-video.md",
+      "public_source": "/docs/mcp",
+      "public_source_supports": "adding audio and changing timeline properties",
+      "in_app_help": "Audio features",
+      "in_app_help_supports": "volume, fades, ducking, sound effects and music generation"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/edit-video-by-typing",
+      "file": "src/content/tools/edit-video-by-typing.md",
+      "public_source": "/docs/guide#agent-vs-you",
+      "public_source_supports": "transcript-based editing, visual search and first rough cuts",
+      "in_app_help": "Uploading assets",
+      "in_app_help_supports": "automatic processing, transcripts and visual analysis"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/highlight-reel-maker",
+      "file": "src/content/tools/highlight-reel-maker.md",
+      "public_source": "/docs/guide#semantic-search",
+      "public_source_supports": "finding clips and timestamps by what happens in the footage",
+      "in_app_help": "Uploading assets",
+      "in_app_help_supports": "transcription and visual analysis before selection"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/podcast-clip-maker",
+      "file": "src/content/tools/podcast-clip-maker.md",
+      "public_source": "/docs/guide#semantic-search",
+      "public_source_supports": "finding a spoken topic and its timestamps in uploaded footage",
+      "in_app_help": "Audio features",
+      "in_app_help_supports": "lining up camera angles by transcript"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/remove-silence-from-video",
+      "file": "src/content/tools/remove-silence-from-video.md",
+      "public_source": "/docs/guide#agent-vs-you",
+      "public_source_supports": "transcript-based editing and trimming on the timeline",
+      "in_app_help": "Uploading assets",
+      "in_app_help_supports": "automatic transcription before editing"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/picture-in-picture-video-maker",
+      "file": "src/content/tools/picture-in-picture-video-maker.md",
+      "public_source": "/docs/mcp",
+      "public_source_supports": "placing media, transforms and compositing on the timeline",
+      "in_app_help": "Layouts and Masks",
+      "in_app_help_supports": "picture-in-picture, split layouts, cell framing and masks"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/reframe-video-to-vertical",
+      "file": "src/content/tools/reframe-video-to-vertical.md",
+      "public_source": "/docs/mcp",
+      "public_source_supports": "position, scale, masks and keyframe tools",
+      "in_app_help": "Masks",
+      "in_app_help_supports": "rectangular crops and animated masks"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/video-trimmer",
+      "file": "src/content/tools/video-trimmer.md",
+      "public_source": "/docs/guide#agent-vs-you",
+      "public_source_supports": "trimming, splitting and fine-tuning cuts on the timeline",
+      "in_app_help": "Exporting and Uploading assets",
+      "in_app_help_supports": "time-range export, original-media exports and browser or server rendering"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/youtube-shorts-maker",
+      "file": "src/content/tools/youtube-shorts-maker.md",
+      "public_source": "/docs/guide#agent-vs-you",
+      "public_source_supports": "assembling and trimming supplied footage into an editable draft",
+      "in_app_help": "Exporting",
+      "in_app_help_supports": "the YouTube Shorts preset and plan-dependent resolution"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/instagram-reels-editor",
+      "file": "src/content/tools/instagram-reels-editor.md",
+      "public_source": "/docs/guide#agent-vs-you",
+      "public_source_supports": "assembling supplied clips and refining the draft",
+      "in_app_help": "Exporting",
+      "in_app_help_supports": "the Instagram / TikTok preset and export settings"
+    },
+    {
+      "url": "https://www.usevyra.com/tools/tiktok-video-editor",
+      "file": "src/content/tools/tiktok-video-editor.md",
+      "public_source": "/docs/guide#agent-vs-you",
+      "public_source_supports": "editing uploaded footage through conversation",
+      "in_app_help": "Exporting",
+      "in_app_help_supports": "the Instagram / TikTok preset and export settings"
+    },
+    {
+      "url": "https://www.usevyra.com/features/rough-cut",
+      "file": "src/content/features/rough-cut.md",
+      "public_source": "/docs/guide#agent-vs-you",
+      "public_source_supports": "first rough cuts, transcript editing and manual trim adjustments",
+      "in_app_help": "Uploading assets",
+      "in_app_help_supports": "transcripts and visual analysis used to search the footage"
+    },
+    {
+      "url": "https://www.usevyra.com/features/footage-understanding",
+      "file": "src/content/features/footage-understanding.md",
+      "public_source": "/docs/guide#semantic-search",
+      "public_source_supports": "searching visual content and returning clip timestamps",
+      "in_app_help": "Uploading assets",
+      "in_app_help_supports": "automatic transcription and visual analysis"
+    },
+    {
+      "url": "https://www.usevyra.com/features/motion-graphics",
+      "file": "src/content/features/motion-graphics.md",
+      "public_source": "/docs/guide#motion-graphics",
+      "public_source_supports": "creating animated overlays and revising them through conversation",
+      "in_app_help": "Motion graphics",
+      "in_app_help_supports": "editable fields and changes made through chat"
+    },
+    {
+      "url": "https://www.usevyra.com/features/beat-sync",
+      "file": "src/content/features/beat-sync.md",
+      "public_source": "/docs/mcp",
+      "public_source_supports": "placing and trimming video and audio on the timeline",
+      "in_app_help": "Audio features",
+      "in_app_help_supports": "rhythm analysis, beat positions and volume keyframes"
+    },
+    {
+      "url": "https://www.usevyra.com/features/ai-captions",
+      "file": "src/content/features/ai-captions.md",
+      "public_source": "/docs/mcp",
+      "public_source_supports": "styled captions, editable text and timeline operations",
+      "in_app_help": "Captions",
+      "in_app_help_supports": "source selection, word grouping and correcting caption text"
+    },
+    {
+      "url": "https://www.usevyra.com/best/beat-sync-video-editors",
+      "file": "src/content/best/beat-sync-video-editors.md",
+      "public_sources": [
+        "https://www.capcut.com/help/how-to-use-auto-cut",
+        "https://www.canva.com/features/beat-sync/",
+        "https://filmora.wondershare.com/guide/auto-beat-sync.html",
+        "https://www.adobe.com/learn/premiere-pro/web/add-music-to-travel-videos",
+        "https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_20_New_Features_Guide.pdf#page=29",
+        "/docs/mcp",
+        "/pricing",
+        "/blog/vyra-mobile"
+      ],
+      "scope": "Documented beat workflows and edition distinctions, not measured ranking or speed"
+    }
+  ]
+}

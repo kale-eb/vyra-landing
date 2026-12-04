@@ -1,21 +1,22 @@
 ---
 title: "Instagram Reels editor for real footage, driven by a description"
 description: Vyra cuts Reels from your own footage. Hook, captions, music, and a vertical export preset from a plain request, plus a 1:1 grid version if you want.
-updated: 2026-09-24
+updated: '2026-12-04'
 category: tools
 facts:
   - "Best for: Creators, artists, small brands, and founders posting Reels from phone footage"
   - "Input: Phone or camera footage, any aspect ratio"
-  - "Output: 9:16 or 1:1 MP4, Instagram/TikTok preset at 1080p and 20 Mbps, or up to 4K"
-  - "Time: Minutes per Reel after processing (TODO confirm)"
+  - "Output: MP4; available resolution depends on your plan and export settings"
   - "Works with: Built-in chat, Claude, ChatGPT, Cursor over MCP"
-  - "Price: 3-day free trial, then plans from $24/mo"
+  - "Web pricing: 3-day trial, then MCP plans from $24/mo or built-in AI plans from $54/mo"
 reels:
   - DL3dH-7sK9U
   - DZwM74ytJxF
 ---
 
 **Camera roll to posted Reel without an evening in a timeline. Vyra does the cut, captions, and music from a description of what you want, then exports a vertical file and a square one for the grid if you ask.**
+
+[Vyra Getting Started](/docs/guide#agent-vs-you) covers assembling supplied clips and refining the draft.
 
 ## How it works
 
@@ -53,7 +54,7 @@ Add a lower third with @sulansart for the first 4 seconds, bottom left, simple s
 ## When to use something else
 
 - You want Instagram's native templates, filters, and audio library. Instagram's own editor and CapCut have those.
-- You edit only on a phone. Vyra runs in the browser.
+- You prefer native phone controls. See [editing Reels on iPhone](/how-to/edit-reels-on-iphone).
 - You need it scheduled and posted from the tool. Vyra exports files.
 
 ## FAQ
@@ -73,3 +74,13 @@ Ask for the lower third above the bottom safe area.
 - /tools/reframe-video-to-vertical
 - /formats/talking-head
 - /prompts/export-for-platform
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra Getting Started](/docs/guide#agent-vs-you) documents assembling supplied clips and refining the draft.
+- Vyra in-app help, “Exporting,” documents the Instagram / TikTok preset and export settings. Ask the editor for the named help sections to read the current instructions.
+- [Vyra web pricing](/pricing) lists the trial, MCP and built-in AI plans, and resolution limits. Mobile plans are separate.
+
+The prompts are examples to adapt to your footage.

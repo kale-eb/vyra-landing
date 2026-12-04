@@ -1,20 +1,21 @@
 ---
 title: "Cut a video to music: land every edit on the beat"
 description: Upload a track, say how you want the energy to move, and Vyra puts the cuts on the beats with the clip audio ducked or muted underneath.
-updated: 2026-09-24
+updated: '2026-12-04'
 category: tools
 facts:
   - "Best for: Recaps, montages, product reveals, before-and-after edits, art timelapses"
   - "Input: Your clips plus a music track you have the rights to"
-  - "Output: MP4 up to 4K, or WebM up to 1080p"
-  - "Time: Minutes after processing (TODO confirm)"
+  - "Output: MP4; available resolution depends on your plan and export settings"
   - "Works with: Built-in chat, Claude, ChatGPT, Cursor over MCP"
-  - "Price: 3-day free trial, then plans from $24/mo"
+  - "Web pricing: 3-day trial, then MCP plans from $24/mo or built-in AI plans from $54/mo"
 reels:
   - DZCKNJiupPa
 ---
 
-**Every cut sits on a beat, a bar, or a hit in the track, so the picture feels like it belongs to the sound. Vyra reads the rhythm and places the cuts. You describe the feel.**
+**Give Vyra your clips and a music track, then describe which beats or phrase changes should carry the cuts. The agent uses the rhythm analysis to assemble the sequence. Listen back and adjust any cut that feels early or late.**
+
+The [Vyra MCP editing documentation](/docs/mcp) covers placing video and audio on the timeline and changing their timing.
 
 ## How it works
 
@@ -51,9 +52,9 @@ Speed ramp the skateboard clip into the drop. Slow for half a second, then snap 
 
 ## When to use something else
 
-- You want a beat template with stock transitions and effects baked in. CapCut and Filmora ship those.
+- You already have a finished template whose timing you want to keep.
 - The track has no steady beat. Ask Vyra to cut on phrases or timestamps instead.
-- You don't have rights to the song. Vyra doesn't provide licensed music. Sound effects come from Freesound, stock footage from Pexels.
+- You do not have permission to publish the song. Choose a track you can use before building the cut.
 
 ## FAQ
 
@@ -64,7 +65,7 @@ Yes. BPM, beat positions, and onsets from the audio analysis.
 Yes. Volume is keyframable per item, so music can drop under any spoken part.
 
 **How short can the result be?**
-As short as you want. Say the length and which hit to end on.
+Give a target length and name the hit to end on. The source footage and the chosen section of the song need to cover that length.
 
 ## Related
 
@@ -72,3 +73,13 @@ As short as you want. Say the length and which hit to end on.
 - /features/beat-sync
 - /how-to/choose-music
 - /tools/add-music-to-video
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra MCP editing documentation](/docs/mcp) documents placing video and audio on the timeline and changing their timing.
+- Vyra in-app help, “Audio features,” documents rhythm analysis, music levels and volume keyframes. Ask the editor for the named help sections to read the current instructions.
+- [Vyra web pricing](/pricing) lists the trial, MCP and built-in AI plans, and resolution limits. Mobile plans are separate.
+
+The prompts are examples to adapt to your footage.

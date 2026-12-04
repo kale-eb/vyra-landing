@@ -1,18 +1,19 @@
 ---
 title: "Picture-in-picture and split-screen video maker"
 description: Vyra puts a second video or screen recording in a corner, a split, or a grid with layout presets, timed to the moment you describe.
-updated: 2026-09-24
+updated: '2026-12-04'
 category: tools
 facts:
   - "Best for: Tutorials with a face and a screen, reaction videos, two-person podcasts, before-and-after comparisons"
   - "Input: Two or more videos, or a video and a screen recording"
-  - "Output: MP4 up to 4K, or WebM up to 1080p"
-  - "Time: Seconds to place a layout (TODO confirm)"
+  - "Output: MP4; available resolution depends on your plan and export settings"
   - "Works with: Built-in chat, Claude, ChatGPT, Cursor over MCP"
-  - "Price: 3-day free trial, then plans from $24/mo"
+  - "Web pricing: 3-day trial, then MCP plans from $24/mo or built-in AI plans from $54/mo"
 ---
 
 **Picture-in-picture puts one video inside another. Split screen puts two side by side. Vyra does both with layout presets, so "show the screen recording top right at a third of the frame while I talk about it" becomes a timed layout on the timeline.**
+
+The [Vyra MCP editing documentation](/docs/mcp) covers placing media, transforms and compositing on the timeline.
 
 ## How it works
 
@@ -70,3 +71,13 @@ Ask for captions clear of the cells.
 - /formats/app-walkthrough
 - /prompts/product-demo-b-roll
 - /tools/podcast-clip-maker
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra MCP editing documentation](/docs/mcp) documents placing media, transforms and compositing on the timeline.
+- Vyra in-app help, “Layouts” and “Masks,” documents picture-in-picture, split layouts, cell framing and masks. Ask the editor for the named help sections to read the current instructions.
+- [Vyra web pricing](/pricing) lists the trial, MCP and built-in AI plans, and resolution limits. Mobile plans are separate.
+
+The prompts are examples to adapt to your footage.

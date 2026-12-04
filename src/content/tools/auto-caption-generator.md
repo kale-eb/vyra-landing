@@ -1,20 +1,21 @@
 ---
 title: "Auto caption generator with animated styles and word-by-word emphasis"
-description: Vyra reads your transcript, marks the phrases that matter, and renders captions in animated or manual styles you control down to the stroke.
-updated: 2026-09-24
+description: Vyra turns speech into editable captions with animated or manual styles. Choose word grouping, position and which words to emphasize.
+updated: '2026-12-04'
 category: tools
 facts:
   - "Best for: Short-form talking head, UGC, and tutorial clips for TikTok, Reels, and Shorts"
   - "Input: Any video with speech"
-  - "Output: Burned-in captions in MP4 up to 4K, or WebM up to 1080p"
-  - "Time: Under a minute once the transcript exists (TODO confirm)"
+  - "Output: MP4; available resolution depends on your plan and export settings"
   - "Works with: Built-in chat, Claude, ChatGPT, Cursor over MCP"
-  - "Price: 3-day free trial, then plans from $24/mo"
+  - "Web pricing: 3-day trial, then MCP plans from $24/mo or built-in AI plans from $54/mo"
 reels:
   - DdcjJBPva-m
 ---
 
-**An auto caption generator turns speech into on-screen text with no manual timing. Vyra's adds one step. It figures out which phrases matter, so your hook and key lines can be bigger or animated while the rest stays plain.**
+**Vyra turns speech into editable on-screen captions. Pick a template or describe the style, then name the words you want to emphasize. Review the transcript before posting.**
+
+The [Vyra MCP editing documentation](/docs/mcp) covers styled captions and editable text overlays.
 
 ## How it works
 
@@ -53,10 +54,14 @@ Copy the caption look from the reference video: blocky all caps, soft glow, hard
 
 - Several people talking over each other. Any transcript tool struggles with that. Clean the audio first.
 
+## Check the captions before posting
+
+Listen for names, numbers and words that change the meaning. Correct those before export. The [W3C captioning guidance](https://www.w3.org/WAI/media/av/captions/) explains why automatic captions need accuracy checks. Add any important sound information the transcript missed.
+
 ## FAQ
 
-**What does emphasis detection do?**
-It reads the transcript, picks the phrases that carry the hook or the payoff, and gives those the bigger or animated treatment.
+**How do I emphasize a word?**
+Name the word or phrase and describe the treatment. Ask for a larger size or a different color, then check that the right words changed.
 
 **Can I fix a wrong word?**
 Yes. Click the caption or tell the chat the timestamp.
@@ -71,3 +76,14 @@ Word-by-word or highlight for fast talking heads. Plain phrases for calmer expla
 - /features/ai-captions
 - /prompts/captions
 - /tutorials/add-captions
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra MCP editing documentation](/docs/mcp) documents styled captions and editable text overlays.
+- Vyra in-app help, “Captions,” documents caption sources, templates, word grouping and corrections. Ask the editor for the named help sections to read the current instructions.
+- [Vyra web pricing](/pricing) lists the trial, MCP and built-in AI plans, and resolution limits. Mobile plans are separate.
+- [W3C captions guidance](https://www.w3.org/WAI/media/av/captions/) explains the need to review automatic text and include meaningful sound information.
+
+The prompts are examples to adapt to your footage.

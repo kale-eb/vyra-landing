@@ -1,21 +1,22 @@
 ---
 title: "Edit video by typing what you want"
 description: In Vyra you type the edit in plain words. An agent that has already transcribed every word and looked at every scene does it on a real timeline.
-updated: 2026-09-24
+updated: '2026-12-04'
 category: tools
 facts:
   - "Best for: Anyone with raw footage who would rather describe a cut than build it"
   - "Input: Any MP4, MOV, or phone video, plus optional music and reference videos"
-  - "Output: MP4 up to 4K, or WebM up to 1080p"
-  - "Time: Upload and processing first, then a first cut in minutes (TODO confirm)"
+  - "Output: MP4; available resolution depends on your plan and export settings"
   - "Works with: Built-in chat, Claude, ChatGPT, Cursor over MCP"
-  - "Price: 3-day free trial, then plans from $24/mo"
+  - "Web pricing: 3-day trial, then MCP plans from $24/mo or built-in AI plans from $54/mo"
 reels:
   - Da_tDQwtc-M
   - DajEylHSiz8
 ---
 
 **You type what you want in your own words and get a cut on the timeline. The agent has the transcript and a description of every scene, so "open on the shot where I hold up the canvas" and "cut every pause over half a second" both work.**
+
+[Vyra Getting Started](/docs/guide#agent-vs-you) covers transcript-based editing, visual search and first rough cuts.
 
 ## How it works
 
@@ -53,7 +54,7 @@ List every cut you made with timestamps so I can check them.
 
 ## When to use something else
 
-- You want footage you didn't shoot. Vyra edits real footage only. Runway makes new clips.
+- You want to generate new video footage from text. Vyra edits footage you supply. Stock media and generated images or sound are separate options.
 - You already have a finished timeline in a desktop editor and just need a grade. Finish it there.
 - You want to do every cut by hand. Vyra has a timeline, but the point of typing is handing off the bulk of it.
 
@@ -74,3 +75,13 @@ Ask for the list of cuts with timestamps, or scrub the timeline.
 - /prompts/rough-cut
 - /features/footage-understanding
 - /tools/remove-silence-from-video
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra Getting Started](/docs/guide#agent-vs-you) documents transcript-based editing, visual search and first rough cuts.
+- Vyra in-app help, “Uploading assets,” documents automatic processing, transcripts and visual analysis. Ask the editor for the named help sections to read the current instructions.
+- [Vyra web pricing](/pricing) lists the trial, MCP and built-in AI plans, and resolution limits. Mobile plans are separate.
+
+The prompts are examples to adapt to your footage.
