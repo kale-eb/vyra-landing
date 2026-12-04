@@ -1,20 +1,21 @@
 ---
 title: "Highlight reel maker: the best 30 seconds from hours of footage"
 description: Vyra reads every clip's scene description and transcript, picks the most interesting moments by the rules you give, and cuts them to music.
-updated: 2026-09-24
+updated: '2026-12-04'
 category: tools
 facts:
   - "Best for: Event recaps, travel, sports, weddings, product launches, semester or year reviews"
   - "Input: Many clips, from a phone or a camera, plus an optional track"
-  - "Output: MP4 up to 4K, or WebM up to 1080p"
-  - "Time: Minutes after the clips are processed (TODO confirm)"
+  - "Output: MP4; available resolution depends on your plan and export settings"
   - "Works with: Built-in chat, Claude, ChatGPT, Cursor over MCP"
-  - "Price: 3-day free trial, then plans from $24/mo"
+  - "Web pricing: 3-day trial, then MCP plans from $24/mo or built-in AI plans from $54/mo"
 reels:
   - DS9JDZ-DE0l
 ---
 
 **A highlight reel squeezes a day or a season into the moments that carry it. Vyra picks those from its scene descriptions of every clip, using rules you give in plain words, then cuts them to a track.**
+
+The [Vyra semantic-search documentation](/docs/guide#semantic-search) covers finding clips and timestamps by what happens in the footage.
 
 ## How it works
 
@@ -51,7 +52,7 @@ Show me the list of moments you picked with timestamps before you cut.
 
 ## When to use something else
 
-- You want a fully automatic reel with zero input. Some phone apps do that from your camera roll. The result is generic. Vyra wants at least a length and a rule.
+- You want to keep a particular moment. Name it and a target length so the agent can use those choices when selecting clips.
 - One long static shot. There's nothing to pick. Make it a timelapse instead.
 - You need licensed music included. Bring your own track.
 
@@ -72,3 +73,13 @@ Yes. Keep original audio on the moments with speech and duck the music under the
 - /prompts/travel-recap-highlight-reel
 - /formats/travel-recap
 - /tools/beat-sync-video-editor
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra semantic-search documentation](/docs/guide#semantic-search) documents finding clips and timestamps by what happens in the footage.
+- Vyra in-app help, “Uploading assets,” documents transcription and visual analysis before selection. Ask the editor for the named help sections to read the current instructions.
+- [Vyra web pricing](/pricing) lists the trial, MCP and built-in AI plans, and resolution limits. Mobile plans are separate.
+
+The prompts are examples to adapt to your footage.

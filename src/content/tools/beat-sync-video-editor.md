@@ -1,21 +1,22 @@
 ---
 title: "Beat sync video editor that cuts your footage to the music automatically"
 description: Vyra reads the BPM, beat positions, and onsets of any track you upload, then puts your cuts on the beat at whatever density you ask for.
-updated: 2026-09-24
+updated: '2026-12-04'
 category: tools
 facts:
   - "Best for: Montages, travel recaps, hype reels, product cinematics, art timelapses"
   - "Input: Your clips plus a music track (MP3, WAV, or a video with the track)"
-  - "Output: MP4 up to 4K, or WebM up to 1080p"
-  - "Time: A few minutes after the track and clips are processed (TODO confirm)"
+  - "Output: MP4; available resolution depends on your plan and export settings"
   - "Works with: Built-in chat, Claude, ChatGPT, Cursor over MCP"
-  - "Price: 3-day free trial, then plans from $24/mo"
+  - "Web pricing: 3-day trial, then MCP plans from $24/mo or built-in AI plans from $54/mo"
 reels:
   - DZCKNJiupPa
   - DNjX9oFO9xl
 ---
 
-**A beat sync editor puts cuts on the beats of a song instead of on a stopwatch. Vyra reads the track's BPM, beat positions, and onsets, then lays out your clips so each cut lands on a hit.**
+**A beat sync editor puts cuts on the beats of a song instead of on a stopwatch. Vyra reads the track's BPM, beat positions, and onsets, then uses that analysis to arrange cuts around the beats. Listen back and adjust cuts that miss the moment you wanted.**
+
+The [Vyra MCP editing documentation](/docs/mcp) covers placing and trimming clips, editing speed and mixing audio.
 
 ## How it works
 
@@ -52,17 +53,17 @@ Build a 20-second version for Reels that ends exactly on the drop at 0:19. Strai
 
 ## When to use something else
 
-- You want a one-tap beat template with effects baked in. CapCut and Filmora have those. Vyra works from a description.
+- You already have a beat template you like. Reusing it may be quicker than describing a new cut.
 - Your track has no clear beat. Cut to phrases instead, and say so.
 - You need licensed music. Vyra doesn't license music. Bring a track you have rights to.
 
 ## FAQ
 
 **Does it work for every genre?**
-Anything with detectable beats. Hip hop, pop, EDM, rock are easy. Jazz, classical, and ambient need you to say where the cuts go.
+A clear pulse makes it easier to identify useful cut points. For a loose or changing rhythm, name phrase changes or timestamps and review the result.
 
 **Can I keep the clip audio under the music?**
-Yes. Volume goes from 0 to 200 percent per item and can be keyframed.
+Yes. Volume goes from 0 to 300 percent per item and can be keyframed.
 
 **Can I change one cut without redoing everything?**
 Yes. "Swap the third clip for the one on the bridge."
@@ -73,3 +74,13 @@ Yes. "Swap the third clip for the one on the bridge."
 - /prompts/beat-sync
 - /tools/cut-video-to-music
 - /formats/beat-synced-edit
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra MCP editing documentation](/docs/mcp) documents placing and trimming clips, editing speed and mixing audio.
+- Vyra in-app help, “Audio features,” documents BPM, beat positions, onsets and volume keyframes. Ask the editor for the named help sections to read the current instructions.
+- [Vyra web pricing](/pricing) lists the trial, MCP and built-in AI plans, and resolution limits. Mobile plans are separate.
+
+The prompts are examples to adapt to your footage.

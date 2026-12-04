@@ -1,20 +1,21 @@
 ---
 title: "Lower third generator: name, handle, or title on screen from one sentence"
 description: Describe the lower third and Vyra makes it as an animated motion graphic or plain text, timed to the moment you name, and saves it as a preset.
-updated: 2026-09-24
+updated: '2026-12-04'
 category: tools
 facts:
   - "Best for: Talking heads, interviews, podcast clips, tutorials, brand videos"
   - "Input: A sentence describing the text, position, and timing"
-  - "Output: An overlay on the timeline, exported in MP4 up to 4K or WebM up to 1080p"
-  - "Time: Under a minute (TODO confirm)"
+  - "Output: MP4; available resolution depends on your plan and export settings"
   - "Works with: Built-in chat, Claude, ChatGPT, Cursor over MCP"
-  - "Price: 3-day free trial, then plans from $24/mo"
+  - "Web pricing: 3-day trial, then MCP plans from $24/mo or built-in AI plans from $54/mo"
 reels:
   - DY75P9PtMhO
 ---
 
 **A lower third is the small label near the bottom of the frame that says who's talking or what this is. Vyra makes one from a sentence, as plain text you can drag or as a motion graphic that slides in, and saves it as a preset for next time.**
+
+The [Vyra motion-graphics documentation](/docs/guide#motion-graphics) covers lower thirds and changes to their text, placement and timing.
 
 ## How it works
 
@@ -72,3 +73,13 @@ Yes. Ask for placement inside the safe zone.
 - /tools/title-card-maker
 - /features/motion-graphics
 - /prompts/motion-graphics
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra motion-graphics documentation](/docs/guide#motion-graphics) documents lower thirds and changes to their text, placement and timing.
+- Vyra in-app help, “Motion graphics” and “Tool panels,” documents text overlays, lower-third presets and editable fields. Ask the editor for the named help sections to read the current instructions.
+- [Vyra web pricing](/pricing) lists the trial, MCP and built-in AI plans, and resolution limits. Mobile plans are separate.
+
+The prompts are examples to adapt to your footage.

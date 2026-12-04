@@ -1,7 +1,7 @@
 ---
-title: "Rough cut in minutes: raw footage to a first draft"
+title: "Rough cut from raw footage to a first draft"
 description: Vyra turns hours of raw footage into a first cut from a short description. Best takes, pauses removed, your order kept, at the length you asked for.
-updated: '2026-11-15'
+updated: '2026-12-04'
 category: feature
 reels:
   - DZwM74ytJxF
@@ -11,6 +11,8 @@ reels:
 **Upload the raw footage, say the length and platform, what to keep and what to cut, and Vyra puts together a first draft from the best takes with the pauses and retakes gone. Review the first draft and ask for specific changes to the clips, pacing or captions.**
 
 The rough cut is where the hours go. Watching everything, picking takes, hunting for the moment. Vyra has already watched it.
+
+[Vyra Getting Started](/docs/guide#agent-vs-you) covers first rough cuts, transcript editing and manual trim adjustments.
 
 ## How it works
 
@@ -63,10 +65,10 @@ This is a 35-minute recording. Summarize it scene by scene. Then propose three p
 ## FAQ
 
 **How long from upload to first cut?**
-Minutes. Most people go from upload to export in under 5 minutes on short footage.
+It depends on upload, processing, footage length and the work requested. We have not published a controlled time benchmark for this workflow.
 
 **Will it reorder my points?**
-Only if you ask.
+Ask it to keep the filmed order, then check the draft. Name any section that must stay in place.
 
 **It says it removed something but the cut is still there. Now what?**
 Ask for the list of cuts with timestamps, then say exactly what to remove.
@@ -77,3 +79,12 @@ Ask for the list of cuts with timestamps, then say exactly what to remove.
 - /prompts/talking-head-cleanup
 - /features/footage-understanding
 - /how-to/cut-a-talking-head
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra Getting Started](/docs/guide#agent-vs-you) documents first rough cuts, transcript editing and manual trim adjustments.
+- Vyra in-app help, “Uploading assets,” documents transcripts and visual analysis used to search the footage. Ask the editor for the named help sections to read the current instructions.
+
+The prompts are examples to adapt to your footage.
