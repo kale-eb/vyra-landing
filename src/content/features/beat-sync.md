@@ -1,7 +1,7 @@
 ---
 title: "Beat sync: cut any footage to any track automatically"
 description: Vyra finds the beats in a track you upload and lands cuts on them. You say which beats, which clips, and where it speeds up or slows down.
-updated: 2026-09-24
+updated: '2026-12-04'
 category: feature
 example: https://www.instagram.com/reel/DZCKNJiupPa/
 reels:
@@ -9,9 +9,11 @@ reels:
   - DNjX9oFO9xl
 ---
 
-**Upload your clips and a track. Vyra finds the beats, you say how dense the cuts should be and which clips go where, and it lands every cut on the grid. One clip per beat in the chorus, every two beats in the verse, hold the last shot. Good for montages, travel recaps, product reels, anything where the music sets the rhythm.**
+**Upload your clips and a track. Vyra finds the beats, you say how dense the cuts should be and which clips go where, and it uses the beat analysis to place the cuts. Listen back and adjust any cut that misses your intended hit. One clip per beat in the chorus, every two beats in the verse, hold the last shot. Good for montages, travel recaps, product reels, anything where the music sets the rhythm.**
 
-Most beat sync features just chop your clips evenly. In Vyra you can say "faster here, slower there" and pick which moments get the downbeats.
+In Vyra you can say "faster here, slower there" and pick which moments should get the downbeats.
+
+The [Vyra MCP editing documentation](/docs/mcp) covers placing and trimming video and audio on the timeline.
 
 ## How it works
 
@@ -58,7 +60,7 @@ Travel recap for Reels, 9:16, 25 seconds. Open on the wide skyline shot on the f
 ## Limits
 
 - Tracks without a clear pulse (ambient, loose piano) give a looser grid. Say "cut on the phrase changes instead."
-- Vyra doesn't supply music. Upload a track you have the rights to.
+- Upload a track you have permission to use. You can also ask Vyra to generate instrumental music, which uses credits.
 - Short clips might not cover a dense chorus. The agent will tell you when it runs out.
 
 ## FAQ
@@ -78,3 +80,12 @@ Yes. "Swap the clip on the third beat for the one where I spin."
 - /prompts/beat-sync
 - /formats/beat-synced-edit
 - /features/footage-understanding
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra MCP editing documentation](/docs/mcp) documents placing and trimming video and audio on the timeline.
+- Vyra in-app help, “Audio features,” documents rhythm analysis, beat positions and volume keyframes. Ask the editor for the named help sections to read the current instructions.
+
+The prompts are examples to adapt to your footage.

@@ -73,6 +73,8 @@ Use a primary source beside a material capability, limitation or comparison clai
 
 Google's helpful-content guidance asks for clear sourcing and original value. Its AI-features guidance preserves the normal SEO requirements and does not promise inclusion. Treat citations as evidence for readers, not a guaranteed visibility treatment. Keep a record when a claim still needs a source instead of adding an unrelated citation.
 
+Run `node scripts/audit-article-sources.mjs` to inventory Sources headings across written section Markdown. Generated pages and database blog posts need separate audits. Run `node scripts/audit-article-sources.mjs --check <article files>` on each sourced batch. It checks structure, dates and links, not whether a source actually supports a claim. Record the original document and supported claim in the publishing ledger. An in-app help section without a public URL must be identified by its real title, not given an invented link. Product documentation supports product behavior; independent standards and competitor documentation support their own claims. Neither is a substitute for measured evidence about ranking, reliability or speed.
+
 ## FAQs are a writing and measurement habit
 
 Choose questions from real support patterns, observed search questions or a concrete unresolved decision in the workflow. Label hypotheses in the research ledger. Give each answer enough context to stand alone, including platform and restrictions where relevant.

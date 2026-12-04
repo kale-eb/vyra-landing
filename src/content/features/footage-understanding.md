@@ -1,7 +1,7 @@
 ---
 title: An AI editor that understands what is in your footage
 description: On upload, Vyra transcribes every word and writes a description of every scene. So you can ask for a moment by what happens in it.
-updated: '2026-11-15'
+updated: '2026-12-04'
 category: feature
 reels:
   - DY_kJF4uI9-
@@ -10,7 +10,9 @@ reels:
 
 **Vyra reads your footage before you type anything. On upload it transcribes every word with timestamps and writes a description of every scene. That's why you can ask for "the shot where I pull the canvas out of the box" and get it without scrubbing.**
 
-Most AI editors know the transcript at best. Vyra knows the picture too. That's the whole reason describing an edit works on real footage.
+You can search by what a clip shows as well as by what was said. That makes a request such as "use the wide shot of the finished painting" more specific than searching a filename.
+
+The [Vyra semantic-search documentation](/docs/guide#semantic-search) covers searching visual content and returning clip timestamps.
 
 ## How it works
 
@@ -69,7 +71,7 @@ Yes. Ask for "the wide shot of the skyline" and it finds it.
 Yes. It's in the editor.
 
 **Does the agent send my footage anywhere?**
-Analysis runs in Vyra. An outside MCP agent gets text descriptions and any frames you ask it to capture, never the source file.
+Footage processing and an external AI connection have different data flows. Read the [privacy policy](/privacy) before uploading sensitive material or connecting another assistant.
 
 ## Related
 
@@ -77,3 +79,12 @@ Analysis runs in Vyra. An outside MCP agent gets text descriptions and any frame
 - /features/rough-cut
 - /prompts/rough-cut
 - /how-to/cut-a-talking-head
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra semantic-search documentation](/docs/guide#semantic-search) documents searching visual content and returning clip timestamps.
+- Vyra in-app help, “Uploading assets,” documents automatic transcription and visual analysis. Ask the editor for the named help sections to read the current instructions.
+
+The prompts are examples to adapt to your footage.

@@ -1,20 +1,21 @@
 ---
 title: "Remove silence, pauses, and filler words from a video"
 description: Vyra finds pauses, ums, and repeated takes in the transcript and cuts them at a threshold you set. Small breaths stay so it still sounds like you.
-updated: 2026-09-24
+updated: '2026-12-04'
 category: tools
 facts:
   - "Best for: Talking head, tutorial, podcast, and course recordings"
   - "Input: Any video with speech"
-  - "Output: MP4 up to 4K, or WebM up to 1080p"
-  - "Time: Minutes for a 10-minute recording once processed (TODO confirm)"
+  - "Output: MP4; available resolution depends on your plan and export settings"
   - "Works with: Built-in chat, Claude, ChatGPT, Cursor over MCP"
-  - "Price: 3-day free trial, then plans from $24/mo"
+  - "Web pricing: 3-day trial, then MCP plans from $24/mo or built-in AI plans from $54/mo"
 reels:
   - DM6RiJPJtYf
 ---
 
 **Cut the dead air, the ums, and the false starts so the recording sounds like the version you meant to say. Vyra does it from the transcript with a pause threshold you pick, and keeps the small breaths.**
+
+[Vyra Getting Started](/docs/guide#agent-vs-you) covers transcript-based editing and trimming on the timeline.
 
 ## How it works
 
@@ -37,7 +38,7 @@ reels:
 
 ## Filler words it can remove
 
-Vyra works from the transcript, so it can cut any word you name. These are the ones people ask for most.
+Vyra works from the transcript, so it can cut any word you name. Here are examples to include in your instruction.
 
 | Filler | Usually cut | Exception to name in your prompt |
 | --- | --- | --- |
@@ -67,17 +68,17 @@ Remove "like" only when it's filler, not when I mean it. Then list every cut wit
 
 ## When to use something else
 
-- You need the cleanup inside Premiere, Final Cut, or Resolve. Gling and similar plugins hand off to those.
+- You need to keep working in another editor’s existing timeline. Check the handoff format before starting here.
 - The recording is mostly music or ambient sound. This is a speech tool.
 - Two people talking over each other the whole time. Separate the tracks first.
 
 ## FAQ
 
 **Will it make me sound choppy?**
-Not if you pick a sensible threshold and ask it to keep natural pauses. Half a second is a good start.
+It can. Start with a pause threshold such as half a second, ask to keep natural breaths, and listen across every join.
 
 **How do I check what it removed?**
-Ask for the list of cuts with timestamps. Takes ten seconds to compare.
+Ask for the list of cuts with timestamps, then play across the joins.
 
 **How do I remove ums from a video?**
 Upload it and type "remove every um and uh and close the gaps." Vyra finds each one in the transcript, cuts it, and lists the cuts with timestamps.
@@ -94,3 +95,13 @@ Yes. Quote it. "Remove the repeated 'so basically' at 2:14."
 - /prompts/remove-filler
 - /how-to/cut-a-talking-head
 - /tools/edit-video-by-typing
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra Getting Started](/docs/guide#agent-vs-you) documents transcript-based editing and trimming on the timeline.
+- Vyra in-app help, “Uploading assets,” documents automatic transcription before editing. Ask the editor for the named help sections to read the current instructions.
+- [Vyra web pricing](/pricing) lists the trial, MCP and built-in AI plans, and resolution limits. Mobile plans are separate.
+
+The prompts are examples to adapt to your footage.

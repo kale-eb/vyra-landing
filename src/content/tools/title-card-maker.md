@@ -1,20 +1,21 @@
 ---
 title: "Title card maker and generator: animated video titles from a sentence"
 description: "Make a title card for a video, an episode, or a chapter by describing it. Vyra builds plain or animated titles, timed to a beat or a line, styled like your project."
-updated: 2026-10-28
+updated: '2026-12-04'
 category: tools
 facts:
   - "Best for: Video openers, chapter breaks, recaps, before-and-after reveals, event titles"
   - "Input: The words, the moment, and a style note"
-  - "Output: A timed title on the timeline, exported in MP4 up to 4K or WebM up to 1080p"
-  - "Time: Under a minute (TODO confirm)"
+  - "Output: MP4; available resolution depends on your plan and export settings"
   - "Works with: Built-in chat, Claude, ChatGPT, Cursor over MCP"
-  - "Price: 3-day free trial, then plans from $24/mo"
+  - "Web pricing: 3-day trial, then MCP plans from $24/mo or built-in AI plans from $54/mo"
 reels:
   - DY75P9PtMhO
 ---
 
 **A title card is a big-type moment that names the video, a chapter, or a turn. Vyra makes one from a sentence. Plain text for a clean static card, or a motion graphic for an animated one, timed to a beat or a line.**
+
+The [Vyra motion-graphics documentation](/docs/guide#motion-graphics) covers title cards, animated overlays and revisions through chat.
 
 ## How it works
 
@@ -91,3 +92,13 @@ Plain text, yes, on the canvas. Motion graphics change by asking.
 - /tools/ai-motion-graphics-generator
 - /how-to/make-motion-graphics
 - /features/reference-style-matching
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra motion-graphics documentation](/docs/guide#motion-graphics) documents title cards, animated overlays and revisions through chat.
+- Vyra in-app help, “Motion graphics” and “Tool panels,” documents title presets, editable fields and saved presets. Ask the editor for the named help sections to read the current instructions.
+- [Vyra web pricing](/pricing) lists the trial, MCP and built-in AI plans, and resolution limits. Mobile plans are separate.
+
+The prompts are examples to adapt to your footage.

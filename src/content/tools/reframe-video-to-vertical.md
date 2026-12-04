@@ -1,18 +1,19 @@
 ---
 title: "Reframe a 16:9 video to vertical 9:16 without losing the subject"
 description: Vyra reframes horizontal footage for TikTok, Reels, and Shorts with masks that follow whatever you say to keep in frame.
-updated: 2026-09-24
+updated: '2026-12-04'
 category: tools
 facts:
   - "Best for: Repurposing YouTube, webinar, and screen recordings for vertical platforms"
   - "Input: Any 16:9 or 4:3 video"
-  - "Output: 9:16 MP4 up to 4K, or WebM up to 1080p"
-  - "Time: Minutes per clip (TODO confirm)"
+  - "Output: MP4; available resolution depends on your plan and export settings"
   - "Works with: Built-in chat, Claude, ChatGPT, Cursor over MCP"
-  - "Price: 3-day free trial, then plans from $24/mo"
+  - "Web pricing: 3-day trial, then MCP plans from $24/mo or built-in AI plans from $54/mo"
 ---
 
 **Reframing to vertical means picking which part of the wide frame survives the crop. In Vyra a rectangle mask is the crop. You say what to keep centered, and the speaker stays in frame while a screen recording crops to the part you're pointing at.**
+
+The [Vyra MCP editing documentation](/docs/mcp) covers position, scale, masks and keyframe tools.
 
 ## How it works
 
@@ -69,3 +70,13 @@ It crops with the footage. Rebuild titles as text in the vertical version.
 - /prompts/screen-recording-reframe
 - /how-to/repurpose-long-form-to-shorts
 - /tools/picture-in-picture-video-maker
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra MCP editing documentation](/docs/mcp) documents position, scale, masks and keyframe tools.
+- Vyra in-app help, “Masks,” documents rectangular crops and animated masks. Ask the editor for the named help sections to read the current instructions.
+- [Vyra web pricing](/pricing) lists the trial, MCP and built-in AI plans, and resolution limits. Mobile plans are separate.
+
+The prompts are examples to adapt to your footage.

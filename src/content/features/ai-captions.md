@@ -1,7 +1,7 @@
 ---
 title: "AI captions: word-by-word or phrases, one video or fifty"
 description: Vyra captions from its own transcript. Word-by-word or 3-5 word phrases, styled however you describe, and the same style across a batch.
-updated: 2026-09-24
+updated: '2026-12-04'
 category: feature
 reels:
   - DdcjJBPva-m
@@ -9,6 +9,8 @@ reels:
 ---
 
 **Vyra already has every word of your video timestamped. So captions are just a description. Word-by-word for TikTok, 3-5 word phrases if you want them readable, bigger on the words that matter, off during b-roll. Over MCP you can run the same style across fifty videos in one go.**
+
+The [Vyra MCP editing documentation](/docs/mcp) covers styled captions, editable text and timeline operations.
 
 ## How it works
 
@@ -55,8 +57,12 @@ For every project in this folder, add 3-5 word captions in white with a black ou
 ## Limits
 
 - Accuracy depends on the audio. Wind, music under speech, and crosstalk cause mistakes. Quote the fix and it's corrected.
-- Captions use the fonts in Vyra's catalog. The default is Inter Bold.
-- Translation isn't a caption feature yet.
+- Use a font available in your project. The web editor also supports uploading a custom font.
+- Selecting the spoken language identifies the source speech. It does not by itself promise a translated caption track.
+
+## Check the captions before posting
+
+Listen for names, numbers and words that change the meaning. Correct those before export. The [W3C captioning guidance](https://www.w3.org/WAI/media/av/captions/) explains why automatic captions need accuracy checks. Add any important sound information the transcript missed.
 
 ## FAQ
 
@@ -75,3 +81,13 @@ Connect Claude, ChatGPT, or Cursor over MCP and give one instruction that loops 
 - /how-to/choose-captions
 - /features/footage-understanding
 - /mcp
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra MCP editing documentation](/docs/mcp) documents styled captions, editable text and timeline operations.
+- Vyra in-app help, “Captions” and “Custom fonts,” documents source selection, word grouping, corrections and web font uploads. Ask the editor for the named help sections to read the current instructions.
+- [W3C captions guidance](https://www.w3.org/WAI/media/av/captions/) explains the need to review automatic text and include meaningful sound information.
+
+The prompts are examples to adapt to your footage.

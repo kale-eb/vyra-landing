@@ -1,7 +1,7 @@
 ---
 title: Motion graphics from a text prompt
 description: Describe a lower third, an animated list, a callout, or a title and Vyra builds it as a motion graphic timed to your speech.
-updated: '2026-11-15'
+updated: '2026-12-04'
 category: feature
 reels:
   - DXh8TpouYGm
@@ -11,6 +11,8 @@ reels:
 **Say "animate the three tool names on screen one at a time as I say them, stacked on the left, white on a dark bar" and Vyra builds that graphic, timed to your transcript. Lower thirds, big type, callouts, lists that build up and clear. You describe the layout and timing in the prompt.**
 
 A template gives you someone else's graphic. A prompt gives you yours, in your fonts, timed to what you actually said.
+
+The [Vyra motion-graphics documentation](/docs/guide#motion-graphics) covers creating animated overlays and revising them through conversation.
 
 ## How it works
 
@@ -56,7 +58,7 @@ Make the line "this is the part everyone skips" a large caption. Words appear as
 
 ## Limits
 
-- The agent uses the fonts in Vyra's catalog. Default title face is Montserrat Black.
+- Name a font available in your project. If the exact face matters, check it on the finished graphic.
 - No character animation or 3D. This is type, shapes, callouts, and layout.
 - Check a frame after each graphic. Text placement is the thing that most often needs a nudge.
 
@@ -69,7 +71,7 @@ No. "Slide in from the left, small, bottom corner" is enough.
 Yes. Attach it and name what to copy. "Same blocky title with the glow and drop shadow."
 
 **Are the graphics editable after?**
-Yes. Text, position, and timing.
+Yes. Some graphics expose editable fields in Properties. Ask the agent to change anything else, then review the result.
 
 ## Related
 
@@ -77,3 +79,12 @@ Yes. Text, position, and timing.
 - /prompts/motion-graphics
 - /features/ai-captions
 - /formats/listicle-talking-head
+
+## Sources
+
+Checked December 4, 2026.
+
+- [Vyra motion-graphics documentation](/docs/guide#motion-graphics) documents creating animated overlays and revising them through conversation.
+- Vyra in-app help, “Motion graphics,” documents editable fields and changes made through chat. Ask the editor for the named help sections to read the current instructions.
+
+The prompts are examples to adapt to your footage.
