@@ -33,7 +33,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mb-12 text-[15px] text-[var(--foreground-subtle)]">
-          Effective Date: November 28, 2026
+          Effective Date: December 10, 2026
         </p>
 
         <div className="space-y-10 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
@@ -84,7 +84,7 @@ export default function PrivacyPage() {
                 We do not sell, rent, or trade your content, and we do not sell your
                 personal data for money. We never use your content to serve you
                 ads, and your videos, images, audio, and projects never go to our
-                advertising partners. Section 9 explains the limited app data they
+                advertising partners. Section 10 explains the limited app data they
                 do receive.
               </li>
               <li>
@@ -200,7 +200,7 @@ export default function PrivacyPage() {
               <li>Send important service updates</li>
               <li>
                 Measure whether our ads work and reach more people who may want
-                Vyra (see section 9)
+                Vyra (see section 10)
               </li>
             </ul>
           </section>
@@ -258,6 +258,12 @@ export default function PrivacyPage() {
                   Hosting:
                 </span>{" "}
                 Vercel and Railway
+              </li>
+              <li>
+                <span className="font-medium text-[var(--foreground)]">
+                  Connecting accounts you link (YouTube, Google Drive and others):
+                </span>{" "}
+                Composio
               </li>
               <li>
                 <span className="font-medium text-[var(--foreground)]">
@@ -525,7 +531,93 @@ export default function PrivacyPage() {
           {/* 9 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              9. Advertising &amp; Attribution
+              9. Connected YouTube and Google Drive Accounts
+            </h2>
+            <p className="mb-3">
+              You can connect a YouTube channel or a Google Drive in Settings
+              &rarr; Connections, or from the card the assistant shows when you
+              ask it to use one. You sign in with Google and choose what to allow
+              on Google&apos;s own screen. You can connect more than one. Vyra only
+              reads and acts on the accounts you connect, and only for you.
+            </p>
+            <p className="mb-3">
+              Vyra uses YouTube API Services. By connecting a YouTube channel you
+              agree to the{" "}
+              <a href="https://www.youtube.com/t/terms" className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]">YouTube Terms of Service</a>,
+              and Google&apos;s use of your data is described in the{" "}
+              <a href="https://policies.google.com/privacy" className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]">Google Privacy Policy</a>.
+            </p>
+            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+              What we access
+            </h3>
+            <ul className="list-disc space-y-1 pl-6">
+              <li>YouTube, when you connect: your channel&apos;s ID, name, handle, picture and subscriber count.</li>
+              <li>YouTube, when you or the assistant ask: your newest uploads (up to 100) with their title, description, date, length, privacy setting and views, likes and comments; your channel&apos;s subscriber, view and video counts; the newest comments on your videos (their text, the commenter&apos;s name, date, likes and replies); and public YouTube data such as the most popular videos and search results.</li>
+              <li>Google Drive, when you connect: your Google account&apos;s email, name, picture and Drive ID.</li>
+              <li>Google Drive, when you or the assistant ask: the names, types, sizes, dates and folders of your files and of files shared with you, Drive&apos;s search results, and the contents of the files you choose to use or open.</li>
+              <li>Your Google sign-in for these accounts is held, encrypted, by Composio, the service Vyra uses to connect them (section 5). Vyra itself doesn&apos;t store your Google password or tokens.</li>
+            </ul>
+            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+              How we use it
+            </h3>
+            <ul className="list-disc space-y-1 pl-6">
+              <li>To show which channel or Drive is connected, and so the assistant can answer questions about your channel, videos, comments and numbers, and find files in your Drive.</li>
+              <li>To bring the Drive files you choose into your Vyra projects, and to save your finished videos and new folders to your Drive when you ask.</li>
+              <li>To upload a finished video to your channel, only when you post it from Vyra with the title, description and privacy you chose.</li>
+              <li>To comment, reply, moderate comments, change titles, descriptions, thumbnails and playlists, or rename, move, share or delete files, only when you ask the assistant to. In Settings &rarr; Connections you choose what the assistant may do on each account; by default it asks you before it posts, comments, shares or deletes anything.</li>
+              <li>While the assistant works on your request, the AI provider that runs it (section 5) processes this data on our behalf.</li>
+            </ul>
+            <p className="mt-3">
+              <span className="font-medium text-[var(--foreground)]">
+                Vyra&apos;s use and transfer to any other app of information
+                received from Google APIs will adhere to the{" "}
+                <a href="https://developers.google.com/terms/api-services-user-data-policy" className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]">Google API Services User Data Policy</a>,
+                including the Limited Use requirements. Data from your YouTube
+                channel or Google Drive is never used for advertising, never sold,
+                never used to train AI models, and never read by people at Vyra
+                except with your permission, for security, or where the law
+                requires it.
+              </span>
+            </p>
+            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+              How long we keep it
+            </h3>
+            <ul className="list-disc space-y-1 pl-6">
+              <li>Your channel&apos;s or Google account&apos;s ID, name and picture: while the account is connected.</li>
+              <li>Your videos, comments and Drive listings: not stored. Vyra reads them from Google when it needs them and keeps them in memory for up to 10 minutes.</li>
+              <li>Your channel&apos;s counts: one entry for each day the assistant reads them, kept while you&apos;re connected so it can see how they change.</li>
+              <li>Which Drive folders the assistant has looked at, the files it saw there and the folders you pinned: kept while you&apos;re connected, so it can tell you what&apos;s new.</li>
+              <li>Drive files you bring into Vyra become part of your projects and library, like any upload, until you delete them.</li>
+              <li>Tables the assistant saves while working with your YouTube data: until you delete them or disconnect.</li>
+            </ul>
+            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+              Deleting it
+            </h3>
+            <p>
+              Disconnect in Settings &rarr; Connections. We end Vyra&apos;s access
+              and delete the account&apos;s details and what we kept from it as
+              described above, except the files you brought into your projects.
+              You can also remove Vyra at any time in your{" "}
+              <a href="https://myaccount.google.com/connections" className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]">Google Account</a>{" "}
+              (or at{" "}
+              <a href="https://security.google.com/settings/security/permissions" className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]">security.google.com/settings/security/permissions</a>).
+              Vyra then can&apos;t read or act on that account any more, and we
+              delete what we kept from it within 30 days. Videos you posted stay
+              on YouTube, and files Vyra saved stay in your Drive, until you
+              delete them there. What you and the assistant said in chat stays in
+              your chat history like any other message, until you delete it or
+              your account. For anything else, email{" "}
+              <a href="mailto:caleb@usevyra.com" className="underline">
+                caleb@usevyra.com
+              </a>
+              .
+            </p>
+          </section>
+
+          {/* 10 */}
+          <section>
+            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+              10. Advertising &amp; Attribution
             </h2>
             <p className="mb-3">
               We advertise Vyra, and on our iPhone app we use these partners to see
@@ -584,10 +676,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 10 */}
+          {/* 11 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              10. Data Sharing
+              11. Data Sharing
             </h2>
             <p className="mb-3">
               We do not sell your content, and we do not sell your personal
@@ -599,7 +691,7 @@ export default function PrivacyPage() {
                 to operate Vyra
               </li>
               <li>
-                With the advertising and measurement partners in section 9, as
+                With the advertising and measurement partners in section 10, as
                 described there
               </li>
               <li>
@@ -624,10 +716,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 11 */}
+          {/* 12 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              11. Data Security
+              12. Data Security
             </h2>
             <p>
               We implement strong, layered security measures, including encryption
@@ -639,10 +731,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 12 */}
+          {/* 13 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              12. International Data Transfers
+              13. International Data Transfers
             </h2>
             <p>
               Vyra is operated from the United States, and our infrastructure and
@@ -655,10 +747,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 13 */}
+          {/* 14 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              13. Cookies &amp; Local Storage
+              14. Cookies &amp; Local Storage
             </h2>
             <p>
               We use cookies and browser storage to maintain your login session
@@ -667,10 +759,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 14 */}
+          {/* 15 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              14. Data Retention
+              15. Data Retention
             </h2>
             <p>
               We retain your content and account data while your account is
@@ -689,10 +781,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 15 */}
+          {/* 16 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              15. Your Rights
+              16. Your Rights
             </h2>
             <p className="mb-2">
               Depending on where you live, you may have the right to:
@@ -712,7 +804,7 @@ export default function PrivacyPage() {
               - including the right to know, delete, and opt out of the
               &quot;sale&quot; or &quot;sharing&quot; of personal information.
               We do not sell personal information for money, but the advertising
-              activity in section 9 may count as &quot;sharing,&quot; or in some
+              activity in section 10 may count as &quot;sharing,&quot; or in some
               cases a &quot;sale,&quot; under California and similar state laws. To
               exercise any of these rights, including opting out of that activity,
               contact us at{" "}
@@ -726,10 +818,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 16 */}
+          {/* 17 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              16. Children&apos;s Privacy
+              17. Children&apos;s Privacy
             </h2>
             <p>
               Vyra is not intended for users under 13 (or the minimum age of
@@ -739,10 +831,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 17 */}
+          {/* 18 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              17. Changes to This Policy
+              18. Changes to This Policy
             </h2>
             <p>
               We may update this policy at any time, and will update the effective
@@ -755,10 +847,10 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          {/* 18 */}
+          {/* 19 */}
           <section>
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
-              18. Contact Us
+              19. Contact Us
             </h2>
             <p>Questions about this Privacy Policy? Contact us at:</p>
             <p className="mt-2">

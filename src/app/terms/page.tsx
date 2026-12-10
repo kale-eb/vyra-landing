@@ -33,7 +33,7 @@ export default function TermsPage() {
           Terms of Service
         </h1>
         <p className="mb-12 text-[15px] text-[var(--foreground-subtle)]">
-          Effective Date: February 3, 2026
+          Effective Date: December 10, 2026
         </p>
 
         <div className="space-y-10 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
@@ -61,6 +61,16 @@ export default function TermsPage() {
               add captions, and export finished videos. The Service includes a
               web-based editor, AI agent, and cloud-based processing
               infrastructure.
+            </p>
+            <p className="mt-3">
+              Vyra&apos;s YouTube features use YouTube API Services. By
+              connecting a YouTube channel to Vyra, you agree to be bound by the{" "}
+              <a href="https://www.youtube.com/t/terms" className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]">YouTube Terms of Service</a>
+              . How Vyra handles data from YouTube and Google Drive is described
+              in our <Link href="/privacy" className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]">Privacy Policy</Link>, and
+              Google&apos;s in the{" "}
+              <a href="https://policies.google.com/privacy" className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]">Google Privacy Policy</a>
+              .
             </p>
           </section>
 
