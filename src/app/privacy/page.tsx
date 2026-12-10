@@ -601,8 +601,8 @@ export default function PrivacyPage() {
               <a href="https://myaccount.google.com/connections" className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]">Google Account</a>{" "}
               (or at{" "}
               <a href="https://security.google.com/settings/security/permissions" className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]">security.google.com/settings/security/permissions</a>).
-              Vyra then can&apos;t read or act on that account any more, and we
-              delete what we kept from it within 30 days. Videos you posted stay
+              Vyra then can&apos;t read or act on that account any more; disconnect
+              it in Vyra too to delete what we kept, or email us. Videos you posted stay
               on YouTube, and files Vyra saved stay in your Drive, until you
               delete them there. What you and the assistant said in chat stays in
               your chat history like any other message, until you delete it or
