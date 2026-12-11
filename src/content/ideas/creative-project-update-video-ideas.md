@@ -1,7 +1,7 @@
 ---
 title: "Creative project update video ideas for an ongoing series"
 description: "Start with the last state a returning viewer may remember, then show the change made since that point."
-updated: '2026-11-23'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 facts: []
@@ -52,6 +52,10 @@ Describe the progress the footage supports. An honest remaining question can giv
 ## Sources
 
 Checked November 23, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts and briefs are original editorial suggestions. The related creator reel is an existing edit, not a test of these briefs.
+
+## More specific filming plans
+
+- [mural progress video ideas](/ideas/mural-progress-video-ideas)
 
 ## Related
 

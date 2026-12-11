@@ -301,6 +301,10 @@ You can skip it. A silent vlog with natural sound works, and so does a voiceover
 **How do I edit hours of vlog footage?**
 Upload all of it to Vyra and describe the cut you want. It transcribes every word and describes every scene, so it can find the best clip of each place without you scrubbing through.
 
+## More specific filming plans
+
+- [mini documentary video ideas](/ideas/mini-documentary-video-ideas)
+
 ## Related
 
 - /how-to/vlog

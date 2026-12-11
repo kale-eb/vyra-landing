@@ -1,7 +1,7 @@
 ---
 title: "Sketchbook flipthrough video ideas that give each page time"
 description: "Choose the pages that explain one thread in your sketchbook."
-updated: '2026-11-26'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 reels:
@@ -51,6 +51,10 @@ Keep the page visible while its explanation is readable. Text cannot make a deta
 ## Sources
 
 Checked November 26, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. Filming concepts and briefs are original editorial suggestions. The related creator reel is an existing edit rather than a performed test of these ideas.
+
+## More specific filming plans
+
+- [drawing from life video ideas](/ideas/drawing-from-life-video-ideas)
 
 ## Related
 

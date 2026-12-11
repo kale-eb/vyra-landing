@@ -1,7 +1,7 @@
 ---
 title: "Video ideas for an art attempt that did not work"
 description: "Show the result that failed and the part of the process that helps explain it."
-updated: '2026-11-22'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 facts: []
@@ -52,6 +52,10 @@ A sequence alone cannot establish a cause. Describe observations and verified te
 ## Sources
 
 Checked November 22, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts, prompts and review criteria are original editorial suggestions, not measured customer results. The related creator reel illustrates storytelling with filmed material.
+
+## More specific filming plans
+
+- [drawing critique video ideas](/ideas/drawing-critique-video-ideas)
 
 ## Related
 

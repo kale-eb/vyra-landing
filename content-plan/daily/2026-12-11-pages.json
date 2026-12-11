@@ -1,0 +1,382 @@
+[
+  {
+    "url": "/ideas/artist-statement-video-ideas",
+    "file": "src/content/ideas/artist-statement-video-ideas.md",
+    "readerJob": "Explain one choice in a body of work using the pieces themselves. An artist statement video should help someone look at the work, even if they have never met you.",
+    "existingParent": "/ideas/artist-introduction-video-ideas",
+    "format": "/formats/process-video",
+    "uniqueContribution": [
+      "The same question in three pieces",
+      "A material that carries the meaning",
+      "What changed during the series"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Do I need to appear on camera?",
+      "Should I include every work in the series?"
+    ],
+    "media": "DL3dH-7sK9U",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/commission-progress-update-video-ideas",
+    "file": "src/content/ideas/commission-progress-update-video-ideas.md",
+    "readerJob": "Make a commission update answer what has changed, what still needs a decision and what happens next. This is a working update for the client rather than a finished-piece reveal.",
+    "existingParent": "/ideas/first-commission-video-ideas",
+    "format": "/formats/process-video",
+    "uniqueContribution": [
+      "The approved part and the open question",
+      "A detail the client cannot see in a photo",
+      "The next stage before delivery"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Can I use the same video as a public Reel?",
+      "How many feedback questions should I ask?"
+    ],
+    "media": "DL3dH-7sK9U",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/color-mixing-video-ideas",
+    "file": "src/content/ideas/color-mixing-video-ideas.md",
+    "readerJob": "Show the starting colors, the mixture and the dried or finished result when you have it. A color mixing video is easier to follow when the viewer can see what changed between swatches.",
+    "existingParent": "/ideas/material-test-video-ideas",
+    "format": "/formats/tutorial",
+    "uniqueContribution": [
+      "One small addition at a time",
+      "The mixture beside its destination",
+      "Wet next to dry"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Should I give a mixing ratio?",
+      "Can I speed up the mixing?"
+    ],
+    "media": "DY4pVwtu3KD",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/artwork-scale-video-ideas",
+    "file": "src/content/ideas/artwork-scale-video-ideas.md",
+    "readerJob": "Give the viewer a familiar size reference and a whole-piece view. Close-ups can explain texture, but they cannot show how large an artwork is by themselves.",
+    "existingParent": "/ideas/portfolio-selection-video-ideas",
+    "format": "/formats/before-after-transformation",
+    "uniqueContribution": [
+      "From hand detail to whole wall",
+      "A piece in the room",
+      "Three sizes side by side"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Is a close-up enough to show scale?",
+      "Should I fill the vertical frame with the artwork?"
+    ],
+    "media": "DL3dH-7sK9U",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/art-lighting-comparison-video-ideas",
+    "file": "src/content/ideas/art-lighting-comparison-video-ideas.md",
+    "readerJob": "Compare the same artwork under clearly labeled lighting conditions. Keep the framing and editing treatment comparable so viewers can see the light rather than a different crop or grade.",
+    "existingParent": "/ideas/photography-video-ideas",
+    "format": "/formats/tutorial",
+    "uniqueContribution": [
+      "Window light and evening light",
+      "The reflective patch",
+      "The studio viewing position"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Can this prove that a lamp has accurate color?",
+      "Should I remove glare from the comparison?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/art-installation-video-ideas",
+    "file": "src/content/ideas/art-installation-video-ideas.md",
+    "readerJob": "Show how the work relates to the space before showing the finished arrangement. An installation video can explain placement, assembly or the viewing route without becoming a general exhibition recap.",
+    "existingParent": "/ideas/art-exhibition-video-ideas",
+    "format": "/formats/before-after-transformation",
+    "uniqueContribution": [
+      "The empty space and the final placement",
+      "One placement decision",
+      "The route through the work"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Do I need to include the whole installation process?",
+      "How is this different from an exhibition recap?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/drawing-critique-video-ideas",
+    "file": "src/content/ideas/drawing-critique-video-ideas.md",
+    "readerJob": "Show one drawing decision, explain what you noticed and compare the revision. A focused critique is easier to use than a fast list of everything you dislike about the drawing.",
+    "existingParent": "/ideas/failed-art-attempt-video-ideas",
+    "format": "/formats/tutorial",
+    "uniqueContribution": [
+      "One edge that changed the pose",
+      "A value check before the details",
+      "The correction you decided against"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Should I critique the whole drawing in one video?",
+      "Can I show a revision I have not made physically?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/drawing-from-life-video-ideas",
+    "file": "src/content/ideas/drawing-from-life-video-ideas.md",
+    "readerJob": "Let the viewer compare the subject with the marks you choose. A drawing-from-life video should show your viewing position and the decisions on the page, rather than only the moving pencil.",
+    "existingParent": "/ideas/sketchbook-flipthrough-video-ideas",
+    "format": "/formats/process-video",
+    "uniqueContribution": [
+      "The same object from one position",
+      "A short observation before each mark",
+      "What moved during the drawing"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Do I need a second camera?",
+      "Should the page stay on screen the entire time?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/prop-making-video-ideas",
+    "file": "src/content/ideas/prop-making-video-ideas.md",
+    "readerJob": "Show what the prop needs to look like or do, then the construction choice that gets it there. Separate a display object from something expected to carry weight or withstand use.",
+    "existingParent": "/ideas/material-test-video-ideas",
+    "format": "/formats/process-video",
+    "uniqueContribution": [
+      "The silhouette before the surface",
+      "The joint behind the finished shape",
+      "A finish under the intended light"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Should I start with the tools or the finished prop?",
+      "Can I shorten repeated assembly footage?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/embroidery-video-ideas",
+    "file": "src/content/ideas/embroidery-video-ideas.md",
+    "readerJob": "Show how stitches, thread and fabric work together in the piece. An embroidery video can explain a color decision, a repaired section or the back of the work without compressing every stitch into a blur.",
+    "existingParent": "/ideas/sewing-video-ideas",
+    "format": "/formats/tutorial",
+    "uniqueContribution": [
+      "The thread color on the fabric",
+      "The front and the back",
+      "Undoing one section"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Do I need to show every stitch?",
+      "Should I hide the back of the work?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/bookbinding-video-ideas",
+    "file": "src/content/ideas/bookbinding-video-ideas.md",
+    "readerJob": "Show the book in use as well as the assembly. A bookbinding video becomes easier to understand when the viewer can see how the fold, sewing or cover affects the finished opening.",
+    "existingParent": "/ideas/repair-video-ideas",
+    "format": "/formats/process-video",
+    "uniqueContribution": [
+      "The fold and the opened page",
+      "A cover decision with two samples",
+      "A repair that changes the opening"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Should I show a finished page turn?",
+      "Can I use a fragile old book for the before shot?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/paper-craft-video-ideas",
+    "file": "src/content/ideas/paper-craft-video-ideas.md",
+    "readerJob": "Keep the relationship between the flat sheet and finished form visible. A paper craft video should help someone understand the order of layers, folds or cuts without needing to guess what disappeared between shots.",
+    "existingParent": "/ideas/handmade-gift-video-ideas",
+    "format": "/formats/tutorial",
+    "uniqueContribution": [
+      "Flat sheet to standing shape",
+      "The layer that changes the picture",
+      "A test fold before the good paper"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Should I remove the rough paper trial?",
+      "Can a fast montage replace the instructions?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/urban-sketching-video-ideas",
+    "file": "src/content/ideas/urban-sketching-video-ideas.md",
+    "readerJob": "Show the place, the view you chose and the sketch made from that position. An urban sketching video can explain selection and simplification without turning into a general travel recap.",
+    "existingParent": "/ideas/travel-video-postcard-ideas",
+    "format": "/formats/process-video",
+    "uniqueContribution": [
+      "What stayed outside the frame",
+      "A moving street and a still drawing",
+      "The last light on the building"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Does every location shot need to match the drawing?",
+      "How can I edit a session I did not record while drawing?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/mural-progress-video-ideas",
+    "file": "src/content/ideas/mural-progress-video-ideas.md",
+    "readerJob": "Record the wall from a repeatable position, then use details to explain a stage of the mural. A progress video should show both the work done and the size of the area still unfinished.",
+    "existingParent": "/ideas/creative-project-update-video-ideas",
+    "format": "/formats/before-after-transformation",
+    "uniqueContribution": [
+      "One wall over several days",
+      "A section at working distance",
+      "The interruption in the process"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "How do I show progress without a timelapse?",
+      "Should the last shot hide unfinished areas?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/campus-club-video-ideas",
+    "file": "src/content/ideas/campus-club-video-ideas.md",
+    "readerJob": "Show an actual activity and what a new member would do there. A campus club video needs a clearer invitation than a montage of people who already know one another.",
+    "existingParent": "/ideas/workshop-recap-video-ideas",
+    "format": "/formats/day-in-the-life-story",
+    "uniqueContribution": [
+      "The first ten minutes of a meeting",
+      "One job behind the event",
+      "A beginner question answered in the room"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Should I start with the club logo?",
+      "Can I reuse last term's footage?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/science-project-video-ideas",
+    "file": "src/content/ideas/science-project-video-ideas.md",
+    "readerJob": "Separate the question, the recorded observation and the explanation. A science project video should make the evidence easy to inspect without turning a small demonstration into a stronger conclusion than it supports.",
+    "existingParent": "/ideas/material-test-video-ideas",
+    "format": "/formats/tutorial",
+    "uniqueContribution": [
+      "The comparison under the same conditions",
+      "An observation over time",
+      "A result that changed the next question"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Can I leave out a result that does not fit the explanation?",
+      "Should I call this proof?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/reuse-project-video-ideas",
+    "file": "src/content/ideas/reuse-project-video-ideas.md",
+    "readerJob": "Show the original object, the change you made and how it works afterward. A reuse video can explain a practical decision without claiming an environmental benefit that you have not measured.",
+    "existingParent": "/ideas/repair-video-ideas",
+    "format": "/formats/before-after-transformation",
+    "uniqueContribution": [
+      "The object with a new job",
+      "The part you kept and the part you replaced",
+      "A week after the makeover"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Can I call the project zero waste?",
+      "Should I include a later problem?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/museum-visit-video-ideas",
+    "file": "src/content/ideas/museum-visit-video-ideas.md",
+    "readerJob": "Choose one thing you noticed and connect the permitted recordings to that observation. A museum visit video does not need to show every room to say something useful about the visit.",
+    "existingParent": "/ideas/art-exhibition-video-ideas",
+    "format": "/formats/vlog",
+    "uniqueContribution": [
+      "One work and the detail you returned to",
+      "A route through one idea",
+      "The note made after leaving"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "How can I cover a room where filming was not allowed?",
+      "Should I include every artwork I filmed?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/photo-selection-video-ideas",
+    "file": "src/content/ideas/photo-selection-video-ideas.md",
+    "readerJob": "Show a small set of photographs, the choice you made and the visible reason. A photo selection video should help the viewer compare frames rather than merely watch thumbnails pass by.",
+    "existingParent": "/ideas/photography-video-ideas",
+    "format": "/formats/tutorial",
+    "uniqueContribution": [
+      "The moment just before the chosen frame",
+      "The crop that changed the reading",
+      "A technically imperfect frame you kept"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "How many photographs should I compare?",
+      "Can I change the crop during the comparison?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  },
+  {
+    "url": "/ideas/mini-documentary-video-ideas",
+    "file": "src/content/ideas/mini-documentary-video-ideas.md",
+    "readerJob": "Choose a small question your existing recordings can answer. A mini documentary needs a clear subject, evidence and ending more than it needs a large amount of footage.",
+    "existingParent": "/ideas/vlog-ideas",
+    "format": "/formats/story-time",
+    "uniqueContribution": [
+      "One object with several owners",
+      "A place at two times of day",
+      "A task nobody sees happening"
+    ],
+    "demand": "Bounded editorial hypothesis adjacent to growing ideas/hook queries; no invented keyword volume.",
+    "faqQuestions": [
+      "Do I need interviews?",
+      "How do I shorten a quotation without changing its meaning?"
+    ],
+    "media": "Original worked filming examples, no claimed completed shoot",
+    "source": "https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012"
+  }
+]

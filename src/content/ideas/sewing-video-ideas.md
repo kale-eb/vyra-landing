@@ -1,7 +1,7 @@
 ---
 title: "Sewing video ideas for a repair or finished garment"
 description: "Three sewing video ideas for a repair or finished garment with specific shots to film and an editing brief to adapt to your footage."
-updated: '2026-11-20'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 facts: []
@@ -52,6 +52,10 @@ Review the crop and avoid cutting away before the viewer can see the pattern. Ch
 ## Sources
 
 Checked November 20, 2026. The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts and brief are original suggestions for your footage. The related creator reel is an example of storytelling with filmed material.
+
+## More specific filming plans
+
+- [embroidery video ideas](/ideas/embroidery-video-ideas)
 
 ## Related
 

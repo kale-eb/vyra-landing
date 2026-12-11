@@ -1,7 +1,7 @@
 ---
 title: "Material-test video ideas with a fair comparison"
 description: "Keep the conditions of a material comparison visible."
-updated: '2026-11-22'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 facts: []
@@ -52,6 +52,12 @@ Describe what happened in the test you recorded. Keep broader safety, durability
 ## Sources
 
 Checked November 22, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts, prompts and review criteria are original editorial suggestions, not measured customer results. The related creator reel illustrates storytelling with filmed material.
+
+## More specific filming plans
+
+- [color mixing video ideas](/ideas/color-mixing-video-ideas)
+- [prop making video ideas](/ideas/prop-making-video-ideas)
+- [science project video ideas](/ideas/science-project-video-ideas)
 
 ## Related
 

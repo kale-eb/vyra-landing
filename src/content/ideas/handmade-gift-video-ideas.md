@@ -1,7 +1,7 @@
 ---
 title: "Handmade gift video ideas from the choice to the finished piece"
 description: "Show the specific choice that makes the gift personal, then the work and the finished detail."
-updated: '2026-11-26'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 reels:
@@ -51,6 +51,10 @@ Show only what is appropriate to publish. Crop identifying details before assemb
 ## Sources
 
 Checked November 26, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. Filming concepts and briefs are original editorial suggestions. The related creator reel is an existing edit rather than a performed test of these ideas.
+
+## More specific filming plans
+
+- [paper craft video ideas](/ideas/paper-craft-video-ideas)
 
 ## Related
 
