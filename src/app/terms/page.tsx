@@ -267,9 +267,25 @@ export default function TermsPage() {
             <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
               13. Governing Law
             </h2>
+            {/* LEGAL PLACEHOLDER: Caleb picks the governing-law state and the courts
+                (likely California, where Vyra operates, or Delaware, if that is where Vyra Inc.
+                is incorporated) and has counsel review this section before it is published. */}
             <p>
-              These Terms are governed by the laws of the jurisdiction in which
-              Vyra operates, without regard to conflict of law principles.
+              These Terms, and any dispute arising out of or relating to them or
+              the Service, are governed by the laws of the State of
+              [JURISDICTION: California or Delaware] and the federal laws of the
+              United States that apply there, without regard to conflict of law
+              principles. The United Nations Convention on Contracts for the
+              International Sale of Goods does not apply.
+            </p>
+            <p className="mt-3">
+              Any such dispute will be brought only in the state or federal
+              courts located in [VENUE: county and state], and you and Vyra
+              consent to the personal jurisdiction of those courts. Nothing in
+              this section stops either party from seeking injunctive relief in
+              any court of competent jurisdiction to protect its intellectual
+              property, or limits any right you have under the mandatory consumer
+              protection laws of the place where you live.
             </p>
           </section>
 
@@ -284,10 +300,10 @@ export default function TermsPage() {
             <p className="mt-2">
               Email:{" "}
               <a
-                href="mailto:caleb@usevyra.com"
+                href="mailto:support@usevyra.com"
                 className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]"
               >
-                caleb@usevyra.com
+                support@usevyra.com
               </a>
             </p>
           </section>

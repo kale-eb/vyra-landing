@@ -189,7 +189,7 @@ export default function AboutPage() {
             <a href="https://discord.com/invite/mFWxyvg4Nj" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
               our Discord
             </a>{" "}
-            or sulanzhangart@gmail.com. {/* TODO: confirm public contact email */}
+            or <a href="mailto:support@usevyra.com" className="underline underline-offset-2">support@usevyra.com</a>.
           </p>
         </section>
 

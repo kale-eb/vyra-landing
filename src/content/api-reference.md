@@ -6,7 +6,7 @@ Send footage and say what you want. Get a finished video back. The API runs the 
 - This guide as Markdown: https://www.usevyra.com/docs/api.md
 - OpenAPI 3.1 spec: https://www.usevyra.com/openapi.json
 - Sign up for the API: https://app.usevyra.com/?for=api
-- Questions: caleb@usevyra.com
+- Questions: support@usevyra.com
 
 ## Get a key
 
@@ -564,7 +564,7 @@ Add funds in Settings → Developer, through Stripe, $10 to $5,000 at a time. No
 - Once your footage is measured, the video holds the most it can cost. If your balance does not cover that, the video fails with `INSUFFICIENT_BALANCE` and costs nothing.
 - A finished video is charged what it cost and the rest of the hold comes back. A failed video gives the whole hold back.
 - Funds run out a year after you add them. The oldest are spent first.
-- The balance is not refundable. Questions about it go to caleb@usevyra.com.
+- The balance is not refundable. Questions about it go to support@usevyra.com.
 
 How much you have added in all sets how many videos you can have being made at once. Variations of one video count once. Spending does not lower it.
 
@@ -575,7 +575,7 @@ How much you have added in all sets how many videos you can have being made at o
 | $250 | 20 |
 | $1,000 | 50 |
 
-Need more than 50? Email caleb@usevyra.com. When we are very busy, a new video waits as `queued` until one finishes.
+Need more than 50? Email support@usevyra.com. When we are very busy, a new video waits as `queued` until one finishes.
 
 ## Checking your balance
 

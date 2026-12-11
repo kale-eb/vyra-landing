@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ClientTabs } from "./client-tabs";
+import mcpTools from "@/content/mcp-tools.json";
 import { SITE_URL } from "@/lib/content";
 import { MCP_SETUP_VIDEO_URL, videoJsonLd } from "@/lib/video-metadata";
 
@@ -46,9 +47,10 @@ export default function McpDocsPage() {
           MCP Server
         </h1>
         <p className="mb-12 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
-          Connect Claude Code, Codex, or any MCP-compatible agent to control your Vyra editor remotely.
-          The agent can view your timeline, add media, edit properties, apply effects, and more -
-          all while you see changes in real time in your browser.
+          Connect Claude, ChatGPT, Codex, Cursor, or any MCP-compatible agent to edit your Vyra projects.
+          The agent can view your timeline, add media, edit properties, apply effects, export, and more. It
+          works on Vyra&apos;s servers, so nothing needs to be open on your side, and every change shows up in
+          the Vyra web and iPhone apps.
         </p>
 
         <div className="space-y-12 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
@@ -105,8 +107,12 @@ export default function McpDocsPage() {
               </Step>
               <Step number={2} title="Start editing">
                 <p>
-                  Ask the agent to edit your video. It has access to 50+ tools covering the full editing workflow,
-                  plus voiceover, image, sound effect, and music generation. It can work on several projects at once.
+                  Ask the agent to edit your video. It has{" "}
+                  <Link href="/docs/mcp/tools" className="text-[var(--brand-blue)] underline underline-offset-2">
+                    {mcpTools.tools.length} tools
+                  </Link>{" "}
+                  covering the full editing workflow, plus voiceover, image, sound effect, and music generation. It
+                  can work on several projects at once.
                 </p>
               </Step>
               <Step number={3} title="Review in the app">
@@ -136,7 +142,7 @@ export default function McpDocsPage() {
                   <li>View timeline state, tracks, items, and timing</li>
                   <li>Search footage by visual content, transcript, location, or date</li>
                   <li>Capture screenshots of the canvas at any timestamp</li>
-                  <li>Search stock media (Pexels, Freesound)</li>
+                  <li>Search stock media (Pexels, Unsplash)</li>
                 </CapabilityGroup>
                 <CapabilityGroup title="Edit & Build">
                   <li>Add video, audio, images to the timeline with trim control</li>
@@ -156,6 +162,13 @@ export default function McpDocsPage() {
                   <li>Add assets from your library or stock to a project</li>
                   <li>Manage markers and consolidate tracks</li>
                 </CapabilityGroup>
+                <p className="text-[13px] text-[var(--foreground-muted)]">
+                  See every tool and what it does in{" "}
+                  <Link href="/docs/mcp/tools" className="text-[var(--brand-blue)] underline underline-offset-2">
+                    the MCP tool list
+                  </Link>
+                  .
+                </p>
               </div>
             </details>
           </section>
@@ -178,12 +191,12 @@ export default function McpDocsPage() {
               Managing Sessions
             </h2>
             <p>
-              You can view active MCP sessions and revoke access from{" "}
+              You can see connected agents and sign them all out from{" "}
               <a href="https://app.usevyra.com/settings" className="text-[var(--brand-blue)] underline underline-offset-2">
                 Settings &rarr; External Agent
               </a>{" "}
-              in the Vyra app. When an agent is connected, a &quot;MCP&quot; tab appears alongside
-              your chat panel showing tool activity in real time.
+              in the Vyra web app. A signed-out agent has to sign in and be approved again. You can also remove
+              the Vyra connector in your AI client.
             </p>
           </section>
 
@@ -209,8 +222,8 @@ export default function McpDocsPage() {
                 Your client is still using the old tool list from before the headless server. Refresh the tools
                 list, reconnect the Vyra MCP connector, start a new session, and reload your AI app. Still stuck?
                 Email{" "}
-                <a href="mailto:caleb@usevyra.com" className="text-[var(--brand-blue)] underline underline-offset-2">
-                  caleb@usevyra.com
+                <a href="mailto:support@usevyra.com" className="text-[var(--brand-blue)] underline underline-offset-2">
+                  support@usevyra.com
                 </a>
                 .
               </div>

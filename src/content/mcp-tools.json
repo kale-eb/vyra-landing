@@ -1,0 +1,805 @@
+{
+  "source": "kale-eb/velocity@283efa62b",
+  "tools": [
+    {
+      "name": "listProjects",
+      "title": "List Projects",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Projects",
+      "summary": "List your Vyra projects, newest first, with who is editing each one and a link to open it in the editor."
+    },
+    {
+      "name": "createProject",
+      "title": "Create Project",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Projects",
+      "summary": "Create a new, blank project at a chosen size and frame rate."
+    },
+    {
+      "name": "lockTimeline",
+      "title": "Lock Timeline",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Projects",
+      "summary": "Take a project's editing lock. While the agent holds it, the editor and phone app show the project read-only."
+    },
+    {
+      "name": "unlockTimeline",
+      "title": "Unlock Timeline",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Projects",
+      "summary": "Release the editing lock so you and other agents can edit again."
+    },
+    {
+      "name": "context",
+      "title": "View Timeline",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "Read the timeline: tracks, items, timing, transitions and, on request, more detail."
+    },
+    {
+      "name": "viewItemDetails",
+      "title": "View Item Details",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "Inspect timeline items or project assets: analysis, transcript, dimensions and timing."
+    },
+    {
+      "name": "fonts",
+      "title": "Browse Fonts",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "Browse fonts and Vyra's recommended choices for a style and text role."
+    },
+    {
+      "name": "listEffects",
+      "title": "List Effects",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "List the available effects by category."
+    },
+    {
+      "name": "getEffectDetails",
+      "title": "Get Effect Details",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "Get an effect's description, supported item types and parameters."
+    },
+    {
+      "name": "listCaptionTemplates",
+      "title": "List Caption Templates",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "List caption templates with their names, tags and colors."
+    },
+    {
+      "name": "viewMaskFrame",
+      "title": "View Mask Frame",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "Show a source frame of a video for drawing a precise smart-mask selection."
+    },
+    {
+      "name": "previewSmartMask",
+      "title": "Preview Smart Mask",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "Preview an AI object selection on a source frame before tracking it."
+    },
+    {
+      "name": "addCaptions",
+      "title": "Add Captions",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Generate captions from the transcript, optionally split by speaker."
+    },
+    {
+      "name": "addLayout",
+      "title": "Add Layout",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Add a grid or picture-in-picture layout and fill its cells."
+    },
+    {
+      "name": "addMedia",
+      "title": "Add Media",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Place video, audio or images from the project on a track, singly or in batches."
+    },
+    {
+      "name": "addMotionGraphic",
+      "title": "Add Motion Graphic",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Place a motion graphic on an overlay track."
+    },
+    {
+      "name": "addShape",
+      "title": "Add Shape",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Add a vector shape or an adjustment layer."
+    },
+    {
+      "name": "addText",
+      "title": "Add Text",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Add a text overlay with position, size and font."
+    },
+    {
+      "name": "applyPreset",
+      "title": "Apply Preset",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Apply a preset from the catalog to items."
+    },
+    {
+      "name": "applyTransition",
+      "title": "Apply Transition",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Add, change or remove a transition between items."
+    },
+    {
+      "name": "changeTrack",
+      "title": "Change Track",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Move an item to another compatible track."
+    },
+    {
+      "name": "cloneItem",
+      "title": "Clone Item",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Duplicate an item with its properties, effects, masks and keyframes."
+    },
+    {
+      "name": "consolidateTracks",
+      "title": "Consolidate Tracks",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Pack items onto fewer tracks without changing what is on screen."
+    },
+    {
+      "name": "createMask",
+      "title": "Create Mask",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Effects, masks and animation",
+      "summary": "Create a mask on an item from a preset shape or custom points."
+    },
+    {
+      "name": "deleteItems",
+      "title": "Delete Items",
+      "readOnly": false,
+      "destructive": true,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Delete items from the timeline, and the captions made from them."
+    },
+    {
+      "name": "editAllCaptionStyles",
+      "title": "Edit All Caption Styles",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Restyle every caption on a track at once."
+    },
+    {
+      "name": "editLayout",
+      "title": "Edit Layout",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Change a layout's style or the media in its cells."
+    },
+    {
+      "name": "editMaskProperties",
+      "title": "Edit Mask Properties",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Effects, masks and animation",
+      "summary": "Change a mask's feather, opacity, mode, expansion or inversion."
+    },
+    {
+      "name": "editMotionGraphic",
+      "title": "Edit Motion Graphic",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "View or change the code of a motion graphic on the timeline."
+    },
+    {
+      "name": "editProperties",
+      "title": "Edit Properties",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Change an item's content or visual, styling and audio properties."
+    },
+    {
+      "name": "manageMarkers",
+      "title": "Manage Markers",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Add, update or remove timeline markers."
+    },
+    {
+      "name": "manageTrack",
+      "title": "Manage Track",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Create, delete, rename, reorder, mute, solo, lock, hide or set the volume of tracks."
+    },
+    {
+      "name": "manageTrackGroup",
+      "title": "Manage Track Group",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Group tracks into a layer and manage the group."
+    },
+    {
+      "name": "moveItem",
+      "title": "Move Item",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Move one or more items in time or across tracks."
+    },
+    {
+      "name": "removeBackground",
+      "title": "Remove Background",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Effects, masks and animation",
+      "summary": "Select the foreground subject of a video and remove the background."
+    },
+    {
+      "name": "removeMask",
+      "title": "Remove Mask",
+      "readOnly": false,
+      "destructive": true,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Effects, masks and animation",
+      "summary": "Remove a mask from an item."
+    },
+    {
+      "name": "reorderItems",
+      "title": "Reorder Items",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Insert existing items before or after another item."
+    },
+    {
+      "name": "resizeCanvas",
+      "title": "Resize Canvas",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Change the canvas size or frame rate."
+    },
+    {
+      "name": "setFilter",
+      "title": "Set Filter",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Effects, masks and animation",
+      "summary": "Put a named filter on video or image clips, or take it off."
+    },
+    {
+      "name": "setTimeRemap",
+      "title": "Set Time Remap",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Set a variable-speed curve on a video clip."
+    },
+    {
+      "name": "slipItem",
+      "title": "Slip Item",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Shift the source content inside an item without moving it."
+    },
+    {
+      "name": "splitItem",
+      "title": "Split Item",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Split an item at a point in time."
+    },
+    {
+      "name": "syncAndSwap",
+      "title": "Sync And Swap",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Sync a second camera angle to a clip by its transcript and swap it in."
+    },
+    {
+      "name": "trackSmartMask",
+      "title": "Track Smart Mask",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Effects, masks and animation",
+      "summary": "Track a previewed AI selection through a video and add it as a mask."
+    },
+    {
+      "name": "transformItem",
+      "title": "Transform Item",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Position, scale, rotate or fit items to the canvas."
+    },
+    {
+      "name": "trimItem",
+      "title": "Trim Item",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Trim the start or end of an item."
+    },
+    {
+      "name": "writeEffects",
+      "title": "Write Effects",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Effects, masks and animation",
+      "summary": "Apply, edit, toggle or remove effects on items."
+    },
+    {
+      "name": "writeKeyframes",
+      "title": "Write Keyframes",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Effects, masks and animation",
+      "summary": "Add, update or remove keyframes for properties, effect parameters and masks."
+    },
+    {
+      "name": "writeMaskPoints",
+      "title": "Write Mask Points",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Effects, masks and animation",
+      "summary": "Edit the points and curves of a mask path."
+    },
+    {
+      "name": "writeShapePoints",
+      "title": "Write Shape Points",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Effects, masks and animation",
+      "summary": "Edit the points and curves of a shape path."
+    },
+    {
+      "name": "apply_edit_operations",
+      "title": "Apply Edit Operations",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Edit the timeline",
+      "summary": "Apply a set of timeline edits in one atomic pass."
+    },
+    {
+      "name": "captureFrame",
+      "title": "Capture Frame",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "Render frames of the saved timeline at given times to check how the edit looks."
+    },
+    {
+      "name": "exportProject",
+      "title": "Export Project",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Export",
+      "summary": "Render the saved timeline to an MP4 on Vyra's servers."
+    },
+    {
+      "name": "getJobStatus",
+      "title": "Check Jobs",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "Check long-running jobs such as exports, frame renders, imports, uploads and generations."
+    },
+    {
+      "name": "use",
+      "title": "Use Media",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": true,
+      "everyAccount": true,
+      "category": "Media",
+      "summary": "Bring in media you already have: links (Google Drive, Dropbox, direct downloads), Instagram, TikTok or YouTube links, library assets, or connected folders."
+    },
+    {
+      "name": "generate",
+      "title": "Generate",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Media",
+      "summary": "Generate an image, voiceover, sound effect, cleaned-up audio or music for the project, charged to your Vyra credits."
+    },
+    {
+      "name": "listVoices",
+      "title": "List Voices",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Media",
+      "summary": "List the voices a voiceover can use, Vyra's and your own."
+    },
+    {
+      "name": "listSounds",
+      "title": "List Sounds",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Media",
+      "summary": "List Vyra's sound effects."
+    },
+    {
+      "name": "uploadFiles",
+      "title": "Upload Files",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Media",
+      "summary": "Upload files from the computer the agent runs on, for clients that can run commands (Claude Code, Codex CLI, Cursor)."
+    },
+    {
+      "name": "viewProjectAssets",
+      "title": "View Project Assets",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "Browse the media in a project and the reusable media of its template."
+    },
+    {
+      "name": "viewReferenceVideo",
+      "title": "View Reference Video",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "Watch and read an attached reference video or the one a template was made from."
+    },
+    {
+      "name": "addAssetToProject",
+      "title": "Add Asset To Project",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Media",
+      "summary": "Add media from your library or the project's template to the project."
+    },
+    {
+      "name": "addExternalToProject",
+      "title": "Add External To Project",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Media",
+      "summary": "Import stock results into the project."
+    },
+    {
+      "name": "searchExternalMedia",
+      "title": "Search External Media",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Media",
+      "summary": "Search stock video and images from Pexels and Unsplash."
+    },
+    {
+      "name": "browsePresets",
+      "title": "Browse Presets",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Inspect",
+      "summary": "Search the preset catalog."
+    },
+    {
+      "name": "searchHelpDocs",
+      "title": "Search Help Docs",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Guides and help",
+      "summary": "Search Vyra's help documentation."
+    },
+    {
+      "name": "getHelpSection",
+      "title": "Get Help Section",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Guides and help",
+      "summary": "Read one section of the help documentation."
+    },
+    {
+      "name": "loadSkill",
+      "title": "Load Skill",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Guides and help",
+      "summary": "Read Vyra's guide for a kind of edit and the template's creative guidance for it."
+    },
+    {
+      "name": "workspace",
+      "title": "Workspace",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Guides and help",
+      "summary": "Read the files Vyra's guides point to and keep the project's working notes and outputs."
+    },
+    {
+      "name": "getAgentOverview",
+      "title": "Get Agent Overview",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Guides and help",
+      "summary": "Read how editing in Vyra works, what you told Vyra in the app, and the project template's overview."
+    },
+    {
+      "name": "report_issue",
+      "title": "Report Issue",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Guides and help",
+      "summary": "Send a bug report, feature request or feedback to the Vyra team."
+    },
+    {
+      "name": "connector_action",
+      "title": "Connected Account Action",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": true,
+      "everyAccount": true,
+      "category": "Connected accounts",
+      "summary": "Act on an account you connected in Vyra (YouTube, Google Drive, Facebook, Notion or Dropbox), such as posting a finished export to YouTube or saving it to Drive."
+    },
+    {
+      "name": "post_video",
+      "title": "Post Video",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": true,
+      "everyAccount": false,
+      "category": "Connected accounts",
+      "summary": "Post finished exports to your connected Instagram or TikTok account."
+    },
+    {
+      "name": "link_account",
+      "title": "Link Account",
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Connected accounts",
+      "summary": "Get the link where you connect Instagram, Google Drive, YouTube or another account in the Vyra web app."
+    },
+    {
+      "name": "social_action",
+      "title": "Instagram Action",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": true,
+      "everyAccount": false,
+      "category": "Connected accounts",
+      "summary": "Reply to, hide or delete comments, turn comments on or off, or send DMs on your connected Instagram."
+    },
+    {
+      "name": "refresh_instagram_profile",
+      "title": "Refresh Instagram Profile",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": false,
+      "category": "Connected accounts",
+      "summary": "Rebuild Vyra's notes about your Instagram from your current posts."
+    },
+    {
+      "name": "approve_action",
+      "title": "Approve Action",
+      "readOnly": false,
+      "destructive": true,
+      "openWorld": true,
+      "everyAccount": true,
+      "category": "Connected accounts",
+      "summary": "Carry out a post or account action you set to require approval, after you approve its preview."
+    },
+    {
+      "name": "decline_action",
+      "title": "Decline Action",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Connected accounts",
+      "summary": "Decline a post or account action that is waiting for your approval."
+    },
+    {
+      "name": "manageVersions",
+      "title": "Manage Versions",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Projects",
+      "summary": "List a project's saved versions, keep the current one, or restore an earlier one."
+    },
+    {
+      "name": "manageVariations",
+      "title": "Manage Variations",
+      "readOnly": false,
+      "destructive": false,
+      "openWorld": false,
+      "everyAccount": true,
+      "category": "Projects",
+      "summary": "Create and manage variations of an edit (different hooks, cuts or endings) inside one project."
+    }
+  ]
+}

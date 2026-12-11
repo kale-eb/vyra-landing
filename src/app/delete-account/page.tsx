@@ -65,10 +65,10 @@ export default function DeleteAccountPage() {
             <p>
               Email{" "}
               <a
-                href="mailto:caleb@usevyra.com?subject=Delete%20my%20Vyra%20account"
+                href="mailto:support@usevyra.com?subject=Delete%20my%20Vyra%20account"
                 className={linkClass}
               >
-                caleb@usevyra.com
+                support@usevyra.com
               </a>{" "}
               from the address on your account and ask us to delete it.
             </p>

@@ -65,10 +65,10 @@ export default function SupportPage() {
             <p>
               Email{" "}
               <a
-                href="mailto:caleb@usevyra.com?subject=Vyra%20support"
+                href="mailto:support@usevyra.com?subject=Vyra%20support"
                 className="font-medium text-[var(--brand-blue)] underline underline-offset-4"
               >
-                caleb@usevyra.com
+                support@usevyra.com
               </a>{" "}
               for help, feedback, or feature requests.
             </p>

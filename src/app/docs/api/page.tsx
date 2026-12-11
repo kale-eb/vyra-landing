@@ -865,7 +865,7 @@ share = 0.10 for portion, 0.75 for full`}</Code>
               </li>
               <li>
                 The balance is not refundable. Questions about it go to{" "}
-                <A href="mailto:caleb@usevyra.com">caleb@usevyra.com</A>.
+                <A href="mailto:support@usevyra.com">support@usevyra.com</A>.
               </li>
             </ul>
             <p className="mb-3">
@@ -882,7 +882,7 @@ share = 0.10 for portion, 0.75 for full`}</Code>
               ]}
             />
             <p className="mt-4">
-              Need more than 50? Email <A href="mailto:caleb@usevyra.com">caleb@usevyra.com</A>.
+              Need more than 50? Email <A href="mailto:support@usevyra.com">support@usevyra.com</A>.
               When we are very busy, a new video waits as <C>queued</C> until one finishes.
             </p>
           </section>

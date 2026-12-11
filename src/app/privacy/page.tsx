@@ -237,6 +237,12 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <span className="font-medium text-[var(--foreground)]">
+                  Generated images, voiceovers, sound effects and music:
+                </span>{" "}
+                OpenAI, ElevenLabs and Google
+              </li>
+              <li>
+                <span className="font-medium text-[var(--foreground)]">
                   Embeddings (semantic search):
                 </span>{" "}
                 OpenAI
@@ -293,23 +299,34 @@ export default function PrivacyPage() {
               6. Third-Party Agent Access (MCP)
             </h2>
             <p className="mb-3">
-              Vyra supports the Model Context Protocol (MCP), which lets external
-              AI agents you choose (such as Claude Code, Codex, or other
-              MCP-compatible tools) interact with your editor on your behalf.
+              Vyra supports the Model Context Protocol (MCP), which lets AI
+              agents you choose (such as Claude, ChatGPT, Codex, Cursor, or other
+              MCP-compatible clients) work in your Vyra account on your behalf.
+              The MCP server is headless: the agent&apos;s actions run on
+              Vyra&apos;s servers, not in your browser, and nothing needs to be
+              open on your device. The tools it can use are listed at{" "}
+              <a href="https://www.usevyra.com/docs/mcp/tools" className="underline">
+                usevyra.com/docs/mcp/tools
+              </a>
+              .
             </p>
             <p className="mb-3">When you authorize a third-party agent:</p>
             <ul className="list-disc space-y-1 pl-6">
-              <li>The agent can view your project assets, timeline state, and editor settings</li>
-              <li>The agent can execute editing actions (adding media, editing properties, etc.) in your browser session</li>
-              <li>Access is scoped to the project open in your editor and requires your explicit OAuth consent</li>
-              <li>You can revoke access at any time from your account settings</li>
+              <li>You sign in to Vyra and approve the agent through OAuth before it gets any access</li>
+              <li>The agent acts as you across your Vyra account: it can list, create, and edit your projects, read your library, media, transcripts, analyses and the notes Vyra keeps for you, generate media charged to your credits, and export videos</li>
+              <li>If you connected Instagram, TikTok, YouTube, Google Drive, Dropbox, Facebook or Notion, the agent can read from and act on those accounts the same way Vyra&apos;s own assistant can, such as posting a finished video. An action you set to require approval waits until the agent submits your approval of its preview</li>
+              <li>You can sign out every agent at any time in Settings &rarr; External Agent in the Vyra web app, or remove Vyra from your AI client</li>
             </ul>
             <p className="mt-3">
-              In this MCP flow, the external agent is the AI you bring - Vyra does
-              not route your MCP-session data through its own AI providers. The
-              agent processes the data it accesses under its own provider&apos;s
-              policy, which we do not control. Please review the privacy policy of
-              any agent you authorize.
+              The external agent is the AI you bring. Vyra receives the tool
+              calls the agent makes and their inputs, not your conversation with
+              it. We keep a record of each call (the tool, the project, whether it
+              succeeded and how long it took) to run, secure and improve the
+              service. When a tool analyzes, transcribes or generates media, Vyra
+              sends what that tool needs to the providers in section 5, as it does
+              in the Vyra app. The agent processes the data it receives under its
+              own provider&apos;s policy, which we do not control. Please review
+              the privacy policy of any agent you authorize.
             </p>
           </section>
 
@@ -378,8 +395,8 @@ export default function PrivacyPage() {
               records. What you and the assistant said in
               chat stays in your chat history like any other message, until you
               delete it or your account. For anything else, email{" "}
-              <a href="mailto:caleb@usevyra.com" className="underline">
-                caleb@usevyra.com
+              <a href="mailto:support@usevyra.com" className="underline">
+                support@usevyra.com
               </a>
               .
             </p>
@@ -521,8 +538,8 @@ export default function PrivacyPage() {
               history like any other message, until you delete it or your
               account. Deleting your Vyra account deletes all of the above (see
               Data Retention). For anything else, email{" "}
-              <a href="mailto:caleb@usevyra.com" className="underline">
-                caleb@usevyra.com
+              <a href="mailto:support@usevyra.com" className="underline">
+                support@usevyra.com
               </a>
               .
             </p>
@@ -607,8 +624,8 @@ export default function PrivacyPage() {
               delete them there. What you and the assistant said in chat stays in
               your chat history like any other message, until you delete it or
               your account. For anything else, email{" "}
-              <a href="mailto:caleb@usevyra.com" className="underline">
-                caleb@usevyra.com
+              <a href="mailto:support@usevyra.com" className="underline">
+                support@usevyra.com
               </a>
               .
             </p>
@@ -809,10 +826,10 @@ export default function PrivacyPage() {
               exercise any of these rights, including opting out of that activity,
               contact us at{" "}
               <a
-                href="mailto:caleb@usevyra.com"
+                href="mailto:support@usevyra.com"
                 className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]"
               >
-                caleb@usevyra.com
+                support@usevyra.com
               </a>
               .
             </p>
@@ -856,10 +873,10 @@ export default function PrivacyPage() {
             <p className="mt-2">
               Email:{" "}
               <a
-                href="mailto:caleb@usevyra.com"
+                href="mailto:support@usevyra.com"
                 className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]"
               >
-                caleb@usevyra.com
+                support@usevyra.com
               </a>
             </p>
           </section>
