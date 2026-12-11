@@ -1,7 +1,7 @@
 ---
 title: "First commission video ideas from the work you made"
 description: "Build a commission video around one decision you can show."
-updated: '2026-11-22'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 facts: []
@@ -52,6 +52,10 @@ Use the outcome you can document. Do not invent a quotation, reaction or deliver
 ## Sources
 
 Checked November 22, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts, prompts and review criteria are original editorial suggestions, not measured customer results. The related creator reel illustrates storytelling with filmed material.
+
+## More specific filming plans
+
+- [commission progress update video ideas](/ideas/commission-progress-update-video-ideas)
 
 ## Related
 

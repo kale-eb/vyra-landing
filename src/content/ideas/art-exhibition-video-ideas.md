@@ -1,7 +1,7 @@
 ---
 title: "Art exhibition video ideas for the work and the room"
 description: "Three art exhibition video ideas for the work and the room with specific shots to film and an editing brief to adapt to your footage."
-updated: '2026-11-20'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 facts: []
@@ -52,6 +52,11 @@ Choose a readable clear area or a separate title moment. Let the work have an un
 ## Sources
 
 Checked November 20, 2026. The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts and brief are original suggestions for your footage. The related creator reel is an example of storytelling with filmed material.
+
+## More specific filming plans
+
+- [art installation video ideas](/ideas/art-installation-video-ideas)
+- [museum visit video ideas](/ideas/museum-visit-video-ideas)
 
 ## Related
 

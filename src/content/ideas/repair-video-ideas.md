@@ -1,7 +1,7 @@
 ---
 title: "Repair video ideas that show the fault and the result"
 description: "A repair video needs a visible fault and a result that can be checked."
-updated: '2026-11-21'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 facts: []
@@ -52,6 +52,11 @@ Use a comparable angle and the same visible action. Keep a limitation in the vid
 ## Sources
 
 Checked November 21, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts, examples and review guidance are original editorial suggestions. They do not claim a measured audience result. The related creator reel illustrates storytelling with supplied footage.
+
+## More specific filming plans
+
+- [bookbinding video ideas](/ideas/bookbinding-video-ideas)
+- [reuse project video ideas](/ideas/reuse-project-video-ideas)
 
 ## Related
 

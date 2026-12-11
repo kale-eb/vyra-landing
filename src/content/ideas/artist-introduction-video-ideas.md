@@ -1,7 +1,7 @@
 ---
 title: "Artist introduction video ideas beyond a finished-work montage"
 description: "Introduce yourself through one piece of work and a decision you can explain."
-updated: '2026-11-23'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 facts: []
@@ -52,6 +52,10 @@ Use the examples that support the introduction. Give each enough screen time for
 ## Sources
 
 Checked November 23, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts and briefs are original editorial suggestions. The related creator reel is an existing edit, not a test of these briefs.
+
+## More specific filming plans
+
+- [artist statement video ideas](/ideas/artist-statement-video-ideas)
 
 ## Related
 

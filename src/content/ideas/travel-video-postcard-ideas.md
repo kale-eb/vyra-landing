@@ -1,7 +1,7 @@
 ---
 title: "Travel video postcard ideas from a few phone clips"
 description: "Make the postcard about one place or moment instead of the whole trip."
-updated: '2026-11-26'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 reels:
@@ -51,6 +51,10 @@ Keep location changes clear when they matter. Do not label a substitute as the p
 ## Sources
 
 Checked November 26, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. Filming concepts and briefs are original editorial suggestions. The related creator reel is an existing edit rather than a performed test of these ideas.
+
+## More specific filming plans
+
+- [urban sketching video ideas](/ideas/urban-sketching-video-ideas)
 
 ## Related
 

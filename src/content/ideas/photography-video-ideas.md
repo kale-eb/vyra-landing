@@ -1,7 +1,7 @@
 ---
 title: "Photography video ideas that show how you made the image"
 description: "Show the decision behind one photograph."
-updated: '2026-11-21'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 facts: []
@@ -52,6 +52,11 @@ Vyra supports supplied photos and video. Review how long each image stays visibl
 ## Sources
 
 Checked November 21, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts, examples and review guidance are original editorial suggestions. They do not claim a measured audience result. The related creator reel illustrates storytelling with supplied footage.
+
+## More specific filming plans
+
+- [art lighting comparison video ideas](/ideas/art-lighting-comparison-video-ideas)
+- [photo selection video ideas](/ideas/photo-selection-video-ideas)
 
 ## Related
 

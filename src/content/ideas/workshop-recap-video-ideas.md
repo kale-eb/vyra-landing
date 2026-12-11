@@ -1,7 +1,7 @@
 ---
 title: "Workshop recap video ideas from footage you can share"
 description: "Give a workshop recap one observable takeaway."
-updated: '2026-11-22'
+updated: '2026-12-11'
 category: ideas
 platform: iphone
 facts: []
@@ -52,6 +52,10 @@ Choose one takeaway and the clips that explain it. An exhaustive event timeline 
 ## Sources
 
 Checked November 22, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts, prompts and review criteria are original editorial suggestions, not measured customer results. The related creator reel illustrates storytelling with filmed material.
+
+## More specific filming plans
+
+- [campus club video ideas](/ideas/campus-club-video-ideas)
 
 ## Related
 
