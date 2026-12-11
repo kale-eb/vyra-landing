@@ -64,8 +64,8 @@ export default function McpToolsPage() {
           </p>
           <p>
             <Badge tone="read">Read-only</Badge> tools change nothing. <Badge tone="destructive">Destructive</Badge>{" "}
-            tools can remove something or carry out an action you held for approval, and most clients ask you before they
-            run one. <Badge tone="world">Outside Vyra</Badge> tools act on an account you connected, such as Instagram or
+            tools can change, replace or remove existing work, or act for you, and most clients ask you before they run
+            one. <Badge tone="world">Outside Vyra</Badge> tools act on an account you connected, such as Instagram or
             YouTube. <Badge tone="account">Some accounts</Badge> tools appear only when their feature is on for your
             account.
           </p>

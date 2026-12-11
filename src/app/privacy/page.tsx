@@ -33,7 +33,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mb-12 text-[15px] text-[var(--foreground-subtle)]">
-          Effective Date: December 10, 2026
+          Effective Date: December 12, 2026
         </p>
 
         <div className="space-y-10 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
               1. Introduction
             </h2>
             <p>
-              This Privacy Policy explains how Vyra (&quot;we,&quot;
+              This Privacy Policy explains how Vyra Inc. (&quot;Vyra,&quot; &quot;we,&quot;
               &quot;us,&quot; or &quot;our&quot;) collects, uses, and protects
               your information when you use our video editing platform. We built
               Vyra to be a place you can trust with your work - this policy spells
