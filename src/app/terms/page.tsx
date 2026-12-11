@@ -33,7 +33,7 @@ export default function TermsPage() {
           Terms of Service
         </h1>
         <p className="mb-12 text-[15px] text-[var(--foreground-subtle)]">
-          Effective Date: December 10, 2026
+          Effective Date: December 12, 2026
         </p>
 
         <div className="space-y-10 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
@@ -44,7 +44,7 @@ export default function TermsPage() {
             </h2>
             <p>
               By accessing or using Vyra (&quot;the Service&quot;), operated by
-              Vyra (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), you
+              Vyra Inc. (&quot;Vyra,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;), you
               agree to be bound by these Terms of Service. If you do not agree,
               do not use the Service.
             </p>
@@ -268,8 +268,21 @@ export default function TermsPage() {
               13. Governing Law
             </h2>
             <p>
-              These Terms are governed by the laws of the jurisdiction in which
-              Vyra operates, without regard to conflict of law principles.
+              These Terms, and any dispute arising out of or relating to them or
+              the Service, are governed by the laws of the State of
+              California and the federal laws of the
+              United States that apply there, without regard to conflict of law
+              principles. The United Nations Convention on Contracts for the
+              International Sale of Goods does not apply.
+            </p>
+            <p className="mt-3">
+              Any such dispute will be brought only in the state or federal
+              courts located in San Francisco County, California, and you and Vyra
+              consent to the personal jurisdiction of those courts. Nothing in
+              this section stops either party from seeking injunctive relief in
+              any court of competent jurisdiction to protect its intellectual
+              property, or limits any right you have under the mandatory consumer
+              protection laws of the place where you live.
             </p>
           </section>
 
@@ -284,10 +297,10 @@ export default function TermsPage() {
             <p className="mt-2">
               Email:{" "}
               <a
-                href="mailto:caleb@usevyra.com"
+                href="mailto:support@usevyra.com"
                 className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]"
               >
-                caleb@usevyra.com
+                support@usevyra.com
               </a>
             </p>
           </section>

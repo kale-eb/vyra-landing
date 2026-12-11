@@ -24,13 +24,14 @@ const CORE_STATIC: SitemapUrl[] = [
   { loc: "/docs", lastmod: "2026-12-04" },
   { loc: "/docs/guide", lastmod: "2026-05-26" },
   { loc: "/docs/first-project", lastmod: "2026-05-26" },
-  { loc: "/docs/mcp", lastmod: "2026-12-04" },
+  { loc: "/docs/mcp", lastmod: "2026-12-11" },
+  { loc: "/docs/mcp/tools", lastmod: "2026-12-11" },
   { loc: "/docs/api", lastmod: "2026-11-25" },
   { loc: "/app-support", lastmod: STATIC_LASTMOD },
   { loc: "/delete-account", lastmod: STATIC_LASTMOD },
   { loc: "/author/sulan", lastmod: STATIC_LASTMOD },
-  { loc: "/privacy", lastmod: "2026-02-03" },
-  { loc: "/terms", lastmod: "2026-02-03" },
+  { loc: "/privacy", lastmod: "2026-12-11" },
+  { loc: "/terms", lastmod: "2026-12-11" },
 ];
 
 /** Hub plus hand-written pages. Generated pages go in their family's sitemap (see familyUrls). */

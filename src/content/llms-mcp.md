@@ -109,7 +109,7 @@ If an agent still asks for a browser tab, it has the old tool list: refresh the 
 - Browse / apply templates, styles, presets
 - Reference videos for stylistic inspiration
 
-The full tool catalog is exposed via the standard MCP `tools/list` method. Each tool has a description and JSON-schema input.
+Every tool, with what it does and whether it only reads, is listed at https://www.usevyra.com/docs/mcp/tools. A connected client gets the same catalog from the standard MCP `tools/list` method, with each tool's full description and JSON-schema input.
 
 ## Help
 

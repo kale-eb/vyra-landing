@@ -8,6 +8,10 @@ Posts on [/blog](https://www.usevyra.com/blog) are written and published in **Ad
 - The older SEO guide lives in code in `src/app/blog/[slug]/data.ts` and uses the same `hidden` field. The editor refuses its URL.
 - To build or run this site against the staging database, set `VYRA_SUPABASE_URL` and `VYRA_SUPABASE_PUBLISHABLE_KEY`.
 
+## MCP tool list
+
+[/docs/mcp/tools](https://www.usevyra.com/docs/mcp/tools) reads `src/content/mcp-tools.json`. After the MCP server's tools change in the app repository, regenerate it from a checkout of that repository's `main` with `node scripts/sync-mcp-tools.mjs <path to the checkout>`; the script's header lists the checkout's setup. It takes each tool's name, title and annotations from the server and keeps the hand-written category and summary, and it fails until a new tool has both.
+
 ## Getting Started
 
 First, run the development server:
