@@ -48,36 +48,6 @@ export const HOME_IMAGES = {
   "hero-keys-candy": { path: "assets/hero-keys-candy.webp", w: 1669, h: 1692 },
   "hero-phone-candy": { path: "assets/hero-phone-candy.webp", w: 1669, h: 1692 },
   "icon-tile": { path: "assets/icon-tile.webp", w: 240, h: 238 },
-  "pl-app-store-pearl-h72-press": { path: "assets/pl-app-store-pearl-h72-press.webp", w: 484, h: 176 },
-  "pl-app-store-pearl-h72": { path: "assets/pl-app-store-pearl-h72.webp", w: 484, h: 176 },
-  "pl-get-mcp-pro-green-w231-press": { path: "assets/pl-get-mcp-pro-green-w231-press.webp", w: 494, h: 144 },
-  "pl-get-mcp-pro-green-w231": { path: "assets/pl-get-mcp-pro-green-w231.webp", w: 494, h: 144 },
-  "pl-get-mcp-starter-sky-w231-press": { path: "assets/pl-get-mcp-starter-sky-w231-press.webp", w: 494, h: 144 },
-  "pl-get-mcp-starter-sky-w231": { path: "assets/pl-get-mcp-starter-sky-w231.webp", w: 494, h: 144 },
-  "pl-get-pro-purple-w231-press": { path: "assets/pl-get-pro-purple-w231-press.webp", w: 494, h: 144 },
-  "pl-get-pro-purple-w231": { path: "assets/pl-get-pro-purple-w231.webp", w: 494, h: 144 },
-  "pl-get-started-blue-h40-press": { path: "assets/pl-get-started-blue-h40-press.webp", w: 326, h: 112 },
-  "pl-get-started-blue-h40": { path: "assets/pl-get-started-blue-h40.webp", w: 326, h: 112 },
-  "pl-get-started-on-web-blue-h72-press": { path: "assets/pl-get-started-on-web-blue-h72-press.webp", w: 644, h: 176 },
-  "pl-get-started-on-web-blue-h72": { path: "assets/pl-get-started-on-web-blue-h72.webp", w: 644, h: 176 },
-  "pl-get-starter-yellow-w231-press": { path: "assets/pl-get-starter-yellow-w231-press.webp", w: 494, h: 144 },
-  "pl-get-starter-yellow-w231": { path: "assets/pl-get-starter-yellow-w231.webp", w: 494, h: 144 },
-  "pl-get-the-app-pearl-h72-press": { path: "assets/pl-get-the-app-pearl-h72-press.webp", w: 462, h: 176 },
-  "pl-get-the-app-pearl-h72": { path: "assets/pl-get-the-app-pearl-h72.webp", w: 462, h: 176 },
-  "pl-google-play-pearl-h72-press": { path: "assets/pl-google-play-pearl-h72-press.webp", w: 528, h: 176 },
-  "pl-google-play-pearl-h72": { path: "assets/pl-google-play-pearl-h72.webp", w: 528, h: 176 },
-  "pl-join-115k-creators-blue-h72-press": { path: "assets/pl-join-115k-creators-blue-h72-press.webp", w: 610, h: 176 },
-  "pl-join-115k-creators-blue-h72": { path: "assets/pl-join-115k-creators-blue-h72.webp", w: 610, h: 176 },
-  "pl-make-videos-on-desktop-blue-h72-press": { path: "assets/pl-make-videos-on-desktop-blue-h72-press.webp", w: 852, h: 176 },
-  "pl-make-videos-on-desktop-blue-h72": { path: "assets/pl-make-videos-on-desktop-blue-h72.webp", w: 852, h: 176 },
-  "pl-make-videos-on-your-phone-pearl-h72-press": { path: "assets/pl-make-videos-on-your-phone-pearl-h72-press.webp", w: 904, h: 176 },
-  "pl-make-videos-on-your-phone-pearl-h72": { path: "assets/pl-make-videos-on-your-phone-pearl-h72.webp", w: 904, h: 176 },
-  "pl-start-a-chat-blue-h72-press": { path: "assets/pl-start-a-chat-blue-h72-press.webp", w: 456, h: 176 },
-  "pl-start-a-chat-blue-h72": { path: "assets/pl-start-a-chat-blue-h72.webp", w: 456, h: 176 },
-  "pl-try-on-mobile-pearl-h72-press": { path: "assets/pl-try-on-mobile-pearl-h72-press.webp", w: 504, h: 176 },
-  "pl-try-on-mobile-pearl-h72": { path: "assets/pl-try-on-mobile-pearl-h72.webp", w: 504, h: 176 },
-  "pl-try-on-web-blue-h72-press": { path: "assets/pl-try-on-web-blue-h72-press.webp", w: 436, h: 176 },
-  "pl-try-on-web-blue-h72": { path: "assets/pl-try-on-web-blue-h72.webp", w: 436, h: 176 },
   "rot-c-heart": { path: "assets/rot-c-heart.webp", w: 424, h: 421 },
   "rot-c-plane": { path: "assets/rot-c-plane.webp", w: 376, h: 263 },
   "star-ink": { path: "assets/star-ink.webp", w: 96, h: 96 },
@@ -86,6 +56,36 @@ export const HOME_IMAGES = {
 } as const;
 
 export type HomeImageKey = keyof typeof HOME_IMAGES;
+
+/**
+ * The buttons’ plates (Plate): Blender’s pictures of each plate at rest and pressed, rendered at 4x (the lab’s renders/buttons)
+ * and kept at 1x to 4x of the plate’s box and margin, so a phone at 3x or a window zoomed to 200 % gets a picture drawn for it.
+ */
+export const HOME_PLATES = [
+  "pl-app-store-pearl-h72",
+  "pl-get-mcp-pro-green-w231",
+  "pl-get-mcp-starter-sky-w231",
+  "pl-get-pro-purple-w231",
+  "pl-get-started-blue-h40",
+  "pl-get-started-on-web-blue-h72",
+  "pl-get-starter-yellow-w231",
+  "pl-get-the-app-pearl-h72",
+  "pl-google-play-pearl-h72",
+  "pl-join-115k-creators-blue-h72",
+  "pl-make-videos-on-desktop-blue-h72",
+  "pl-make-videos-on-your-phone-pearl-h72",
+  "pl-start-a-chat-blue-h72",
+  "pl-try-on-mobile-pearl-h72",
+  "pl-try-on-web-blue-h72",
+] as const;
+
+export type HomePlateKey = (typeof HOME_PLATES)[number];
+
+/** A plate’s picture, by density, served as drawn (no optimizer pass): the 2x file is the plain source. */
+export function homePlate(key: HomePlateKey, pressed = false) {
+  const file = (n: number) => homeMedia(`assets/plates/${key}${pressed ? "-press" : ""}-x${n}.webp`);
+  return { src: file(2), srcSet: [1, 2, 3, 4].map((n) => `${file(n)} ${n}x`).join(", ") };
+}
 
 /** Folders of frames and layers the motion code loads by pattern. */
 export const HOME_MEDIA_SETS = {

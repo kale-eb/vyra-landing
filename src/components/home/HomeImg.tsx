@@ -16,6 +16,8 @@ const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
  * wide: a picture only the board shows. Below 1000 px it resolves to a blank pixel, and its preload (with priority) is
  * for wide windows only, so phones never download it. narrow: with wide, the phone layout shows the picture too, at these
  * sizes and from its own copies (with priority, its own preload for narrow windows), instead of the blank pixel.
+ * narrowLate: with priority, the phone layout's copy is not on the phone's first screen, so it gets no preload and no high
+ * priority there (the board's preload keeps both); it loads after what the first screen needs.
  */
 export default function HomeImg({
   k,
@@ -27,6 +29,7 @@ export default function HomeImg({
   wide = false,
   narrow,
   narrowSrc,
+  narrowLate = false,
   layer,
   charm,
   hidden = false,
@@ -41,6 +44,7 @@ export default function HomeImg({
   narrow?: string;
   /** With narrow: the phone layout's own picture in place of this one (the same size and proportions). */
   narrowSrc?: string;
+  narrowLate?: boolean;
   layer?: string;
   charm?: string;
   hidden?: boolean;
@@ -62,11 +66,11 @@ export default function HomeImg({
   };
   if (!wide) return <Image {...common} {...attrs} alt={alt} preload={priority} />;
 
-  const { props } = getImageProps({ ...common, alt, loading: priority ? "eager" : "lazy", fetchPriority: priority ? "high" : undefined });
+  const { props } = getImageProps({ ...common, alt, loading: priority ? "eager" : "lazy", fetchPriority: priority && !narrowLate ? "high" : undefined });
   const phone = narrow ? getImageProps({ ...common, ...(narrowSrc ? { src: narrowSrc } : {}), alt, sizes: narrow }).props : null;
   if (priority) {
     preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: props.sizes, fetchPriority: "high", media: WIDE });
-    if (phone) preload(phone.src, { as: "image", imageSrcSet: phone.srcSet, imageSizes: phone.sizes, fetchPriority: "high", media: NARROW });
+    if (phone && !narrowLate) preload(phone.src, { as: "image", imageSrcSet: phone.srcSet, imageSizes: phone.sizes, fetchPriority: "high", media: NARROW });
   }
   return (
     <picture>

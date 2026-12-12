@@ -26,6 +26,13 @@ export default function Hero({ creatorsK }: { creatorsK: string }) {
         <span className="ph-only ph-snap" aria-hidden="true" />
         <div className="hero-stage">
           <HeroArt />
+          <button type="button" className="ph-only ph-next" aria-label="Scroll to You talk to it">
+            <span aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </span>
+          </button>
         </div>
       </div>
       <div className="hero-copy" data-layer="Copy">

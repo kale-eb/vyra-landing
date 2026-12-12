@@ -132,7 +132,7 @@ export default function HeroArt() {
       aria-label="Vyra’s chat on an iPhone, with a keychain of six candy charms"
       data-keys="259.6,68.1,609.1,604.7"
     >
-      <HomeImg k="hero-phone-candy" w={618} h={626} className="kc-phone" priority wide narrow={NARROW_SIZES} narrowSrc={phoneMedia("shot")} />
+      <HomeImg k="hero-phone-candy" w={618} h={626} className="kc-phone" priority wide narrow={NARROW_SIZES} narrowSrc={phoneMedia("shot")} narrowLate />
       <div className="kc-keys">
         <HomeImg k="hero-keys-candy" w={618} h={626} priority wide />
       </div>
