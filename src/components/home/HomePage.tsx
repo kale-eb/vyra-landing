@@ -13,13 +13,15 @@ import HomeMotion from "./client/HomeMotion";
 import FaventeOff from "./client/FaventeOff";
 import { HOME_FONTS } from "./home-fonts";
 import { QUESTIONS, answerText } from "./content";
-import { fetchUserCount, thousands } from "@/lib/user-count";
+import { fetchUserCount } from "@/lib/user-count";
+import { exact, thousands } from "@/lib/user-count-format";
 import "./home.css";
 import "./home-phone.css";
 
 /** The homepage: Sulan's final (Dec 11, Hedvig headings, Corner light), on a 1440 board drawn as if the window were 2016 wide. */
 export default async function HomePage() {
-  const creatorsK = thousands(await fetchUserCount());
+  const creators = await fetchUserCount();
+  const creatorsK = thousands(creators);
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -35,7 +37,7 @@ export default async function HomePage() {
       <NavPill home />
       <div className="vh-board">
         <main>
-          <Hero creatorsK={creatorsK} />
+          <Hero creators={exact(creators)} />
           <Talk />
           <Jobs />
           <Library />
@@ -46,7 +48,7 @@ export default async function HomePage() {
         <Closing />
       </div>
       <HomeCtas />
-      <LiveK />
+      <LiveK initial={creators} />
       <HomeMotion />
       <FaventeOff />
     </div>

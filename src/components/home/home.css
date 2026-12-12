@@ -78,6 +78,10 @@
 .vh .kc-keys img { width: 618px; height: 626px; }
 .vh .hero-copy { position: absolute; left: 120px; top: 293px; display: flex; flex-direction: column; align-items: flex-start; }
 .vh .signups { display: flex; flex-direction: row; align-items: center; gap: 16px; }
+/* the live count (client/LiveK): tabular figures, so a changed digit rolls up in a window one line tall without moving the line */
+.vh .live-n { font-variant-numeric: tabular-nums; }
+.vh .lk-d { display: inline-block; height: 1lh; overflow: hidden; vertical-align: top; }
+.vh .lk-c, .vh .lk-c > span { display: block; }
 .vh .faces { position: relative; width: 164px; height: 44px; }
 .vh .face-at { position: absolute; top: 0; display: block; }
 .vh .face-pic { width: 44px; height: 44px; object-fit: cover; border-radius: 999px; border: 2px solid #fff; box-sizing: border-box; }

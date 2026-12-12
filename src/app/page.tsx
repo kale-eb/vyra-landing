@@ -4,6 +4,9 @@ import { SHARE_IMAGE, SHARE_IMAGE_TWITTER } from "@/lib/share-image";
 
 const SHARE_TITLE = "Vyra: your personal content agent";
 
+/** Rebuilt every minute, so the creator count the page is served with is at most a minute or two old. */
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   openGraph: {
     type: "website",
