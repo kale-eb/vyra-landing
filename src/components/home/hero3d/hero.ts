@@ -313,6 +313,7 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       if (!seen || document.hidden) {
         lastTop = null;
         last = null;
+        screen?.hold();
         return;
       }
       tick(dt);

@@ -114,6 +114,12 @@ export async function makeScreen(base: string, clipBase: string, signal?: AbortS
     }
     last = "";
   }
+  function hold() {
+    for (const c of clips) {
+      c.wait = 0;
+      if (c.on) pause(c);
+    }
+  }
 
   /** Where the conversation is scrolled to when `cursor` bands are in. */
   function scrollFor(cursor: number) {
@@ -198,5 +204,5 @@ export async function makeScreen(base: string, clipBase: string, signal?: AbortS
   }
 
   draw(0, 0);
-  return { meta, canvas, draw, scrollFor, reset, dispose };
+  return { meta, canvas, draw, scrollFor, reset, hold, dispose };
 }

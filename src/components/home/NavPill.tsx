@@ -23,15 +23,28 @@ export default function NavPill({ home = false }: { home?: boolean }) {
       <PillShadow />
       <nav className="vpill-left" data-layer="Top bar, left" aria-label="Main">
         <div className="vpill-face" data-layer="Navigation">
-          <Link className="vpill-logo" data-layer="Logo" href={home ? "#top" : "/"} aria-label={home ? "vyra, back to the top" : "vyra home"}>
-            <HomeImg k="icon-tile" w={32} h={32} className="vpill-icon" priority={home} />
-            <span className="gsf vpill-name">vyra</span>
-          </Link>
-          {LINKS.map((l) => (
-            <Link key={l.href} className="lnk vpill-link" href={home && l.href.startsWith("/#") ? l.href.slice(1) : l.href}>
-              {l.label}
+          {home ? (
+            <a className="vpill-logo" data-layer="Logo" href="#top" aria-label="vyra, back to the top">
+              <HomeImg k="icon-tile" w={32} h={32} className="vpill-icon" priority />
+              <span className="gsf vpill-name">vyra</span>
+            </a>
+          ) : (
+            <Link className="vpill-logo" data-layer="Logo" href="/" aria-label="vyra home">
+              <HomeImg k="icon-tile" w={32} h={32} className="vpill-icon" />
+              <span className="gsf vpill-name">vyra</span>
             </Link>
-          ))}
+          )}
+          {LINKS.map((l) =>
+            home && l.href.startsWith("/#") ? (
+              <a key={l.href} className="lnk vpill-link" href={l.href.slice(1)}>
+                {l.label}
+              </a>
+            ) : (
+              <Link key={l.href} className="lnk vpill-link" href={l.href}>
+                {l.label}
+              </Link>
+            ),
+          )}
         </div>
       </nav>
       <div className="vpill-right" data-layer="Top bar, right">

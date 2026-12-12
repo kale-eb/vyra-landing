@@ -108,6 +108,7 @@ export function mountApps(m: Engine, apps: HTMLElement) {
     im.decoding = "sync";
     im.alt = "";
     im.draggable = false;
+    im.crossOrigin = "anonymous";
     im.src = homeMedia(src);
     im.style.cssText = `position:absolute;left:${x.toFixed(3)}px;top:${y.toFixed(3)}px;width:${w.toFixed(3)}px;height:${h.toFixed(3)}px;max-width:none`;
     return im;

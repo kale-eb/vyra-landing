@@ -64,6 +64,7 @@ export async function mountFlat({ art, base, signal }: { art: HTMLElement; base:
     last = now;
     if (!seen || document.hidden) {
       last = 0;
+      screen.hold();
       return;
     }
     talk.step(dt, true);

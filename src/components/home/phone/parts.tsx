@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { preload } from "react-dom";
 import HomeImg from "../HomeImg";
 import Plate from "../Plate";
 import { APP_PIC_W, PHONE_APPS, PHONE_MEDIA, appPic, phoneMedia } from "./media";
@@ -7,6 +8,7 @@ import { APP_PIC_W, PHONE_APPS, PHONE_MEDIA, appPic, phoneMedia } from "./media"
 
 /** Corner light at the hero's top right, cut for the phone. */
 export function PhoneCorner() {
+  preload(phoneMedia("corner"), { as: "image", fetchPriority: "high", media: "(max-width: 999.98px)" });
   return <div className="ph-only ph-corner" aria-hidden="true" style={{ "--bg": `url(${phoneMedia("corner")})` } as React.CSSProperties} />;
 }
 
