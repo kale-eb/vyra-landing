@@ -4,8 +4,8 @@
 // whole conversation (talk.ts): it plays by itself, and a wheel, drag or swipe over it scrolls it by hand.
 // In the phone layout (phone: true) the phone is drawn alone, without its keychain or the eyelet it hangs from, in its own
 // shot (shot.ts: close to upright in the middle of its box; Caleb, 2026-12-12: "the phone is sooo tilted and sooo off
-// centered"). Nothing on the page is caught (no pointer, wheel or touch), and the page's scroll plays the conversation
-// (talk.scrub), clipped between the app's opaque header and message bar.
+// centered"). Nothing on the page is caught (no pointer, wheel or touch): the phone's page holds it in the window while
+// the page's scroll plays the conversation (talk.scrub, pinShare), clipped between the app's header and message bar.
 //
 // The scene is laid out in the section's own px (1440 wide), so the board's CSS zoom only changes how many pixels the
 // canvas draws. It is drawn through the stills' own camera so it lands on them: the lab's blender/hero.py (phone2.camera)
@@ -15,7 +15,7 @@
 import * as THREE from "three";
 import { PX, clamp, damp, rad, studioEnv, Beads, disposeTree } from "./kit";
 import { makeScreen, type Screen } from "./screen";
-import { makeTalk, scrollShare, STILL_BANDS } from "./talk";
+import { makeTalk, pinShare, STILL_BANDS } from "./talk";
 import { makeBunch, type Look, type ModelsInfo } from "./bunch";
 import { listeners } from "./events";
 import { hasWebGL } from "./webgl";
@@ -307,7 +307,7 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       last = client ? { x: client.x, y: client.y } : null;
       env.pvx = damp(env.pvx, clamp(hx, -60, 60), 18, dt);
       env.pvy = damp(env.pvy, clamp(hy, -60, 60), 18, dt);
-      if (phone) talk.scrub(scrollShare(r.top + PHONE_ROOM * z, H * z));
+      if (phone) talk.scrub(pinShare(art));
       if (talk.step(dt, started && seen)) tex.needsUpdate = true;
       pose(dt);
       beads.begin();

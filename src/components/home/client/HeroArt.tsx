@@ -12,8 +12,8 @@ const WIDE = "(min-width: 1000px)";
 const RACE_MS = 9000;
 /** What wakes the phone layout's scene: the visitor's first scroll or touch once the page has loaded. */
 const FIRST = ["scroll", "touchstart", "pointerdown", "keydown"] as const;
-/** The phone layout's picture: the art box spans the phone's width (500 px at most). */
-const NARROW_SIZES = "(min-width: 500px) 500px, 100vw";
+/** The phone layout's picture: the art box is as wide as the window less a little, or as tall as its page (home-phone.css). */
+const NARROW_SIZES = "(min-width: 640px) 560px, 105vw";
 
 type Live = { start(): void; stop(): void; dispose(): void };
 
@@ -25,9 +25,9 @@ type Live = { start(): void; stop(): void; dispose(): void };
  * pays for it, and there the page's scroll plays the conversation without anything being caught. Without WebGL the
  * keychain swings and the still phone's screen plays the conversation (hero3d/fallback, no three.js). Crossing between the
  * layouts (a tablet turned) lets the live one go and builds the other's.
- * The phone layout's phone stands alone, upright in the middle of its box (Caleb, 2026-12-12: "i wouldnt link the keychain
- * onto the phone", "the phone is sooo tilted and sooo off centered"): its still is the scene's own frame in that shot
- * (hero3d/shot.ts), and the scene draws no keychain.
+ * The phone layout's phone stands alone on its own page, upright and filling the window (Caleb, 2026-12-12: "i wouldnt link
+ * the keychain onto the phone", "The phone should be bigger"): its still is the scene's own frame in that shot
+ * (hero3d/shot.ts), and the scene draws no keychain. The scene wakes at the first scroll or touch on the first page.
  */
 export default function HeroArt() {
   const ref = useRef<HTMLDivElement>(null);

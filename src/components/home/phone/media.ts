@@ -6,7 +6,7 @@ export const PHONE_MEDIA = {
   /** Corner light, the board's top-right field cut to the phone (drawn at half the board's size, 2 px dots) */
   corner: { path: "phone/top-corner-phone.webp", w: 1160, h: 900 },
   /** The hero's phone alone in the phone layout's shot (hero3d/shot.ts): the 3D scene's own frame at rest, without the eyelet */
-  shot: { path: "phone/hero-phone-shot.webp", w: 1000, h: 1320 },
+  shot: { path: "phone/hero-phone-page.webp", w: 1200, h: 2208 },
 } as const;
 
 /**

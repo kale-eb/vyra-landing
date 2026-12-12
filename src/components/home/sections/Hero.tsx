@@ -4,13 +4,15 @@ import Plate from "../Plate";
 import HeroArt from "../client/HeroArt";
 import { homeMedia, HOME_IMAGES } from "@/lib/home-media";
 import { HERO_FACES } from "../content";
-import { PhoneCorner, PhoneCtas } from "../phone/parts";
+import { HeroFloats, PhoneCorner, PhoneCtas } from "../phone/parts";
 import PhoneMotion from "../phone/PhoneMotion";
 
 /**
- * 1 · The first screen: the headline, the two calls, the creators, and the phone with its keychain. On a phone the first
- * screen is the words alone, the calls in fewer words (PhoneCtas), with the phone on its own under them, its top showing
- * at the foot of the window (Caleb, 2026-12-12: "the first page without the charms... directly into the phone simulator").
+ * 1 · The first screen: the headline, the two calls, the creators, and the phone with its keychain. On a phone the hero is
+ * two pages (Caleb, 2026-12-12: "the first page and the second page should be individual pages"): the words, the calls in
+ * fewer words (PhoneCtas) and the charms floating loose around them (HeroFloats); then the phone alone, filling the window
+ * and held there while its conversation plays (.hero-stage in its pin), with the page snapping between the two.
+ * .ph-snap marks everything from the phone's page down as free to scroll (home-phone.css).
  */
 export default function Hero({ creatorsK }: { creatorsK: string }) {
   return (
@@ -21,7 +23,10 @@ export default function Hero({ creatorsK }: { creatorsK: string }) {
       </div>
       <PhoneCorner />
       <div className="hero-art-at" data-layer="Hero art">
-        <HeroArt />
+        <span className="ph-only ph-snap" aria-hidden="true" />
+        <div className="hero-stage">
+          <HeroArt />
+        </div>
       </div>
       <div className="hero-copy" data-layer="Copy">
         <h1 className="lines serif s96 hero-h1" data-layer="Headline">
@@ -55,6 +60,7 @@ export default function Hero({ creatorsK }: { creatorsK: string }) {
             <span className="live-k">{creatorsK}</span> creators and counting
           </p>
         </div>
+        <HeroFloats />
       </div>
       <PhoneMotion />
     </section>

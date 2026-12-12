@@ -2,7 +2,7 @@
 // phone's (talk.ts over screen.ts, no three.js) on a canvas put in perspective onto the still's screen with matrix3d, under
 // the keychain picture. In the phone layout (phone: true) nothing is caught and the page's scroll plays it (talk.scrub).
 import { makeScreen, type Screen } from "./screen";
-import { makeTalk, scrollShare, STILL_BANDS } from "./talk";
+import { makeTalk, pinShare, STILL_BANDS } from "./talk";
 import { listeners } from "./events";
 import { PHONE_BOX, PHONE_QUAD } from "./shot";
 
@@ -86,10 +86,7 @@ export async function mountFlat({
       screen.hold();
       return;
     }
-    if (phone) {
-      const r = art.getBoundingClientRect();
-      talk.scrub(scrollShare(r.top, r.height));
-    }
+    if (phone) talk.scrub(pinShare(art));
     talk.step(dt, true);
   };
 

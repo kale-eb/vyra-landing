@@ -1,7 +1,7 @@
 /* The phone layout (below 1000 px). Direction A, "One thread" (MARK-416 phone exploration): the page reads as one chat with
-   Vyra. Each section opens with its charm beside the heading and the cards follow at full width. The hero's first screen is
-   its words and buttons; the board's 3D phone follows on its own, upright and without the keychain (Caleb, 2026-12-11 and
-   12-12), its top showing at the foot of the first screen and its conversation played by the page's scroll. From direction B:
+   Vyra. Each section opens with its charm beside the heading and the cards follow at full width. The hero is two pages the
+   page snaps between: the words and buttons with charms floating around them, then the board's 3D phone alone, upright and
+   filling the window, held there while the page's scroll plays its conversation (Caleb, 2026-12-11 and 12-12). From direction B:
    the reviews as a swipeable row. The connectors hang on two chains inside the window, and the questions are one row you
    swipe under the answer. The board above 1000 px never sees any of this: every rule here is inside the phone query, and the
    phone-only pieces (.ph-only, phone/) are display: none on the board. A tablet tier (640 px up) sets the same layout roomier. */
@@ -50,21 +50,36 @@
   .vh .charm-pic { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .vh .charm-pic > .ph-turn { position: absolute; display: none; max-width: none; pointer-events: none; }
 
-  /* ---------------------------------------------------------------- 1 the hero: the words, then the phone on its own
-     (Caleb, 2026-12-12: "the first page without the charms... directly into the phone simulator", with "a little bit more
-     substance to it, such as the try on web, try on mobile"). The first screen is the headline, the line, the two buttons in
-     fewer words (PhoneCtas) and the creators, centred in the window with the browser's bars showing (svh) less --peek, the
-     part of the art box that shows at its foot: the phone's top. */
-  .vh .vs-hero { --peek: clamp(132px, 24svh, 210px); display: flex; flex-direction: column; height: auto; padding-top: 84px; padding-bottom: 8px; overflow: clip; }
-  .vh .bleed-hero { height: 100%; background-size: 100% 100%; }
+  /* ---------------------------------------------------------------- 1 the hero: two pages (Caleb, 2026-12-12: "the first
+     page and the second page should be individual pages... you shouldn't be able to be halfway through these 2").
+     Page 1 is the window with the browser's bars showing (svh): under the pill (--top), the headline, the line, the two
+     buttons in fewer words (PhoneCtas) and the creators, centred, with the charms floating around them (HeroFloats).
+     Page 2 is the phone alone ("this should be the only thing on the screen"): a stage of the same height held in the
+     window (sticky) through --pin of scroll, the art box as large as the window allows, centred under the pill.
+     The page snaps (mandatory) between page 1 and page 2. .ph-snap, a tall empty box clipped by the hero, starts at page 2
+     and covers the rest of the page, so every place from page 2 down is a place to rest and the page scrolls freely there;
+     only between the two pages is there nowhere to stop. Reduce Motion and #still (motion-still) keep neither the snap nor
+     the pin: page 1, then the still phone, then the rest. --c: the words' height, for placing the charms around them. */
+  .vh .vs-hero { --top: 84px; --c: 330px; --subc: 181px; display: flex; flex-direction: column; height: auto; padding-top: var(--top); padding-bottom: 0; overflow: clip; }
+  :root.motion-live:has(.vh .hero-stage) { scroll-snap-type: y mandatory; }
+  .vh .bleed-hero { height: 100svh; background-size: 100% 100%; }
   .vh .hero-top { display: none; }
   .vh .hero-copy {
     position: relative; left: auto; top: auto; z-index: 1; order: 0; align-items: center; justify-content: center; text-align: center;
-    min-height: calc(100svh - 84px - var(--peek)); padding: 24px 0 0; box-sizing: border-box;
+    min-height: calc(100svh - var(--top)); padding: 24px 0 0; box-sizing: border-box;
+    scroll-snap-align: start; scroll-margin-top: var(--top);
   }
-  /* the art box, the phone alone in its own shot (hero3d/shot.ts: HeroArt's still, then the 3D scene in its proportions) */
-  .vh .hero-art-at { position: relative; left: auto; top: auto; z-index: 2; order: 1; align-self: center; width: min(calc(100% + 2 * var(--pad)), 500px); }
-  .vh #hero-art { width: 100%; height: auto; aspect-ratio: 500 / 660; }
+  .vh .hero-art-at { position: relative; left: auto; top: auto; z-index: 2; order: 1; align-self: stretch; margin: 0 calc(-1 * var(--pad)); height: calc(100svh + var(--pin, 0px)); }
+  :root.motion-live .vh .hero-art-at { --pin: 220svh; }
+  .vh .ph-snap { position: absolute; left: 0; top: 0; width: 1px; height: 100000px; scroll-snap-align: start; visibility: hidden; pointer-events: none; }
+  .vh .hero-stage {
+    position: sticky; top: 0; display: flex; align-items: center; justify-content: center; height: 100svh; padding: var(--top) 0 8px; box-sizing: border-box;
+  }
+  /* the art box, the phone alone in its own shot (hero3d/shot.ts: HeroArt's still, then the 3D scene in its proportions): the
+     phone (87 % of the box's width, 91 % of its height) as wide as the window less 16 px a side, or as tall as the stage */
+  .vh #hero-art {
+    flex: none; width: min(calc((var(--vw, 100vw) - 32px) / .8743), calc((100svh - var(--top) - 24px) / .9107 * 350 / 644)); height: auto; aspect-ratio: 350 / 644;
+  }
   .vh .kc-phone { width: 100%; height: 100%; }
   .vh .kc-keys { display: none; }
   .vh .ph-corner {
@@ -73,12 +88,22 @@
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%);
   }
   .vh .hero-h1 { font-size: clamp(48px, 13.9vw, 60px); }
-  .vh .hero-sub { margin-top: 18px; font-size: 19px; line-height: 1.45; max-width: 21em; text-wrap: balance; }
+  .vh .hero-sub { margin-top: 18px; font-size: 19px; line-height: 1.45; max-width: 14em; text-wrap: balance; }
   .vh .hero-copy > .cta-row { justify-content: center; gap: 10px; margin-top: 30px; }
   .vh .hero-copy > .cta-row > .plate { zoom: .75; }
   .vh .signups { gap: 12px; margin-top: 28px; }
   .vh .signups .faces { zoom: .75; }
   .vh .signups .sans { font-size: 17px; }
+  /* the floating charms: the bands above and below the words (--band, from page 1's height) and beside the line (--subc) */
+  .vh .ph-floats { position: absolute; inset: 0; z-index: 0; pointer-events: none; --band: calc((100% - 24px - var(--c)) / 4); }
+  .vh .ph-float { position: absolute; display: block; pointer-events: auto; rotate: var(--r); }
+  .vh .f-bulb { --r: -14deg; --fd: 6.2s; left: 12%; top: calc(12px + var(--band) - 28px); }
+  .vh .f-plane { --r: 9deg; --fd: 7.4s; --fdl: -2.1s; right: 8%; top: calc(12px + var(--band) - 46px); }
+  .vh .f-bubble { --r: -8deg; --fd: 5.6s; --fdl: -3.3s; left: 2%; top: calc(2 * var(--band) + var(--subc) - 22px); }
+  .vh .f-scissors { --r: 16deg; --fd: 6.8s; --fdl: -1.2s; right: 3%; top: calc(2 * var(--band) + var(--subc) - 16px); }
+  .vh .f-heart { --r: -10deg; --fd: 7s; --fdl: -4.4s; left: 16%; bottom: calc(var(--band) - 27px); }
+  .vh .f-tile { --r: 12deg; --fd: 5.9s; --fdl: -2.7s; right: 15%; bottom: calc(var(--band) - 37px); }
+  :root.motion-live .vh .ph-float { animation: ph-float var(--fd) ease-in-out var(--fdl, 0s) infinite alternate both; }
 
   .vh .ask {
     display: block; max-width: 82%; padding: 11px 18px 12px; box-sizing: border-box; background: #2E6BE6; color: #fff; border-radius: 24px 24px 8px 24px;
@@ -304,6 +329,7 @@
 }
 
 @keyframes ph-hop { 30% { translate: 0 -10px; } }
+@keyframes ph-float { from { translate: 0 5px; rotate: calc(var(--r) - 3deg); } to { translate: 0 -7px; rotate: calc(var(--r) + 3deg); } }
 @keyframes ph-flicker { 0% { filter: none; } 12% { filter: brightness(1.5) saturate(1.3); } 20% { filter: brightness(.85); } 30% { filter: brightness(1.6) saturate(1.4); } 60% { filter: brightness(1.35) saturate(1.2); } 100% { filter: none; } }
 @keyframes ph-lubdub { 0%, 100% { transform: none; } 15% { transform: scale(1.14); } 28% { transform: scale(.98); } 42% { transform: scale(1.09); } 60% { transform: none; } }
 @keyframes ph-snip { 0%, 100% { transform: none; } 20% { transform: rotate(-9deg) scaleX(.9); } 40% { transform: rotate(4deg); } 60% { transform: rotate(-9deg) scaleX(.9); } 80% { transform: rotate(3deg); } }
@@ -319,8 +345,8 @@
 /* the tablet tier: the same thread, roomier, in a 680 px column */
 @media (min-width: 640px) and (max-width: 999.98px) {
   .vh { --pad: max(40px, calc((var(--vw, 100vw) - 680px) / 2)); }
-  .vh .vs-hero { padding-top: 104px; }
-  .vh .hero-copy { min-height: calc(100svh - 104px - var(--peek)); }
+  .vh .vs-hero { --top: 104px; --c: 384px; --subc: 220px; }
+  .vh .ph-float { scale: 1.35; }
   .vh .s96 { font-size: 72px; }
   .vh .hero-sub { font-size: 20px; }
   .vh .ph-corner { transform: none; }

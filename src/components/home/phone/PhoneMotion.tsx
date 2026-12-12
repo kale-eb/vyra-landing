@@ -96,7 +96,11 @@ export default function PhoneMotion() {
         if (e.target.classList.contains("charm-pic")) act(e.target, 380);
         else e.target.classList.add("in");
       }), { rootMargin: "0px 0px -6% 0px" });
-    on(board, "animationend", (e) => (e.target as Element).closest?.(".ph-act")?.classList.remove("ph-act"));
+    on(board, "animationend", (e) => {
+      const t = e.target as Element;
+      t.closest?.(".ph-act")?.classList.remove("ph-act");
+      if ((e as AnimationEvent).animationName === "ph-hop") t.classList?.remove("ph-hop");
+    });
 
     // tap a charm: its 24-frame turntable laid over the still (the tile, which has none, catches the light)
     const cache = new Map<string, HTMLImageElement[]>();
@@ -159,9 +163,18 @@ export default function PhoneMotion() {
         requestAnimationFrame(step);
       });
     };
+    // the first page's floating charms only bounce (and do their own move)
+    const hop = (c: HTMLElement) => {
+      c.classList.remove("ph-hop");
+      void c.offsetWidth;
+      c.classList.add("ph-hop");
+      act(c);
+    };
     on(board, "click", (e) => {
       const c = (e.target as Element).closest?.(".charm-pic");
-      if (c instanceof HTMLElement && !c.closest("a")) spin(c);
+      if (!(c instanceof HTMLElement) || c.closest("a")) return;
+      if (c.closest(".ph-floats")) hop(c);
+      else spin(c);
     });
 
     // springs: the connectors swing with the scroll and float a little at rest

@@ -2,8 +2,9 @@
 // phone that goes through more of the features, almost like a full conversation"). Left alone it plays message by message,
 // holds at the end and rewinds to the top. A wheel, a drag or a swipe over the screen scrolls it (each message comes in as
 // it is reached); a few seconds after the last touch it plays on from there. At either end the wheel scrolls the page.
-// On a phone (Caleb, 2026-12-11: the 3D phone back in the phone layout, never taking the page's scroll) nothing is caught:
-// the page's own scroll plays it (scrub), down the conversation as the page goes down and back up as it goes up.
+// On a phone nothing on the phone is caught: the page's own scroll plays it (scrub) while the phone's page holds it in the
+// window (Caleb, 2026-12-12: "it hijacks your scroll for a little bit"), down the conversation as the page goes down and
+// back up as it goes up.
 // Used by the 3D phone (hero.ts) and the flat phone without WebGL (flat.ts).
 import type { Screen } from "./screen";
 import type { Listen } from "./events";
@@ -19,18 +20,16 @@ const IDLE = 4.5; // s after the last touch before it plays on by itself
 const HOLD = 5; // s at the end before it rewinds
 const REWIND = 16; // messages a second, going back to the top
 const FLING = 3.2; // how fast a fling slows (1/s)
-/** The phone layout's fixed bar at the top of the window (its foot, in client px): the phone leaves the view under it. */
-const BAR = 84;
-
 /**
- * How far the page's scroll has carried the phone layout's phone, 0..1, from where its box (client px) is in the window:
- * 0 while it comes up into the window (half of it showing), 1 once it has gone up under the top bar but for its lower
- * quarter, where the newest message sits. The phone starts under the first screen's words, so this reads where
- * it is, not how far the page has scrolled.
+ * How far the page's scroll has carried the phone layout's pinned phone, 0..1: 0 as its page comes to rest in the window,
+ * 1 where the pin lets go. The art box sits in a stage held in the window (position: sticky) inside a taller pin; the pin's
+ * travel is what the page scrolls while the stage is held (home-phone.css .hero-art-at, .hero-stage).
  */
-export function scrollShare(top: number, height: number) {
-  const from = window.innerHeight - height * 0.5, to = BAR - height * 0.75;
-  return clamp((from - top) / Math.max(1, from - to), 0, 1);
+export function pinShare(art: HTMLElement) {
+  const stage = art.parentElement, pin = stage?.parentElement;
+  if (!stage || !pin) return 0;
+  const r = pin.getBoundingClientRect(), travel = r.height - stage.offsetHeight;
+  return travel > 1 ? clamp(-r.top / travel, 0, 1) : 0;
 }
 
 type Point = [number, number];
@@ -226,7 +225,7 @@ export function makeTalk(screen: Screen, quad: Quad) {
     on(window, "touchcancel", (e) => release(e.timeStamp), { passive: true });
   }
 
-  /** The page's scroll plays the conversation (share: scrollShare), or null to let it play by itself again. */
+  /** The page's scroll plays the conversation (share: pinShare), or null to let it play by itself again. */
   function scrub(share: number | null) {
     follow = share === null ? null : clamp(share, 0, 1);
   }
