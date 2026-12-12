@@ -122,20 +122,31 @@ export default function QuestionsChat({ items, open, intro }: { items: readonly 
     const c = clip.current;
     if (!c) return;
     // the thread's box keeps its first height: later exchanges push the earlier ones up and out of its top. In the phone
-    // layout it holds the longest exchange instead, so the row of questions under it stays put whichever one is open
-    if (!matchMedia(PHONE).matches) {
-      c.style.height = `${c.offsetHeight}px`;
-      return;
-    }
+    // layout it holds the longest exchange instead, so the row of questions under it stays put whichever one is open.
+    // Crossing between the layouts measures again under the new one's styles.
+    const phone = matchMedia(PHONE);
     let w = 0;
-    const fit = () => {
-      if (c.offsetWidth === w) return;
+    const fit = (again: boolean) => {
+      if (!phone.matches) {
+        if (!again) return;
+        w = 0;
+        c.style.height = "";
+        c.style.height = `${c.offsetHeight}px`;
+        return;
+      }
+      if (!again && c.offsetWidth === w) return;
       w = c.offsetWidth;
       c.style.height = `${tallest(c, items)}px`;
     };
-    fit();
-    window.addEventListener("resize", fit, { passive: true });
-    return () => window.removeEventListener("resize", fit);
+    const onResize = () => fit(false);
+    const onLayout = () => fit(true);
+    fit(true);
+    window.addEventListener("resize", onResize, { passive: true });
+    phone.addEventListener("change", onLayout);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      phone.removeEventListener("change", onLayout);
+    };
   }, [items]);
 
   useEffect(() => {
