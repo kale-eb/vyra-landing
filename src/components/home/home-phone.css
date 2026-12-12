@@ -1,7 +1,7 @@
 /* The phone layout (below 1000 px). Direction A, "One thread" (MARK-416 phone exploration): the page reads as one chat with
    Vyra. Each section opens with its charm beside the heading and the cards follow at full width. The hero's first screen is
-   the headline and its keychain; the board's 3D phone comes up to the keychain on scroll (Caleb, 2026-12-11 and 12-12), its
-   conversation played by the page's scroll, and the words and buttons follow it. From direction B:
+   the headline and its keychain; the board's 3D phone follows on its own, without the keychain (Caleb, 2026-12-11 and
+   12-12), its conversation played by the page's scroll, and the words and buttons follow it. From direction B:
    the reviews as a swipeable row. The connectors hang on two chains inside the window, and the questions are one row you
    swipe under the answer. The board above 1000 px never sees any of this: every rule here is inside the phone query, and the
    phone-only pieces (.ph-only, phone/) are display: none on the board. A tablet tier (640 px up) sets the same layout roomier. */
@@ -50,10 +50,11 @@
   .vh .charm-pic { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .vh .charm-pic > .ph-turn { position: absolute; display: none; max-width: none; pointer-events: none; }
 
-  /* ---------------------------------------------------------------- 1 the hero: the headline and its keychain, then the phone comes up to it
-     (Caleb, 2026-12-12: "title text and charms on the first page, scroll -> and then the phone sim"). The first screen is the
-     headline and the keychain alone (HeroKeys, in the window with the browser's bars showing: svh); the art box starts at its
-     foot, and the line, the buttons and the creators follow the phone. --h1b: where the two-line headline ends. */
+  /* ---------------------------------------------------------------- 1 the hero: the headline and its keychain, then the phone on its own
+     (Caleb, 2026-12-12: "title text and charms on the first page, scroll -> and then the phone sim"; "i wouldnt link the
+     keychain onto the phone"). The first screen is the headline and the keychain alone (HeroKeys, in the window with the
+     browser's bars showing: svh); the art box starts at its foot with the phone alone, and the line, the buttons and the
+     creators follow the phone. --h1b: where the two-line headline ends. */
   .vh .vs-hero { --h1b: 204px; display: flex; flex-direction: column; height: auto; padding-top: 84px; padding-bottom: 8px; overflow: clip; }
   .vh .bleed-hero { height: 100%; background-size: 100% 100%; }
   .vh .hero-top { display: none; }
@@ -66,7 +67,7 @@
   .vh .ph-keys-at { width: min(86%, 360px, calc((100svh - var(--h1b) - 72px) * 948 / 1452)); aspect-ratio: 948 / 1452; }
   .vh .ph-keys-move { width: 100%; height: 100%; transform-origin: 46.53% .83%; will-change: transform; }
   .vh .ph-keys-move img { display: block; width: 100%; height: 100%; }
-  /* the board's art box at the phone's width (HeroArt: the still, then the 3D scene in its proportions); its keychain is the first screen's */
+  /* the board's art box at the phone's width (HeroArt: the still phone without its eyelet, then the 3D scene in its proportions) */
   .vh .hero-art-at { position: relative; left: auto; top: auto; z-index: 2; order: 2; align-self: center; width: min(calc(100% + 2 * var(--pad)), 560px); }
   .vh #hero-art { width: 100%; height: auto; aspect-ratio: 618 / 626; }
   .vh .kc-phone { width: 100%; height: 100%; }

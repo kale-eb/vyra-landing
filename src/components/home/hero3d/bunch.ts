@@ -73,8 +73,9 @@ export async function makeBunch(scene: THREE.Scene, dist: number, beads: Beads, 
   const phone = new THREE.Group();
   phone.add(phoneScene);
   root.add(phone);
-  const found: { case?: THREE.MeshPhysicalMaterial; display?: THREE.Mesh } = {};
+  const found: { case?: THREE.MeshPhysicalMaterial; display?: THREE.Mesh; eyelet?: THREE.Object3D } = {};
   phoneScene.traverse((o) => {
+    if (o.name === "eyelet") found.eyelet = o;
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh) return;
     const mat = mesh.material as THREE.MeshPhysicalMaterial;
@@ -385,9 +386,10 @@ export async function makeBunch(scene: THREE.Scene, dist: number, beads: Beads, 
       theCase.color.set(hex);
       strapMat.color.set(hex);
     },
-    /** Shows or hides the keychain (strap, ring, chains and charms), the phone staying as it is. */
+    /** Shows or hides the keychain (strap, ring, chains and charms) and the case's eyelet it hangs from: off, the phone alone. */
     show(on: boolean) {
       for (const m of [cords[0], cords[1], knot, ringMesh, beads.mesh, ...charms.map((c) => c.g)]) m.visible = on;
+      if (found.eyelet) found.eyelet.visible = on;
     },
     /** Sets the bunch swinging (rad/s on the ring, a little more on each charm further down the list). */
     kick(a: number) {

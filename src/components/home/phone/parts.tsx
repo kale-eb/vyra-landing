@@ -12,9 +12,9 @@ const KEYS_SIZES = "(min-width: 640px) 360px, 86vw";
 
 /**
  * The hero's first screen on a phone (Caleb, 2026-12-12: "title text and charms on the first page, scroll -> and then the
- * phone sim"): the hero's keychain hanging alone under the headline. As the page scrolls it waits where it is while the
- * phone comes up to it, until its strap meets the phone's eyelet (client/HeroArt with phone/keysLift). The board never
- * downloads it: wide windows get a blank pixel and the preload is for narrow windows only.
+ * phone sim"): the hero's keychain hanging alone under the headline. It sways on a spring and goes away with the first
+ * screen, a little behind the page, and never meets the phone ("i wouldnt link the keychain onto the phone"; PhoneMotion).
+ * The board never downloads it: wide windows get a blank pixel and the preload is for narrow windows only.
  */
 export function HeroKeys() {
   const { w, h } = PHONE_MEDIA.keys;

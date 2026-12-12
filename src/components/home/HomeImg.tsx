@@ -26,6 +26,7 @@ export default function HomeImg({
   priority = false,
   wide = false,
   narrow,
+  narrowSrc,
   layer,
   charm,
   hidden = false,
@@ -38,6 +39,8 @@ export default function HomeImg({
   priority?: boolean;
   wide?: boolean;
   narrow?: string;
+  /** With narrow: the phone layout's own picture in place of this one (the same size and proportions). */
+  narrowSrc?: string;
   layer?: string;
   charm?: string;
   hidden?: boolean;
@@ -60,7 +63,7 @@ export default function HomeImg({
   if (!wide) return <Image {...common} {...attrs} alt={alt} preload={priority} />;
 
   const { props } = getImageProps({ ...common, alt, loading: priority ? "eager" : "lazy", fetchPriority: priority ? "high" : undefined });
-  const phone = narrow ? getImageProps({ ...common, alt, sizes: narrow }).props : null;
+  const phone = narrow ? getImageProps({ ...common, ...(narrowSrc ? { src: narrowSrc } : {}), alt, sizes: narrow }).props : null;
   if (priority) {
     preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: props.sizes, fetchPriority: "high", media: WIDE });
     if (phone) preload(phone.src, { as: "image", imageSrcSet: phone.srcSet, imageSizes: phone.sizes, fetchPriority: "high", media: NARROW });

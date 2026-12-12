@@ -9,7 +9,8 @@ import PhoneMotion from "../phone/PhoneMotion";
 
 /**
  * 1 · The first screen: the headline, the two calls, the creators, and the phone with its keychain. On a phone the first
- * screen is the headline and the keychain alone (HeroKeys); the phone comes up to it on scroll, then the rest of the words.
+ * screen is the headline and the keychain alone (HeroKeys); the phone follows on its own as the page scrolls, then the rest
+ * of the words.
  */
 export default function Hero({ creatorsK }: { creatorsK: string }) {
   return (
