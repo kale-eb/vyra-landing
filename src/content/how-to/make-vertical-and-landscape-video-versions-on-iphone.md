@@ -65,6 +65,11 @@ This guide does not assume one. Export the first checked version before preparin
 
 The [Vyra App Store listing and version history](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) support the native controls described above. [Caleb’s mobile introduction](https://www.usevyra.com/blog/vyra-mobile) describes the native app and its chat workflow. Checked November 14, 2026. The example brief is a starting point to review with your own material.
 
+## Work on one part of the edit
+
+- [How do I change a Vyra video’s export frame rate on iPhone?](/answers/change-export-frame-rate-on-iphone)
+- [How to make a landscape version of a vertical edit with Claude](/how-to/make-landscape-variation-with-claude)
+
 ## Related
 
 - /how-to/make-vertical-video-on-iphone

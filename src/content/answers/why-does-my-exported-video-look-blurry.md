@@ -62,6 +62,11 @@ Identify where detail changes first. If the result differs unexpectedly from the
 
 The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes saving and sharing exports with plan-dependent options. [Support](/app-support) can help investigate an unexpected result. Checked November 10, 2026.
 
+## Work on one part of the edit
+
+- [Why is 4K export unavailable for my iPhone video?](/answers/why-is-4k-export-unavailable-on-iphone)
+- [Does Vyra export original footage or editing proxies?](/answers/does-vyra-export-originals-or-proxies)
+
 ## Related
 
 - /how-to/export-video-to-photos-on-iphone

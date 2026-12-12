@@ -1,7 +1,7 @@
 ---
 title: "AI captions: word-by-word or phrases, one video or fifty"
 description: Vyra captions from its own transcript. Word-by-word or 3-5 word phrases, styled however you describe, and the same style across a batch.
-updated: '2026-12-04'
+updated: '2026-12-12'
 category: feature
 reels:
   - DdcjJBPva-m
@@ -19,6 +19,16 @@ The [Vyra MCP editing documentation](/docs/mcp) covers styled captions, editable
 3. Vyra puts caption items on the timeline. They're editable like any text.
 4. Fix a word by quoting it. "At 0:12 it should say 'gesso'."
 5. Reuse the style next time, or batch it from Claude, ChatGPT, or Cursor.
+
+## Add captions on iPhone
+
+In the iPhone editor’s tool row, tap Captions. Choose the source before generating. The current in-app Captions help lists All audio, Video only, Voiceover and Music lyrics, along with Spoken language, Styles and Words per caption. Use Generate or Replace captions as offered, then review the text.
+
+For a narrated process video with music underneath, choose Voiceover if that is the speech you want captioned. Check a name and a number before styling the entire sequence. Tap a caption for Edit, Split, Delete, Style or Move. The [official iPhone listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) confirms native captions and editable supplied-footage workflows.
+
+New iPhone accounts receive 100 free credits. Free iPhone exports are 720p with a watermark. App Store Plus and Pro limits are separate from the web three-day trial.
+
+For the full sequence, see [adding captions to videos on iPhone](/how-to/add-captions-to-videos-on-iphone). For an interview over MCP, see [speaker-separated captions](/how-to/separate-speaker-captions-with-claude).
 
 ## What you can ask for
 
@@ -66,6 +76,12 @@ Listen for names, numbers and words that change the meaning. Correct those befor
 
 ## FAQ
 
+**How can I add captions to my videos on iPhone?**
+In Vyra’s iPhone editor, tap Captions, choose the audio source and spoken language, select a style and word grouping, then generate. Review names, numbers and placement before exporting. Free iPhone exports are 720p with a watermark.
+
+**How do I caption my narration without the music lyrics?**
+Choose Voiceover when that is the intended caption source. Listen to the result and correct unwanted or missing words before styling the rest of the edit.
+
 **Can I edit a caption after?**
 Yes. Click and type, or tell the agent which word to fix.
 
@@ -74,6 +90,10 @@ Word-by-word for fast short-form. Phrases when people need to actually read it.
 
 **How do I caption a batch?**
 Connect Claude, ChatGPT, or Cursor over MCP and give one instruction that loops over projects.
+
+## Work on one part of the edit
+
+- [How to separate captions by speaker with Claude](/how-to/separate-speaker-captions-with-claude)
 
 ## Related
 
@@ -84,7 +104,7 @@ Connect Claude, ChatGPT, or Cursor over MCP and give one instruction that loops 
 
 ## Sources
 
-Checked December 4, 2026.
+Checked December 12, 2026.
 
 - [Vyra MCP editing documentation](/docs/mcp) documents styled captions, editable text and timeline operations.
 - Vyra in-app help, “Captions” and “Custom fonts,” documents source selection, word grouping, corrections and web font uploads. Ask the editor for the named help sections to read the current instructions.

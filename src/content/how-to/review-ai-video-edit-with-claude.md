@@ -64,6 +64,12 @@ No. It checks the brief and visible result. Audience performance needs its own e
 
 The [Vyra MCP docs](https://www.usevyra.com/docs/mcp) support the inspection and editing operations described here. [Caleb’s MCP v2 post](https://www.usevyra.com/blog/vyra-mcp-v2) supports the headless project workflow. Checked November 14, 2026. The example brief is a suggested workflow, not a measured test result.
 
+## Work on one part of the edit
+
+- [How to find gaps in a video timeline with Claude](/how-to/find-timeline-gaps-with-claude)
+- [How to return to an earlier video edit with Claude](/how-to/restore-an-edit-version-with-claude)
+- [How to check whether a video cut uses the right source moment with Claude](/how-to/check-source-trims-with-claude)
+
 ## Related
 
 - /how-to/mark-video-review-notes-with-claude

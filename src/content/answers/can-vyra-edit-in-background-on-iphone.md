@@ -60,6 +60,10 @@ The current App Store release notes say uploads keep going when the app is close
 
 The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes the native editing and export features. [Caleb's mobile post](/blog/vyra-mobile) explains the background and reference workflows. Checked November 15, 2026. The current version history specifically documents background uploads and resumption after interruption.
 
+## Work on one part of the edit
+
+- [Do I need to keep Vyra open while exporting on iPhone?](/answers/keep-vyra-open-during-iphone-export)
+
 ## Related
 
 - /ai-video-editor-app

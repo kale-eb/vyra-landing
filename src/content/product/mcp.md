@@ -220,6 +220,10 @@ No. Describe the result. The full catalog is available through the standard MCP 
 - [check video text readability with Claude](/how-to/check-video-text-readability-with-claude)
 - [find overlapping audio in a video with Claude](/how-to/audit-overlapping-audio-with-claude)
 
+## Work on one part of the edit
+
+- [How to check whether a Claude video export actually finished](/how-to/check-export-job-status-with-claude)
+
 ## Related
 
 - /answers/video-editing-mcp
