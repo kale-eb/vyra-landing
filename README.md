@@ -12,6 +12,19 @@ Posts on [/blog](https://www.usevyra.com/blog) are written and published in **Ad
 
 [/docs/mcp/tools](https://www.usevyra.com/docs/mcp/tools) reads `src/content/mcp-tools.json`. After the MCP server's tools change in the app repository, regenerate it from a checkout of that repository's `main` with `node scripts/sync-mcp-tools.mjs <path to the checkout>`; the script's header lists the checkout's setup. It takes each tool's name, title and annotations from the server and keeps the hand-written category and summary, and it fails until a new tool has both.
 
+## Homepage
+
+The homepage (`src/components/home/`) is Sulan's final design from Dec 2026, rebuilt from the design lab (`sulanz/vyra-landing-lab`, `design-experiments/2026-12-finals-live`).
+
+- **Layout:** from 1000 px up it is a 1440 px board, drawn at `--vh-zoom` as if the window were 2016 px wide. The boot script in `src/app/layout.tsx` sets the zoom before first paint. Below 1000 px the phone layout in `home-phone.css` takes over.
+- **Media:** everything the page shows lives in the public R2 bucket `demo-assets` under `landing/home-2026-12/`, never in this repository. Components ask for media by key from `src/lib/home-media.ts`. Uploads are additive: a changed file gets a new name or a new prefix, and existing objects are never overwritten. `NEXT_PUBLIC_HOME_MEDIA_BASE` points the page at another copy, and its host must also be listed in `images.remotePatterns` in `next.config.ts`.
+- **Motion:** it runs only when `<html>` has `motion-live`. Reduce Motion, or `#still` in the address, gives `motion-still` and the still design.
+  - The first screen animates in CSS.
+  - `motion/` holds the scroll choreography and the connectors chain (desktop only).
+  - `hero3d/` holds the three.js phone. It loads after `load`, only at 1000 px and up, and in its own chunk.
+  - `cards/` holds the live edit and library cards.
+- **Shared pill:** the top pill (`NavPill.tsx`) is also the blog's header.
+
 ## Getting Started
 
 First, run the development server:

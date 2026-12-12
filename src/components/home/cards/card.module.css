@@ -1,0 +1,17 @@
+/* What both live cards share (lab cards/cards.css): a plain stage at 1 px = 1 px of the 1440 board (the frame's hairline and
+   corners belong to the page), the app's window surface and its chat bubbles at the iPhone app's sizes and colours. */
+.stage { position: relative; overflow: hidden; isolation: isolate; font-family: var(--font-nunito), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.stage *, .stage *::before, .stage *::after { box-sizing: border-box; flex-shrink: 1; }
+.stage img, .stage video, .stage canvas { display: block; max-width: none; }
+.ground { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+.win { position: absolute; background: #F7F5F0; border-radius: 22px; overflow: hidden; z-index: 1; box-shadow: 0 0 0 1px rgba(20, 18, 15, .08); }
+
+.vy { --ink: #14120F; --chip: #ECE8E1; --me: #2E6BE6;
+  font-family: var(--font-nunito), system-ui, sans-serif; font-size: 15px; line-height: 23px; letter-spacing: -0.1px; font-weight: 400;
+  color: var(--ink); }
+.row { display: flex; }
+.me { justify-content: flex-end; }
+.b { max-width: 88%; padding: 8.85px 14px; border-radius: 20px; background: var(--chip); overflow-wrap: break-word; }
+.me .b { max-width: 100%; background: var(--me); color: #fff; }

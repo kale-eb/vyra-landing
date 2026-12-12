@@ -1,0 +1,59 @@
+import HomeImg from "../HomeImg";
+import Gap from "../Gap";
+import Plate from "../Plate";
+import HeroArt from "../client/HeroArt";
+import { homeMedia, HOME_IMAGES } from "@/lib/home-media";
+import { HERO_FACES } from "../content";
+import { HeroThread, PhoneCorner, PhoneKeys } from "../phone/parts";
+import PhoneMotion from "../phone/PhoneMotion";
+
+/** 1 · The first screen: the headline, the two calls, the creators, and the phone with its keychain. */
+export default function Hero({ creatorsK }: { creatorsK: string }) {
+  return (
+    <section className="vs vs-hero" data-layer="1 Hero" id="top">
+      <div className="bleed bleed-hero" aria-hidden="true" style={{ "--bg": `url(${homeMedia(HOME_IMAGES["dz-hero-r9m"].path)})` } as React.CSSProperties} data-layer="Dither ground" />
+      <div className="hero-top" aria-hidden="true" data-layer="Top dither">
+        <HomeImg k="top-corner" w={2560} h={1000} priority wide />
+      </div>
+      <PhoneCorner />
+      <PhoneKeys />
+      <div className="hero-art-at" data-layer="Hero art">
+        <HeroArt />
+      </div>
+      <div className="hero-copy" data-layer="Copy">
+        <h1 className="lines serif s96 hero-h1" data-layer="Headline">
+          <span className="ln">
+            <span className="lni">Your personal </span>
+          </span>
+          <span className="ln">
+            <span className="lni">content agent.</span>
+          </span>
+        </h1>
+        <Gap h={28} />
+        <p className="sans b24 ink hero-sub" data-layer="What it does">
+          <span className="ln">A whole content team that lives in one chat.</span>
+        </p>
+        <Gap h={36} />
+        <div className="cta-row" data-layer="Buttons">
+          <Plate label="Get started on web" plate="pl-get-started-on-web-blue-h72" w={306} h={72} tone="blue" action={{ kind: "web" }} />
+          <Plate label="Get the app" plate="pl-get-the-app-pearl-h72" w={215} h={72} tone="pearl" action={{ kind: "app" }} />
+        </div>
+        <Gap h={40} />
+        <div className="signups" data-layer="Sign-ups">
+          <div className="faces" data-layer="Faces" aria-hidden="true">
+            {HERO_FACES.map((k, i) => (
+              <span key={k} className="face-at" style={{ left: i * 30 }}>
+                <HomeImg k={k} w={44} h={44} className="face-pic" />
+              </span>
+            ))}
+          </div>
+          <p className="sans b24 ink">
+            <span className="live-k">{creatorsK}</span> creators and counting
+          </p>
+        </div>
+      </div>
+      <HeroThread />
+      <PhoneMotion />
+    </section>
+  );
+}

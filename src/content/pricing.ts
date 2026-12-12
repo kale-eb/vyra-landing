@@ -61,7 +61,7 @@ export const PRICING_FAQ = [
   },
   {
     q: "Is there a free trial?",
-    a: "Yes. The web app has a 3-day free trial, so you can upload footage and try an edit before you pay. On iPhone, new accounts get 100 free credits, and free exports are 720p with a watermark. Cancel anytime.",
+    a: "Yes. The web app has a 3-day free trial, so you can upload footage and try an edit before you pay. The iPhone and Android apps offer a 3-day free trial of Vyra Plus or Pro through the App Store or Google Play. Cancel anytime.",
   },
   {
     q: "What are credits?",

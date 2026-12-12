@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import DirectoryNav from "@/components/directory/DirectoryNav";
+import NavPill from "@/components/home/NavPill";
+import HomeCtas from "@/components/home/client/HomeCtas";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { KIND_LABEL, formatDate, getListedPosts } from "@/lib/blog";
@@ -44,7 +45,8 @@ export default async function BlogIndexPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <DirectoryNav crumbs={[{ label: "Blog", href: "/blog" }]} />
+      <NavPill />
+      <HomeCtas sourcePage="/blog" />
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
         <h1
           className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"

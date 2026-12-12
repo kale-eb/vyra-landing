@@ -1,0 +1,29 @@
+/* The edit card (lab cards/edit.html): the message and the clips on the left, the editor on the right. The timeline keeps
+   the web editor's own colours (captions #60A5FA, waveform #8BB2F2). */
+.chat { position: absolute; left: 66px; top: 68px; width: 264px; z-index: 3; }
+.reply { position: absolute; left: 66px; width: 264px; z-index: 3; }
+.bubbles { width: 240px; zoom: 1.1; }
+.nowrap { white-space: nowrap; }
+.divider { position: absolute; left: 348px; top: 48px; width: 1px; height: 520px; background: rgba(20, 18, 15, .07); z-index: 2; }
+
+.grid { position: absolute; left: 0; top: 0; z-index: 3; }
+.tile { position: absolute; width: 30px; height: 53px; border-radius: 6px; overflow: hidden; background: #ECE8E1; will-change: transform, opacity; }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile i { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px #2E6BE6; opacity: 0; }
+
+.prev { position: absolute; left: 467px; top: 72px; width: 150px; height: 267px; border-radius: 12px; overflow: hidden; background: #ECE8E1; z-index: 3; }
+.prev img, .prev video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.lane { position: absolute; left: 356px; width: 420px; border-radius: 6px; background: rgba(20, 18, 15, .035); z-index: 2; }
+.ruler { position: absolute; left: 0; top: 0; z-index: 3; font: 700 10px/12px var(--font-nunito), sans-serif; color: #9A948C; }
+.ruler span { position: absolute; white-space: nowrap; }
+.ruler b { position: absolute; width: 1px; height: 4px; background: #D9D4CB; }
+
+.cap { position: absolute; height: 20px; border-radius: 5px; background: #60A5FA; color: #fff; font: 800 9.5px/20px var(--font-nunito), sans-serif;
+  padding: 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 4; opacity: 0; transform-origin: 50% 100%;
+  will-change: transform, opacity; }
+.fly { position: absolute; left: 0; top: 0; border-radius: 6px; overflow: hidden; z-index: 6; opacity: 0; will-change: transform, width, height, opacity; }
+.fly img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wave { position: absolute; z-index: 4; }
+.ph { position: absolute; top: 366px; width: 2px; height: 136px; margin-left: -1px; background: #151619; border-radius: 1px; z-index: 7; }
+.ph::before { content: ''; position: absolute; left: -4px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: #151619; }

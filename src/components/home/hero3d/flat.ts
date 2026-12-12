@@ -1,0 +1,119 @@
+// The still phone's screen for a page without WebGL (or when the 3D hero does not load): the same conversation as the 3D
+// phone's (talk.ts over screen.ts, no three.js) on a canvas put in perspective onto the still's screen with matrix3d, under
+// the keychain picture.
+import { makeScreen, type Screen } from "./screen";
+import { makeTalk, STILL_BANDS } from "./talk";
+import { listeners } from "./events";
+
+type Point = [number, number];
+// The screen's corners in the art box's px (TL, TR, BR, BL): the 3D phone's at rest in the stills' pose (its screenQuad()
+// in section px, less the art box's place there). Both looks share them; the voxel art box only sits further right.
+const QUAD: readonly Point[] = [
+  [165.46, 15.43],
+  [397.5, 81.41],
+  [235.39, 612.45],
+  [13.96, 528.61],
+];
+const RADIUS = 73; // the display's corner, in screen points
+const FADE = 0.35;
+
+export type FlatHandle = {
+  /** Fades the live screen in over the still's and plays the conversation on from the still's bands. */
+  show(): void;
+  /** Stops it and leaves the still's own screen. */
+  hide(): void;
+  dispose(): void;
+  /** Whether a client point is over the screen, and whether the screen is being dragged (for the page's cursor). */
+  over(x: number, y: number): boolean;
+  dragging(): boolean;
+};
+
+export async function mountFlat({ art, base, signal }: { art: HTMLElement; base: string; signal?: AbortSignal }): Promise<FlatHandle | null> {
+  const phone = art.querySelector(".kc-phone");
+  if (!phone) return null;
+  let screen: Screen;
+  try {
+    screen = await makeScreen(base + "screen/", base + "video/", signal);
+  } catch (e) {
+    if (!signal?.aborted) console.warn("hero flat phone: did not load", e);
+    return null;
+  }
+  if (signal?.aborted) {
+    screen.dispose();
+    return null;
+  }
+  const { width: SW, height: SH } = screen.meta, cv = screen.canvas;
+  cv.className = "hero-flat-screen";
+  cv.setAttribute("aria-hidden", "true");
+  cv.style.cssText = `position:absolute;left:0;top:0;width:${SW}px;height:${SH}px;max-width:none;transform-origin:0 0;border-radius:${RADIUS}px;pointer-events:none;opacity:0;visibility:hidden;display:none;transform:${matrix3d(QUAD, SW, SH)}`;
+  phone.after(cv);
+
+  const talk = makeTalk(screen, () => {
+    if (!shown) return null;
+    const r = art.getBoundingClientRect(), z = r.width / (art.offsetWidth || 1);
+    return QUAD.map(([x, y]) => [r.left + x * z, r.top + y * z] as Point);
+  });
+  let shown = false, seen = true, raf = 0, last = 0;
+  const { on, off } = listeners();
+  talk.attach(on, { enabled: () => shown && seen });
+  const io = new IntersectionObserver((es) => (seen = es[es.length - 1].isIntersecting), { threshold: 0 });
+  io.observe(art);
+  const loop = (now: number) => {
+    raf = requestAnimationFrame(loop);
+    const dt = Math.min(0.05, Math.max(0.001, (now - (last || now)) / 1000));
+    last = now;
+    if (!seen || document.hidden) {
+      last = 0;
+      return;
+    }
+    talk.step(dt, true);
+  };
+
+  function hide() {
+    shown = false;
+    cancelAnimationFrame(raf);
+    last = 0;
+    cv.style.transition = "";
+    cv.style.opacity = "0";
+    cv.style.visibility = "hidden";
+    cv.style.display = "none";
+    talk.reset(STILL_BANDS);
+  }
+  return {
+    show() {
+      if (shown) return;
+      shown = true;
+      talk.reset(STILL_BANDS);
+      talk.step(0, true);
+      cv.style.display = "block";
+      cv.style.visibility = "visible";
+      cv.getBoundingClientRect();
+      cv.style.transition = `opacity ${FADE}s ease-in-out`;
+      requestAnimationFrame(() => {
+        if (shown) cv.style.opacity = "1";
+      });
+      raf = requestAnimationFrame(loop);
+    },
+    hide,
+    dispose() {
+      hide();
+      off();
+      io.disconnect();
+      cv.remove();
+      screen.dispose();
+    },
+    over: (x, y) => shown && seen && talk.over(x, y),
+    dragging: talk.dragging,
+  };
+}
+
+/** The CSS transform that puts a w x h box's corners on four points (TL, TR, BR, BL): the square-to-quad projection. */
+function matrix3d(p: readonly Point[], w: number, h: number) {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = p;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1;
+  const g = (dx3 * dy2 - dx2 * dy3) / den, k = (dx1 * dy3 - dx3 * dy1) / den;
+  const a = x1 - x0 + g * x1, b = x3 - x0 + k * x3, d = y1 - y0 + g * y1, e = y3 - y0 + k * y3;
+  const m = [a / w, d / w, 0, g / w, b / h, e / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1];
+  return "matrix3d(" + m.map((v) => +v.toFixed(8)).join(",") + ")";
+}

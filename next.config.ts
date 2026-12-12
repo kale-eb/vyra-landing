@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 import { promptOverrideRedirects } from "./src/lib/pseo/overrides";
 
 const nextConfig: NextConfig = {
+  images: {
+    // The homepage's media lives in R2 (src/lib/home-media.ts). 90 is the homepage's pictures, 75 the default.
+    remotePatterns: [new URL("https://pub-afda0198369e4e9d96b647ae8d8f963e.r2.dev/landing/**")],
+    qualities: [75, 90],
+  },
   async redirects() {
     return [
       // The API launch link: usevyra.com/api opens the app's sign-up with the API path chosen. First, so the

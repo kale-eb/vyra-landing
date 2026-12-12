@@ -87,14 +87,20 @@ export const metadata: Metadata = {
   },
 };
 
+// Before anything paints: the homepage's zoom for this window (Sulan's final is a 1440 board drawn as if the window were 2016
+// wide, live.js zoomFor in the lab; 1 below 1000 px, where the phone layout takes over) and whether the page moves (#still in
+// the address, or Reduce Motion, keeps it still). The shared top pills read the zoom on the blog too.
+const BOOT = `(function(){var d=document.documentElement;function f(){var w=d.clientWidth||innerWidth,t=Math.min(1,Math.max(0,(w-1000)/440)),s=t*t*(3-2*t),z=w<1000?1:Math.min(1,w/(1440+576*s));d.style.setProperty("--vh-zoom",z.toFixed(4));d.style.setProperty("--vw",w+"px")}f();addEventListener("resize",f);var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;d.classList.add(/still/.test(location.hash)||m?"motion-still":"motion-live")})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         {/* Cabinet Grotesk is self-hosted; @font-face lives in globals.css */}
         <link
           rel="preload"
@@ -152,7 +158,7 @@ export default function RootLayout({
               name: "Vyra",
               image: "https://www.usevyra.com/vyra-share-preview.jpg",
               applicationCategory: "MultimediaApplication",
-              operatingSystem: "Web, iOS 17 or later",
+              operatingSystem: "Web, iOS 17 or later, Android",
               description:
                 "AI-powered video editor that turns raw footage into finished videos in minutes.",
               url: "https://www.usevyra.com",
@@ -160,9 +166,8 @@ export default function RootLayout({
               publisher: { "@id": "https://www.usevyra.com/#organization" },
               // Plain facts AI answers keep getting wrong. Keep in step with src/content/pricing.ts.
               additionalProperty: [
-                { "@type": "PropertyValue", name: "Free trial", value: "3-day free trial on the web app" },
-                { "@type": "PropertyValue", name: "Free tier", value: "iPhone app: 100 free credits for new accounts, 720p exports with a watermark" },
-                { "@type": "PropertyValue", name: "Platforms", value: "Web browser (Mac, Windows) and iPhone. No Android app" },
+                { "@type": "PropertyValue", name: "Free trial", value: "3-day free trial on the web app. The iPhone and Android apps offer a 3-day free trial of Vyra Plus or Pro" },
+                { "@type": "PropertyValue", name: "Platforms", value: "Web browser (Mac, Windows), iPhone (App Store) and Android (Google Play)" },
                 { "@type": "PropertyValue", name: "Edits", value: "The user's own footage. Vyra does not generate video" },
                 { "@type": "PropertyValue", name: "AI", value: "Built-in AI chat, or Claude, ChatGPT, and Cursor over MCP" },
               ],
