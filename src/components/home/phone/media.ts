@@ -5,10 +5,8 @@ import { homeMedia, HOME_MEDIA_SETS } from "@/lib/home-media";
 export const PHONE_MEDIA = {
   /** Corner light, the board's top-right field cut to the phone (drawn at half the board's size, 2 px dots) */
   corner: { path: "phone/top-corner-phone.webp", w: 1160, h: 900 },
-  /** The hero still's keychain alone: hero-keys-candy (1669 x 1692) cut at 700, 183 to its strap, ring and six charms */
-  keys: { path: "phone/hero-keys.webp", w: 948, h: 1452 },
-  /** The hero still's phone without the eyelet the keychain hangs from: hero-phone-candy less that one separate ring */
-  bare: { path: "phone/hero-phone-bare.webp", w: 1669, h: 1692 },
+  /** The hero's phone alone in the phone layout's shot (hero3d/shot.ts): the 3D scene's own frame at rest, without the eyelet */
+  shot: { path: "phone/hero-phone-shot.webp", w: 1000, h: 1320 },
 } as const;
 
 /**

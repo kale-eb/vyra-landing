@@ -4,10 +4,12 @@
 import { makeScreen, type Screen } from "./screen";
 import { makeTalk, scrollShare, STILL_BANDS } from "./talk";
 import { listeners } from "./events";
+import { PHONE_BOX, PHONE_QUAD } from "./shot";
 
 type Point = [number, number];
 // The screen's corners in the art box's px (TL, TR, BR, BL): the 3D phone's at rest in the stills' pose (its screenQuad()
-// in section px, less the art box's place there). Both looks share them; the voxel art box only sits further right.
+// in section px, less the art box's place there). Both looks share them; the voxel art box only sits further right. The
+// phone layout's phone has its own shot (shot.ts PHONE_QUAD, in its box's px).
 const QUAD: readonly Point[] = [
   [165.46, 15.43],
   [397.5, 81.41],
@@ -44,7 +46,7 @@ export async function mountFlat({
   if (!still) return null;
   let screen: Screen;
   try {
-    screen = await makeScreen(base + "screen/", base + "video/", signal);
+    screen = await makeScreen(base + "screen/", base + "video/", signal, phone);
   } catch (e) {
     if (!signal?.aborted) console.warn("hero flat phone: did not load", e);
     return null;
@@ -56,17 +58,18 @@ export async function mountFlat({
   const { width: SW, height: SH } = screen.meta, cv = screen.canvas;
   cv.className = "hero-flat-screen";
   cv.setAttribute("aria-hidden", "true");
-  const toQuad = matrix3d(QUAD, SW, SH);
+  const quad = phone ? PHONE_QUAD : QUAD, boxW = phone ? PHONE_BOX[0] : ART_W;
+  const toQuad = matrix3d(quad, SW, SH);
   // the art box at its own width (the phone layout's) scales the quad with it
-  const fit = () => (cv.style.transform = `scale(${(art.offsetWidth || ART_W) / ART_W}) ${toQuad}`);
+  const fit = () => (cv.style.transform = `scale(${(art.offsetWidth || boxW) / boxW}) ${toQuad}`);
   cv.style.cssText = `position:absolute;left:0;top:0;width:${SW}px;height:${SH}px;max-width:none;transform-origin:0 0;border-radius:${RADIUS}px;pointer-events:none;opacity:0;visibility:hidden;display:none`;
   fit();
   still.after(cv);
 
   const talk = makeTalk(screen, () => {
     if (!shown) return null;
-    const r = art.getBoundingClientRect(), z = r.width / ART_W;
-    return QUAD.map(([x, y]) => [r.left + x * z, r.top + y * z] as Point);
+    const r = art.getBoundingClientRect(), z = r.width / boxW;
+    return quad.map(([x, y]) => [r.left + x * z, r.top + y * z] as Point);
   });
   let shown = false, seen = true, raf = 0, last = 0;
   const { on, off } = listeners();

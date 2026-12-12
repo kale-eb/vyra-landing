@@ -44,6 +44,7 @@ export default function Plate({
   placement = "header",
   icon,
   layer,
+  className,
 }: {
   label: string;
   words?: React.ReactNode;
@@ -55,6 +56,8 @@ export default function Plate({
   placement?: "navigation" | "header" | "footer";
   icon?: keyof typeof ICONS;
   layer?: string;
+  /** Extra classes on the button (.dt-only, .ph-only: the board's or the phone layout's alone). */
+  className?: string;
 }) {
   const face = FACE[h];
   const Icon = icon ? ICONS[icon] : null;
@@ -67,7 +70,7 @@ export default function Plate({
   const external = action.kind === "ios" || action.kind === "android";
   return (
     <a
-      className={`plate plate-${tone}`}
+      className={className ? `plate plate-${tone} ${className}` : `plate plate-${tone}`}
       href={href}
       aria-label={label}
       data-layer={layer ?? `Button: ${label}`}

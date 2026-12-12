@@ -1,7 +1,7 @@
 /* The phone layout (below 1000 px). Direction A, "One thread" (MARK-416 phone exploration): the page reads as one chat with
    Vyra. Each section opens with its charm beside the heading and the cards follow at full width. The hero's first screen is
-   the headline and its keychain; the board's 3D phone follows on its own, without the keychain (Caleb, 2026-12-11 and
-   12-12), its conversation played by the page's scroll, and the words and buttons follow it. From direction B:
+   its words and buttons; the board's 3D phone follows on its own, upright and without the keychain (Caleb, 2026-12-11 and
+   12-12), its top showing at the foot of the first screen and its conversation played by the page's scroll. From direction B:
    the reviews as a swipeable row. The connectors hang on two chains inside the window, and the questions are one row you
    swipe under the answer. The board above 1000 px never sees any of this: every rule here is inside the phone query, and the
    phone-only pieces (.ph-only, phone/) are display: none on the board. A tablet tier (640 px up) sets the same layout roomier. */
@@ -50,26 +50,21 @@
   .vh .charm-pic { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .vh .charm-pic > .ph-turn { position: absolute; display: none; max-width: none; pointer-events: none; }
 
-  /* ---------------------------------------------------------------- 1 the hero: the headline and its keychain, then the phone on its own
-     (Caleb, 2026-12-12: "title text and charms on the first page, scroll -> and then the phone sim"; "i wouldnt link the
-     keychain onto the phone"). The first screen is the headline and the keychain alone (HeroKeys, in the window with the
-     browser's bars showing: svh); the art box starts at its foot with the phone alone, and the line, the buttons and the
-     creators follow the phone. --h1b: where the two-line headline ends. */
-  .vh .vs-hero { --h1b: 204px; display: flex; flex-direction: column; height: auto; padding-top: 84px; padding-bottom: 8px; overflow: clip; }
+  /* ---------------------------------------------------------------- 1 the hero: the words, then the phone on its own
+     (Caleb, 2026-12-12: "the first page without the charms... directly into the phone simulator", with "a little bit more
+     substance to it, such as the try on web, try on mobile"). The first screen is the headline, the line, the two buttons in
+     fewer words (PhoneCtas) and the creators, centred in the window with the browser's bars showing (svh) less --peek, the
+     part of the art box that shows at its foot: the phone's top. */
+  .vh .vs-hero { --peek: clamp(132px, 24svh, 210px); display: flex; flex-direction: column; height: auto; padding-top: 84px; padding-bottom: 8px; overflow: clip; }
   .vh .bleed-hero { height: 100%; background-size: 100% 100%; }
   .vh .hero-top { display: none; }
-  .vh .hero-copy { display: contents; }
-  .vh .hero-h1 { position: relative; z-index: 1; order: 0; padding-top: 14px; }
-  .vh .ph-keys {
-    position: relative; z-index: 3; order: 1; display: flex; align-items: center; justify-content: center;
-    height: calc(100svh - var(--h1b)); min-height: 360px; padding-bottom: 24px; box-sizing: border-box; pointer-events: none;
+  .vh .hero-copy {
+    position: relative; left: auto; top: auto; z-index: 1; order: 0; align-items: center; justify-content: center; text-align: center;
+    min-height: calc(100svh - 84px - var(--peek)); padding: 24px 0 0; box-sizing: border-box;
   }
-  .vh .ph-keys-at { width: min(86%, 360px, calc((100svh - var(--h1b) - 72px) * 948 / 1452)); aspect-ratio: 948 / 1452; }
-  .vh .ph-keys-move { width: 100%; height: 100%; transform-origin: 46.53% .83%; will-change: transform; }
-  .vh .ph-keys-move img { display: block; width: 100%; height: 100%; }
-  /* the board's art box at the phone's width (HeroArt: the still phone without its eyelet, then the 3D scene in its proportions) */
-  .vh .hero-art-at { position: relative; left: auto; top: auto; z-index: 2; order: 2; align-self: center; width: min(calc(100% + 2 * var(--pad)), 560px); }
-  .vh #hero-art { width: 100%; height: auto; aspect-ratio: 618 / 626; }
+  /* the art box, the phone alone in its own shot (hero3d/shot.ts: HeroArt's still, then the 3D scene in its proportions) */
+  .vh .hero-art-at { position: relative; left: auto; top: auto; z-index: 2; order: 1; align-self: center; width: min(calc(100% + 2 * var(--pad)), 500px); }
+  .vh #hero-art { width: 100%; height: auto; aspect-ratio: 500 / 660; }
   .vh .kc-phone { width: 100%; height: 100%; }
   .vh .kc-keys { display: none; }
   .vh .ph-corner {
@@ -77,10 +72,11 @@
     background: var(--bg) right top / 580px 450px no-repeat;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%);
   }
-  .vh .hero-sub { position: relative; z-index: 1; order: 3; margin-top: 4px; font-size: 19px; line-height: 1.45; max-width: 30em; }
-  .vh .hero-copy > .cta-row { position: relative; z-index: 1; order: 4; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-  .vh .hero-copy > .cta-row > .plate { zoom: .6667; }
-  .vh .signups { position: relative; z-index: 1; order: 5; gap: 12px; margin-top: 20px; }
+  .vh .hero-h1 { font-size: clamp(48px, 13.9vw, 60px); }
+  .vh .hero-sub { margin-top: 18px; font-size: 19px; line-height: 1.45; max-width: 21em; text-wrap: balance; }
+  .vh .hero-copy > .cta-row { justify-content: center; gap: 10px; margin-top: 30px; }
+  .vh .hero-copy > .cta-row > .plate { zoom: .75; }
+  .vh .signups { gap: 12px; margin-top: 28px; }
   .vh .signups .faces { zoom: .75; }
   .vh .signups .sans { font-size: 17px; }
 
@@ -135,8 +131,8 @@
   .vh .lib-card .card-pic { width: 529px; height: 300px; }
   .vh .lib-card .live-card { width: 529px; }
   .vh .vs-library .cta { margin-top: 28px; }
-  .vh .vs-library .cta-row { flex-direction: column; gap: 14px; }
-  .vh .vs-library .plate { zoom: .8; }
+  .vh .vs-library .cta-row { gap: 10px; }
+  .vh .vs-library .plate { zoom: .75; }
 
   /* ---------------------------------------------------------------- 5 the dark turn: the connectors on two chains, then the plans stacked */
   .vh .vs-apps { padding: 72px 0 0; }
@@ -315,19 +311,20 @@
 @keyframes ph-jelly { 0%, 100% { transform: none; } 20% { transform: scale(1.12, .88); } 40% { transform: scale(.92, 1.08); } 60% { transform: scale(1.05, .96); } 80% { transform: scale(.98, 1.02); } }
 @keyframes ph-shine { 0%, 100% { filter: none; } 40% { filter: brightness(1.35) saturate(1.15); } }
 
-/* the narrowest phones: the hero's two buttons still share a row (taps stay 45 px tall) */
+/* the narrowest phones: the two buttons still share a row (taps stay 50 px tall) */
 @media (max-width: 380px) {
-  .vh .hero-copy > .cta-row > .plate { zoom: .63; }
+  .vh .hero-copy > .cta-row > .plate, .vh .vs-library .plate { zoom: .7; }
 }
 
 /* the tablet tier: the same thread, roomier, in a 680 px column */
 @media (min-width: 640px) and (max-width: 999.98px) {
   .vh { --pad: max(40px, calc((var(--vw, 100vw) - 680px) / 2)); }
-  .vh .vs-hero { --h1b: 266px; padding-top: 104px; }
+  .vh .vs-hero { padding-top: 104px; }
+  .vh .hero-copy { min-height: calc(100svh - 104px - var(--peek)); }
   .vh .s96 { font-size: 72px; }
   .vh .hero-sub { font-size: 20px; }
   .vh .ph-corner { transform: none; }
-  .vh .hero-copy > .cta-row > .plate { zoom: .8; }
+  .vh .hero-copy > .cta-row > .plate, .vh .vs-library .plate { zoom: .9; }
   .vh .s60 { font-size: 44px; }
   .vh .talk-head .s60, .vh .qa-left > h2, .vh .the-call > h2, .vh .pricing-head > h2 { font-size: 48px; }
   .vh .lib-card { height: 400px; }

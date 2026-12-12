@@ -10,7 +10,7 @@ const PHONE = "(max-width: 999.98px)";
 
 // Read in page order; whatever is already on the first screen when the page loads stays as it is.
 const RISE = [
-  ".hero-sub", ".vs-hero .cta-row", ".signups", ".vs-talk h2", ".exchange .you", ".exchange .vyra", ".vs-talk .cta-row",
+  ".vs-talk h2", ".exchange .you", ".exchange .vyra", ".vs-talk .cta-row",
   ".job-words h2", ".job-words > p", ".job-card", ".lib-head h2", ".lib-head > p", ".lib-card", ".vs-library .cta-row",
   ".apps-head > *", ".ph-chain", ".pricing-head > *", ".group", ".plan", ".trial", ".rv-top > *", ".rv-board",
   ".vs-reviews .cta-row", ".qa h2", ".qa-left > p", ".qa-window", ".qa-chips", ".the-call h2", ".dock", ".the-call .cta-row",
@@ -19,15 +19,8 @@ const CARDS = ".job-card, .lib-card, .plan, .rv-board, .qa-window, .dock";
 // The rows you swipe sideways, and how far (px) each fades at an edge that has more past it (home-phone.css .ph-swipe).
 const SWIPE = ".qa-chips, .rv-board, .lib-card";
 const FADE_L = 36, FADE_R = 44;
-// The hero's keychain goes away with the first screen this far behind the page at first (a share of the scroll), easing
-// to the page's own pace, and never closer than KEYS_GAP px to the phone under it.
-const KEYS_LAG = 0.3, KEYS_GAP = 20;
 
-type Body = {
-  el: HTMLElement; a: number; v: number; k: number; c: number; g: number; amp: number; ph: number; max: number; on: boolean;
-  /** how far down it is drawn (px), besides its swing */
-  y?: () => number;
-};
+type Body = { el: HTMLElement; a: number; v: number; k: number; c: number; g: number; amp: number; ph: number; max: number; on: boolean };
 
 export default function PhoneMotion() {
   useEffect(() => {
@@ -189,7 +182,7 @@ export default function PhoneMotion() {
         const f = -b.k * (b.a - b.amp * Math.sin((t / 1000) * 1.1 + b.ph)) - b.c * b.v;
         b.v += f * dt;
         b.a = Math.max(-b.max, Math.min(b.max, b.a + b.v * dt));
-        b.el.style.transform = b.y ? `translate3d(0, ${b.y().toFixed(1)}px, 0) rotate(${b.a.toFixed(2)}deg)` : `rotate(${b.a.toFixed(2)}deg)`;
+        b.el.style.transform = `rotate(${b.a.toFixed(2)}deg)`;
       }
       raf = any ? requestAnimationFrame(loop) : 0;
     };
@@ -209,17 +202,6 @@ export default function PhoneMotion() {
     };
     const hangs = Array.from(board.querySelectorAll<HTMLElement>(".ph-hang")).map((h, i) => body(h, { k: 26 + i * 2, c: 2.8, g: 0.05, amp: 1.6, max: 5 }));
     group(board.querySelector(".ph-chain"), hangs);
-    // the hero's keychain (HeroKeys) sways under the headline, the scroll sets it swinging, and it goes away with the first
-    // screen a little behind the page, never reaching the phone (Caleb, 2026-12-12: "i wouldnt link the keychain onto the phone")
-    const keys = board.querySelector<HTMLElement>(".ph-keys-move"), slot = keys?.parentElement, art = board.querySelector<HTMLElement>("#hero-art");
-    if (keys && slot && art) {
-      let room = 0;
-      const measure = () => (room = Math.max(0, art.getBoundingClientRect().top - slot.getBoundingClientRect().bottom - KEYS_GAP));
-      measure();
-      on(window, "resize", measure, { passive: true });
-      const lag = () => (room > 0 ? room * (1 - Math.exp((-KEYS_LAG * window.scrollY) / room)) : 0);
-      group(board.querySelector(".ph-keys"), [body(keys, { k: 16, c: 2.4, g: 0.035, amp: 1.8, max: 9, a: 4.5, y: lag })]);
-    }
     on(window, "scroll", () => {
       const dy = window.scrollY - lastY;
       lastY = window.scrollY;

@@ -12,8 +12,8 @@ const WIDE = "(min-width: 1000px)";
 const RACE_MS = 9000;
 /** What wakes the phone layout's scene: the visitor's first scroll or touch once the page has loaded. */
 const FIRST = ["scroll", "touchstart", "pointerdown", "keydown"] as const;
-/** The phone layout's pictures: the art box spans the phone's width (560 px from the tablet tier up). */
-const NARROW_SIZES = "(min-width: 640px) 560px, 100vw";
+/** The phone layout's picture: the art box spans the phone's width (500 px at most). */
+const NARROW_SIZES = "(min-width: 500px) 500px, 100vw";
 
 type Live = { start(): void; stop(): void; dispose(): void };
 
@@ -25,8 +25,9 @@ type Live = { start(): void; stop(): void; dispose(): void };
  * pays for it, and there the page's scroll plays the conversation without anything being caught. Without WebGL the
  * keychain swings and the still phone's screen plays the conversation (hero3d/fallback, no three.js). Crossing between the
  * layouts (a tablet turned) lets the live one go and builds the other's.
- * The phone layout's phone stands alone (Caleb, 2026-12-12: "i wouldnt link the keychain onto the phone"): its still is
- * the phone without the eyelet, the scene draws no keychain, and the keychain is the first screen's (phone/HeroKeys).
+ * The phone layout's phone stands alone, upright in the middle of its box (Caleb, 2026-12-12: "i wouldnt link the keychain
+ * onto the phone", "the phone is sooo tilted and sooo off centered"): its still is the scene's own frame in that shot
+ * (hero3d/shot.ts), and the scene draws no keychain.
  */
 export default function HeroArt() {
   const ref = useRef<HTMLDivElement>(null);
@@ -131,7 +132,7 @@ export default function HeroArt() {
       aria-label="Vyra’s chat on an iPhone, with a keychain of six candy charms"
       data-keys="259.6,68.1,609.1,604.7"
     >
-      <HomeImg k="hero-phone-candy" w={618} h={626} className="kc-phone" priority wide narrow={NARROW_SIZES} narrowSrc={phoneMedia("bare")} />
+      <HomeImg k="hero-phone-candy" w={618} h={626} className="kc-phone" priority wide narrow={NARROW_SIZES} narrowSrc={phoneMedia("shot")} />
       <div className="kc-keys">
         <HomeImg k="hero-keys-candy" w={618} h={626} priority wide />
       </div>

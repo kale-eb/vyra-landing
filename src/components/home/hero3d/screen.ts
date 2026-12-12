@@ -1,11 +1,15 @@
 // The hero phone's screen: the real iPhone app photographed as one tall conversation (the lab's tools/pack_screen.py),
 // played back on a canvas. Messages and cards come in one by one (cursor = how many are in), the conversation scrolls to
-// keep the newest in view, and the app's own header and message bar sit on top. Every pixel is from the capture except the
-// Dynamic Island and the reels, which play where a Preview card's still sits. No three.js here: the 3D phone makes its
+// keep the newest in view, and the app's own header and message bar sit on top. In the phone layout (windowed) the messages
+// are drawn only between the two and fade out at their edges: the header's picture is see-through below its title (the
+// app's own blur), and on the small phone a message under it read as one on top of the other (Caleb, 2026-12-12). Every
+// pixel is from the capture except the Dynamic Island and the reels, which play where a Preview card's still sits. No three.js here: the 3D phone makes its
 // texture from this canvas, and the flat phone (no WebGL) lays the canvas itself over the still.
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (t: number) => t * t * (3 - 2 * t);
+/** How far (screen points) the windowed messages fade out under the header and above the message bar. */
+const FADE_TOP = 24, FADE_FOOT = 14;
 
 type ClipInfo = { src: string; at: number; rect: [number, number, number, number]; r: number; hole?: [number, number, number] };
 type Band = { y0: number; y1: number; role: string; kind: string; video?: ClipInfo };
@@ -29,8 +33,11 @@ export type Screen = Awaited<ReturnType<typeof makeScreen>>;
 // the capture's pictures were uploaded as .webp; screen.json may still name the .png originals
 const uploaded = (file: string) => file.replace(/\.(png|jpe?g)$/i, ".webp");
 
-/** Loads the conversation (only its first tile is waited for; the rest is drawn once it is in) and draws its opening. */
-export async function makeScreen(base: string, clipBase: string, signal?: AbortSignal) {
+/**
+ * Loads the conversation (only its first tile is waited for; the rest is drawn once it is in) and draws its opening.
+ * windowed: the messages only between the header and the message bar (the phone layout).
+ */
+export async function makeScreen(base: string, clipBase: string, signal?: AbortSignal, windowed = false) {
   const res = await fetch(base + "screen.json", { signal });
   if (!res.ok) throw new Error(`screen.json ${res.status}`);
   const meta = (await res.json()) as ScreenMeta;
@@ -67,6 +74,15 @@ export async function makeScreen(base: string, clipBase: string, signal?: AbortS
   const bands = meta.bands, n = bands.length;
   const viewBottom = meta.composer.y - 10; // the newest message rests just above the message bar
   const px = (v: number) => Math.round(v * S) / S;
+  // the messages' window, between the header and the message bar, and its two fades in the screen's own colour
+  const top = meta.header.h, foot = meta.composer.y;
+  const clear = meta.background.replace(/^#?([0-9a-f]{6})$/i, (_, h: string) => `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4), 16)},0)`);
+  const fadeTop = ctx.createLinearGradient(0, top, 0, top + FADE_TOP);
+  fadeTop.addColorStop(0, meta.background);
+  fadeTop.addColorStop(1, clear);
+  const fadeFoot = ctx.createLinearGradient(0, foot - FADE_FOOT, 0, foot);
+  fadeFoot.addColorStop(0, clear);
+  fadeFoot.addColorStop(1, meta.background);
 
   // One <video> per Preview card. It starts a moment after its card has landed (as if tapped), from the very frame the
   // card's still shows, so the picture simply starts to move.
@@ -151,6 +167,12 @@ export async function makeScreen(base: string, clipBase: string, signal?: AbortS
     g.globalAlpha = 1;
     g.fillStyle = meta.background;
     g.fillRect(0, 0, W, H);
+    g.save();
+    if (windowed) {
+      g.beginPath();
+      g.rect(0, top, W, foot - top);
+      g.clip();
+    }
     for (let i = 0; i < n; i++) {
       const p = smooth(clamp(cursor - i, 0, 1));
       if (p <= 0) break;
@@ -167,21 +189,28 @@ export async function makeScreen(base: string, clipBase: string, signal?: AbortS
       c.shown = c.mix;
       c.fresh = false;
       if (c.mix <= 0 || c.el.readyState < 2) continue;
-      const [vx, vy, vw, vh] = c.v.rect, top = y + (vy - b.y0);
+      const [vx, vy, vw, vh] = c.v.rect, at = y + (vy - b.y0);
       g.save();
       g.beginPath();
-      g.roundRect(vx, top, vw, vh, c.v.r);
+      g.roundRect(vx, at, vw, vh, c.v.r);
       if (c.v.hole) {
         const [hx, hy, hr] = c.v.hole;
-        g.moveTo(hx + hr, top + (hy - vy));
-        g.arc(hx, top + (hy - vy), hr, 0, Math.PI * 2);
+        g.moveTo(hx + hr, at + (hy - vy));
+        g.arc(hx, at + (hy - vy), hr, 0, Math.PI * 2);
       }
       g.clip("evenodd");
       g.globalAlpha = p * smooth(c.mix);
-      g.drawImage(c.el, vx, top, vw, vh);
+      g.drawImage(c.el, vx, at, vw, vh);
       g.restore();
     }
+    g.restore();
     g.globalAlpha = 1;
+    if (windowed) {
+      g.fillStyle = fadeTop;
+      g.fillRect(0, top, W, FADE_TOP);
+      g.fillStyle = fadeFoot;
+      g.fillRect(0, foot - FADE_FOOT, W, FADE_FOOT);
+    }
     g.drawImage(header, 0, 0, W, meta.header.h);
     g.drawImage(composer, 0, meta.composer.y, W, meta.composer.h);
     g.fillStyle = "#000"; // the Dynamic Island

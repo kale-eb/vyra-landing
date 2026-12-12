@@ -25,7 +25,7 @@ const BAR = 84;
 /**
  * How far the page's scroll has carried the phone layout's phone, 0..1, from where its box (client px) is in the window:
  * 0 while it comes up into the window (half of it showing), 1 once it has gone up under the top bar but for its lower
- * quarter, where the newest message sits. The phone starts under the first screen (phone/HeroKeys), so this reads where
+ * quarter, where the newest message sits. The phone starts under the first screen's words, so this reads where
  * it is, not how far the page has scrolled.
  */
 export function scrollShare(top: number, height: number) {

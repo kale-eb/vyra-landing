@@ -2,10 +2,10 @@
 // over the hero still. The phone bobs and turns a little toward the pointer; every charm swings on its own ball chain, is
 // carried along by a passing pointer, can be grabbed and thrown; scrolling shakes the bunch a little. The screen is the
 // whole conversation (talk.ts): it plays by itself, and a wheel, drag or swipe over it scrolls it by hand.
-// In the phone layout (phone: true) the same scene is drawn over the art box alone, with room for the charms to swing,
-// nothing on the page is caught (no pointer, wheel or touch), and the page's scroll plays the conversation (talk.scrub).
-// There the phone is drawn alone, without its keychain or the eyelet it hangs from (Caleb, 2026-12-12: "i wouldnt link
-// the keychain onto the phone"): the keychain is the first screen's own (phone/HeroKeys).
+// In the phone layout (phone: true) the phone is drawn alone, without its keychain or the eyelet it hangs from, in its own
+// shot (shot.ts: close to upright in the middle of its box; Caleb, 2026-12-12: "the phone is sooo tilted and sooo off
+// centered"). Nothing on the page is caught (no pointer, wheel or touch), and the page's scroll plays the conversation
+// (talk.scrub), clipped between the app's opaque header and message bar.
 //
 // The scene is laid out in the section's own px (1440 wide), so the board's CSS zoom only changes how many pixels the
 // canvas draws. It is drawn through the stills' own camera so it lands on them: the lab's blender/hero.py (phone2.camera)
@@ -19,8 +19,9 @@ import { makeTalk, scrollShare, STILL_BANDS } from "./talk";
 import { makeBunch, type Look, type ModelsInfo } from "./bunch";
 import { listeners } from "./events";
 import { hasWebGL } from "./webgl";
+import { PHONE_BOX, PHONE_POSE, PHONE_ROOM } from "./shot";
 
-const W = 1440;
+const BOARD_W = 1440;
 const PHONE_CM = 15.28, CAM_CM = 46.278, PXCM = (2000 / 19.6) * 0.37013;
 const POSE = { roll: -18, yaw: -15, pitch: 4 };
 // Per look: where the lens's axis lands in the section and where the phone's centre sits (px), measured with the art box
@@ -31,9 +32,6 @@ const LOOKS = {
 } as const;
 /** Where the art box stood (section px) when LOOKS was measured; a later layout moves the scene by the art box's move. */
 const ART_AT = { candy: [711, 147], voxel: [731, 147] } as const;
-/** The art box (px) and, in the phone layout, the room around it the canvas keeps for the bunch's swing (left, top, right, bottom). */
-const ART = [618, 626] as const;
-const ROOM = [40, 40, 60, 90] as const;
 const CASE = "#2A62F0";
 const LOAD_LIMIT = 8000;
 /**
@@ -87,13 +85,12 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
   const FAIL = { ok: false } as const;
   if (!section || !art || signal?.aborted || !hasWebGL()) return FAIL;
   const sr = section.getBoundingClientRect();
-  const H = !phone && sr.width > 0 && sr.height > 0 ? Math.round((W * sr.height) / sr.width) : 1000;
-  // the phone layout keeps the art box where the scene was measured and draws only around it
-  const [ax, ay] = phone ? ART_AT[look] : artOffset(art, section);
-  // the part of the section (its px) the canvas shows: all of it, or the art box with the room for the swing
-  const win = phone
-    ? { x: ax - ROOM[0], y: ay - ROOM[1], w: ART[0] + ROOM[0] + ROOM[2], h: ART[1] + ROOM[1] + ROOM[3] }
-    : { x: 0, y: 0, w: W, h: H };
+  // the phone layout's scene is its own box (shot.ts), the board's the whole section
+  const W = phone ? PHONE_BOX[0] : BOARD_W;
+  const H = phone ? PHONE_BOX[1] : sr.width > 0 && sr.height > 0 ? Math.round((W * sr.height) / sr.width) : 1000;
+  const [ax, ay] = phone ? [0, 0] : artOffset(art, section);
+  // the part of the scene (its px) the canvas shows: all of the section, or the phone's box with the room for its bob
+  const win = phone ? { x: -PHONE_ROOM, y: -PHONE_ROOM, w: W + 2 * PHONE_ROOM, h: H + 2 * PHONE_ROOM } : { x: 0, y: 0, w: W, h: H };
   const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
   const canvas = document.createElement("canvas");
   canvas.className = "hero3d";
@@ -101,7 +98,7 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
   // inside the art box, so the page's entrance for the art carries it, but covering the section (on a phone, in the
   // art box's own proportions, so it scales with the box)
   const place = phone
-    ? `left:${pct(-ROOM[0], ART[0])};top:${pct(-ROOM[1], ART[1])};width:${pct(win.w, ART[0])};height:${pct(win.h, ART[1])}`
+    ? `left:${pct(win.x, W)};top:${pct(win.y, H)};width:${pct(win.w, W)};height:${pct(win.h, H)}`
     : `left:${-ax}px;top:${-ay}px;width:${W}px;height:${H}px`;
   canvas.style.cssText = `position:absolute;${place};max-width:none;pointer-events:none;visibility:hidden;opacity:0;display:block`;
   let renderer: THREE.WebGLRenderer;
@@ -163,9 +160,11 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
     renderer.setPixelRatio(1);
     const sc = (scene = new THREE.Scene());
     const dx = ax - ART_AT[look][0], dy = ay - ART_AT[look][1], L = LOOKS[look];
-    const REST = { x: L.rest[0] + dx, y: L.rest[1] + dy, h: PHONE_CM * PXCM };
+    // the phone layout's shot: the lens on the middle of the phone's box and the phone's centre there, in its own pose
+    const REST = phone ? { x: W / 2, y: H / 2, h: PHONE_CM * PXCM } : { x: L.rest[0] + dx, y: L.rest[1] + dy, h: PHONE_CM * PXCM };
+    const P = phone ? PHONE_POSE : POSE;
     const dist = (CAM_CM * PXCM) / PX; // world units (100 px at the phone's plane)
-    const pu = L.axis[0] + dx, pv = L.axis[1] + dy; // the lens's axis, in the section's px
+    const pu = phone ? W / 2 : L.axis[0] + dx, pv = phone ? H / 2 : L.axis[1] + dy; // the lens's axis, in the section's px
     const fw = 2 * Math.max(pu, W - pu), fh = 2 * Math.max(pv, H - pv);
     const camera = new THREE.PerspectiveCamera((2 * Math.atan(fh / 2 / PX / dist) * 180) / Math.PI, fw / fh, 1, dist + 30);
     camera.setViewOffset(fw, fh, fw / 2 - pu + win.x, fh / 2 - pv + win.y, win.w, win.h);
@@ -191,7 +190,7 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
     if (!res.ok) throw new Error(`models.json ${res.status}`);
     const info = (await res.json()) as ModelsInfo;
     if (!alive) return null;
-    const scr = await makeScreen(base + "screen/", base + "video/", signal);
+    const scr = await makeScreen(base + "screen/", base + "video/", signal, phone);
     if (!alive) {
       scr.dispose();
       return null;
@@ -285,9 +284,9 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       p.x = wv.x;
       p.y = wv.y + Math.sin(env.time * 0.9) * 0.035;
       p.height = REST.h;
-      p.roll = rad(POSE.roll + Math.sin(env.time * 0.6) * 0.5);
-      p.yaw = rad(POSE.yaw + par.x * 5);
-      p.pitch = rad(POSE.pitch - par.y * 3.5);
+      p.roll = rad(P.roll + Math.sin(env.time * 0.6) * 0.5);
+      p.yaw = rad(P.yaw + par.x * 5);
+      p.pitch = rad(P.pitch - par.y * 3.5);
     }
 
     function tick(dt: number) {
@@ -308,7 +307,7 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       last = client ? { x: client.x, y: client.y } : null;
       env.pvx = damp(env.pvx, clamp(hx, -60, 60), 18, dt);
       env.pvy = damp(env.pvy, clamp(hy, -60, 60), 18, dt);
-      if (phone) talk.scrub(scrollShare(r.top + ROOM[1] * z, ART[1] * z));
+      if (phone) talk.scrub(scrollShare(r.top + PHONE_ROOM * z, H * z));
       if (talk.step(dt, started && seen)) tex.needsUpdate = true;
       pose(dt);
       beads.begin();

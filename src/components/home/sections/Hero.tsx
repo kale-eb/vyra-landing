@@ -4,13 +4,13 @@ import Plate from "../Plate";
 import HeroArt from "../client/HeroArt";
 import { homeMedia, HOME_IMAGES } from "@/lib/home-media";
 import { HERO_FACES } from "../content";
-import { HeroKeys, PhoneCorner } from "../phone/parts";
+import { PhoneCorner, PhoneCtas } from "../phone/parts";
 import PhoneMotion from "../phone/PhoneMotion";
 
 /**
  * 1 · The first screen: the headline, the two calls, the creators, and the phone with its keychain. On a phone the first
- * screen is the headline and the keychain alone (HeroKeys); the phone follows on its own as the page scrolls, then the rest
- * of the words.
+ * screen is the words alone, the calls in fewer words (PhoneCtas), with the phone on its own under them, its top showing
+ * at the foot of the window (Caleb, 2026-12-12: "the first page without the charms... directly into the phone simulator").
  */
 export default function Hero({ creatorsK }: { creatorsK: string }) {
   return (
@@ -38,8 +38,9 @@ export default function Hero({ creatorsK }: { creatorsK: string }) {
         </p>
         <Gap h={36} />
         <div className="cta-row" data-layer="Buttons">
-          <Plate label="Get started on web" plate="pl-get-started-on-web-blue-h72" w={306} h={72} tone="blue" action={{ kind: "web" }} />
-          <Plate label="Get the app" plate="pl-get-the-app-pearl-h72" w={215} h={72} tone="pearl" action={{ kind: "app" }} />
+          <Plate label="Get started on web" plate="pl-get-started-on-web-blue-h72" w={306} h={72} tone="blue" action={{ kind: "web" }} className="dt-only" />
+          <Plate label="Get the app" plate="pl-get-the-app-pearl-h72" w={215} h={72} tone="pearl" action={{ kind: "app" }} className="dt-only" />
+          <PhoneCtas />
         </div>
         <Gap h={40} />
         <div className="signups" data-layer="Sign-ups">
@@ -55,7 +56,6 @@ export default function Hero({ creatorsK }: { creatorsK: string }) {
           </p>
         </div>
       </div>
-      <HeroKeys />
       <PhoneMotion />
     </section>
   );

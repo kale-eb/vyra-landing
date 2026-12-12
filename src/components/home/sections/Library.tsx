@@ -4,6 +4,7 @@ import Lines from "../Lines";
 import Plate from "../Plate";
 import HomeImg from "../HomeImg";
 import LiveCard from "../client/LiveCard";
+import { PhoneCtas } from "../phone/parts";
 import { LIBRARY } from "../content";
 
 /** 4 · It learns your style: the library card of Sulan's own reels. */
@@ -30,8 +31,9 @@ export default function Library() {
       <Gap h={96} />
       <div className="cta" data-layer="Call to action">
         <div className="cta-row" data-layer="Buttons">
-          <Plate label="Make videos on desktop" plate="pl-make-videos-on-desktop-blue-h72" w={410} h={72} tone="blue" icon="desktop" action={{ kind: "web" }} />
-          <Plate label="Make videos on your phone" plate="pl-make-videos-on-your-phone-pearl-h72" w={436} h={72} tone="pearl" icon="phone" action={{ kind: "app" }} />
+          <Plate label="Make videos on desktop" plate="pl-make-videos-on-desktop-blue-h72" w={410} h={72} tone="blue" icon="desktop" action={{ kind: "web" }} className="dt-only" />
+          <Plate label="Make videos on your phone" plate="pl-make-videos-on-your-phone-pearl-h72" w={436} h={72} tone="pearl" icon="phone" action={{ kind: "app" }} className="dt-only" />
+          <PhoneCtas />
         </div>
       </div>
     </section>
