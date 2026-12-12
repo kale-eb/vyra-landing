@@ -4,6 +4,7 @@ import DirectoryNav from "@/components/directory/DirectoryNav";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { getNewsletterPosts } from "@/lib/newsletter";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const TITLE = "Newsletter archive";
 const DESCRIPTION = "Every issue of Viral by Vyra, Sulan's weekly letters on making content as an artist and founder.";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: `${TITLE} | Vyra`,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/newsletter` },
-  openGraph: { type: "website", url: `${SITE_URL}/newsletter`, siteName: "Vyra", title: TITLE, description: DESCRIPTION, images: [{ url: "/og-image.png", width: 1200, height: 630, alt: TITLE }] },
+  openGraph: { type: "website", url: `${SITE_URL}/newsletter`, siteName: "Vyra", title: TITLE, description: DESCRIPTION, images: [SHARE_IMAGE] },
 };
 
 export default function NewsletterIndex() {

@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import qrcode from "qrcode-generator";
 import { appStoreUrl, codeOffer, normalizeCode, resolveCodeLink, WEB_SIGNUP_URL } from "@/lib/code-links";
+import { SHARE_IMAGE } from "@/lib/share-image";
 import CodeActions, { type Device } from "./CodeActions";
 
 // Code links: a creator's, a friend's or Vyra's own code. Someone with the
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: link ? codeOffer(link).detail : "Vyra is an AI video editor for your own footage.",
     robots: { index: false, follow: false },
     alternates: { canonical: null },
-    openGraph: { title },
+    openGraph: { title, images: [SHARE_IMAGE] },
   };
 }
 

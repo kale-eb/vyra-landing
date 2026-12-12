@@ -9,6 +9,7 @@ import NewsletterCards from "./NewsletterCards";
 import MobileFaq from "./MobileFaq";
 import { displayedReels, reelUrl } from "@/lib/reels";
 import { videoJsonLd } from "@/lib/video-metadata";
+import { SHARE_IMAGE } from "@/lib/share-image";
 import { getNewsletterPosts } from "@/lib/newsletter";
 import { childLinks } from "@/lib/pseo/links";
 import {
@@ -75,7 +76,7 @@ function buildJsonLd(entry: Entry) {
     author: AUTHOR,
     publisher: PUBLISHER,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    image: `${SITE_URL}/og-image.png`,
+    image: SHARE_IMAGE.secureUrl,
   };
 
   const steps = schemaKind === "HowTo" ? extractSteps(entry.body) : [];

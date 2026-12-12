@@ -3,6 +3,7 @@ import Link from "next/link";
 import DirectoryNav from "@/components/directory/DirectoryNav";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const TITLE = "AI video editing pricing for web and MCP plans";
 const DESCRIPTION =
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     siteName: "Vyra",
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Vyra pricing" }],
+    images: [SHARE_IMAGE],
   },
 };
 
@@ -31,7 +32,7 @@ export default function PricingPage() {
       "@context": "https://schema.org",
       "@type": "Product",
       name: "Vyra",
-      image: `${SITE_URL}/vyra-share-preview.jpg`,
+      image: SHARE_IMAGE.secureUrl,
       description: DESCRIPTION,
       brand: { "@type": "Brand", name: "Vyra" },
       offers: PLANS.map((p) => ({

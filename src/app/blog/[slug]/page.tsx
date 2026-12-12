@@ -6,6 +6,7 @@ import HomeCtas from "@/components/home/client/HomeCtas";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { KIND_LABEL, formatDate, getBlogPost, getBlogPosts, getListedPosts, type BlogPost } from "@/lib/blog";
+import { SHARE_IMAGE, SHARE_IMAGE_TWITTER } from "@/lib/share-image";
 import type { Section, FeatureIcon } from "./data";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -23,7 +24,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!post) return {};
 
   const url = `${SITE_URL}${post.url}`;
-  const image = post.cover ?? "/og-image.png";
 
   return {
     title: post.source === "editor" ? `${post.title} | Vyra` : post.title,
@@ -37,13 +37,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       siteName: "Vyra",
       publishedTime: post.date,
       authors: [post.author ?? "Vyra"],
-      images: [{ url: image, alt: post.title }],
+      images: [post.cover ? { url: post.cover, alt: post.title } : SHARE_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
-      images: [image],
+      images: [post.cover ?? SHARE_IMAGE_TWITTER],
     },
   };
 }
@@ -75,7 +75,7 @@ export default async function BlogPostPage({ params }: Params) {
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     isPartOf: { "@type": "Blog", name: "Vyra Blog", url: `${SITE_URL}/blog` },
-    image: post.cover ?? `${SITE_URL}/og-image.png`,
+    image: post.cover ?? SHARE_IMAGE.secureUrl,
   };
 
   const faqSchema =

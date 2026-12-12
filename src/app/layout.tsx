@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { PostHogInit } from "./posthog";
 import MetaPixel from "@/components/MetaPixel";
 import UtmCarry from "@/components/UtmCarry";
+import { SHARE_IMAGE, SHARE_IMAGE_TWITTER } from "@/lib/share-image";
 import "./globals.css";
 
 const inter = Inter({
@@ -55,23 +56,14 @@ export const metadata: Metadata = {
     title: "Vyra - AI Video Editor",
     description:
       "Turn raw footage into finished videos in minutes. An AI editor that works with your footage, understands your content, and gives you full control.",
-    images: [
-      {
-        url: "/vyra-share-preview.jpg",
-        secureUrl: "https://www.usevyra.com/vyra-share-preview.jpg",
-        type: "image/jpeg",
-        width: 1200,
-        height: 630,
-        alt: "Vyra - AI Video Editor",
-      },
-    ],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Vyra - AI Video Editor",
     description:
       "Turn raw footage into finished videos in minutes. AI-powered editing with full control.",
-    images: ["/vyra-share-preview.jpg"],
+    images: [SHARE_IMAGE_TWITTER],
   },
   alternates: { canonical: "https://www.usevyra.com" },
   robots: {
@@ -156,7 +148,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
               name: "Vyra",
-              image: "https://www.usevyra.com/vyra-share-preview.jpg",
+              image: SHARE_IMAGE.secureUrl,
               applicationCategory: "MultimediaApplication",
               operatingSystem: "Web, iOS 17 or later, Android",
               description:

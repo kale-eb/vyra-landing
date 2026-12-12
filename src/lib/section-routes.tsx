@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import DirectoryPage from "@/components/directory/DirectoryPage";
 import DirectoryHub from "@/components/directory/DirectoryHub";
 import { SECTIONS, SITE_URL, getEntries, getEntry, type Entry, type SectionKey } from "@/lib/content";
+import { SHARE_IMAGE, SHARE_IMAGE_TWITTER } from "@/lib/share-image";
 
 type SlugParams = { params: Promise<{ slug: string }> };
 type NestedParams = { params: Promise<{ slug: string; task: string }> };
@@ -21,9 +22,9 @@ function entryMetadata(e: Entry): Metadata {
       description: e.description,
       modifiedTime: e.updated,
       authors: ["Sulan Zhang"],
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: e.title }],
+      images: [SHARE_IMAGE],
     },
-    twitter: { card: "summary_large_image", title: e.title, description: e.description, images: ["/og-image.png"] },
+    twitter: { card: "summary_large_image", title: e.title, description: e.description, images: [SHARE_IMAGE_TWITTER] },
   };
 }
 
@@ -84,7 +85,7 @@ export function createHubPage(section: SectionKey) {
       siteName: "Vyra",
       title: meta.title,
       description: meta.description,
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: meta.title }],
+      images: [SHARE_IMAGE],
     },
   };
   function Page() {

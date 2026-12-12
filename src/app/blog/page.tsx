@@ -5,6 +5,7 @@ import HomeCtas from "@/components/home/client/HomeCtas";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { KIND_LABEL, formatDate, getListedPosts } from "@/lib/blog";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 export const revalidate = 60;
 
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     siteName: "Vyra",
     title: `${TITLE} | Vyra`,
     description: DESCRIPTION,
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Vyra Blog" }],
+    images: [SHARE_IMAGE],
   },
 };
 
