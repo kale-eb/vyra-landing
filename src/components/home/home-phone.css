@@ -1,0 +1,364 @@
+/* The phone layout (below 1000 px). Direction A, "One thread" (MARK-416 phone exploration): the page reads as one chat with
+   Vyra. Each section opens with its charm beside the heading and the cards follow at full width. The hero is two pages the
+   page snaps between: the words and buttons with charms floating around them, then the board's 3D phone alone, upright and
+   filling the window, held there while the page's scroll plays its conversation (Caleb, 2026-12-11 and 12-12). From direction B:
+   the reviews as a swipeable row. The connectors hang on two chains inside the window, and the questions are one row you
+   swipe under the answer. The board above 1000 px never sees any of this: every rule here is inside the phone query, and the
+   phone-only pieces (.ph-only, phone/) are display: none on the board. A tablet tier (640 px up) sets the same layout roomier. */
+
+@media (min-width: 1000px) {
+  .ph-only { display: none !important; }
+}
+
+@media (max-width: 999.98px) {
+  .dt-only { display: none !important; }
+  .vh { --pad: 16px; --ink2: #474B54; --line: #E1E4E9; --spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.1, 1.077 30.6%, 1.006 38.5%, .983 42.5%, .977 45.4%, .979 49.1%, .999 59.9%, 1.004 65.2%, 1);
+    --soft: linear(0, .006, .024 2.4%, .097 5.1%, .402 12.4%, .633 18.5%, .796 24.5%, .9 30.3%, .969 36.9%, 1.009 44%, 1.023 51.3%, 1.021 60.6%, 1.006 79.9%, 1); }
+  .vh-board, .vh-board > main { width: 100%; }
+  .vh .gap-v, .vh .gap-h { display: none; }
+  .vh .plate-label > .gap-h { display: block; }
+  .vh .vs { width: 100%; box-sizing: border-box; padding-left: var(--pad); padding-right: var(--pad); }
+
+  /* type: the board's lines wrap freely; body copy is 17 px, nothing under 15 */
+  .vh .serif, .vh .sans { white-space: normal; }
+  .vh .serif { text-wrap: balance; }
+  .vh .lines { display: block; }
+  .vh .lines > .ln { display: inline; white-space: normal; }
+  .vh .s96 { font-size: 52px; line-height: 1.02; }
+  .vh .s60 { font-size: 34px; line-height: 1.1; }
+  .vh .s36 { font-size: 23px; line-height: 1.25; }
+  .vh .s32 { font-size: 26px; line-height: 1.15; }
+  .vh .b24 { font-size: 17px; line-height: 1.5; }
+  .vh .b22 { font-size: 16px; line-height: 1.45; }
+  .vh .lh48 { line-height: 1.5; }
+
+  /* the board's grounds fill their section instead of running past a 1440 board */
+  .vh .bleed { left: 0; width: 100%; transform: none; }
+
+  /* the plates keep their Blender pictures and are drawn smaller where the board's size would not fit (never under 44 px) */
+  .vh .cta { width: 100%; }
+  .vh .cta-row { gap: 12px; }
+  .vh .plate { flex-shrink: 0; }
+
+  /* the rows you swipe sideways fade at an edge with more past it (PhoneMotion sets --fade-l and --fade-r) */
+  .vh .ph-swipe {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
+  }
+
+  /* charms: drawn at a phone's size; a tap turns them (PhoneMotion) */
+  .vh .charm-pic { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .vh .charm-pic > .ph-turn { position: absolute; display: none; max-width: none; pointer-events: none; }
+
+  /* ---------------------------------------------------------------- 1 the hero: two pages (Caleb, 2026-12-12: "the first
+     page and the second page should be individual pages... you shouldn't be able to be halfway through these 2").
+     Page 1 is the window with the browser's bars showing (svh): under the pill (--top), the headline, the line, the two
+     buttons in fewer words (PhoneCtas) and the creators, centred, with the charms floating around them (HeroFloats).
+     Page 2 is the phone alone ("this should be the only thing on the screen"): a stage of the same height held in the
+     window (sticky) through --pin of scroll, the art box as large as the window allows, centred under the pill.
+     The page snaps (mandatory) between page 1 and page 2. .ph-snap, a tall empty box clipped by the hero, starts at page 2
+     and covers the rest of the page, so every place from page 2 down is a place to rest and the page scrolls freely there;
+     only between the two pages is there nowhere to stop. Reduce Motion and #still (motion-still) keep neither the snap nor
+     the pin: page 1, then the still phone, then the rest. --c: the words' height, for placing the charms around them. */
+  .vh .vs-hero { --top: 84px; --c: 330px; --subc: 181px; display: flex; flex-direction: column; height: auto; padding-top: var(--top); padding-bottom: 0; overflow: clip; }
+  :root.motion-live:has(.vh .hero-stage) { scroll-snap-type: y mandatory; }
+  .vh .bleed-hero { height: 100svh; background-size: 100% 100%; }
+  .vh .hero-top { display: none; }
+  .vh .hero-copy {
+    position: relative; left: auto; top: auto; z-index: 1; order: 0; align-items: center; justify-content: center; text-align: center;
+    min-height: calc(100svh - var(--top)); padding: 24px 0 0; box-sizing: border-box;
+    scroll-snap-align: start; scroll-margin-top: var(--top);
+  }
+  .vh .hero-art-at { position: relative; left: auto; top: auto; z-index: 2; order: 1; align-self: stretch; margin: 0 calc(-1 * var(--pad)); height: calc(100svh + var(--pin, 0px)); }
+  :root.motion-live .vh .hero-art-at { --pin: 220svh; }
+  .vh .ph-snap { position: absolute; left: 0; top: 0; width: 1px; height: 100000px; scroll-snap-align: start; visibility: hidden; pointer-events: none; }
+  .vh .hero-stage {
+    position: sticky; top: 0; display: flex; align-items: center; justify-content: center; height: 100svh; padding: var(--top) 0 8px; box-sizing: border-box;
+  }
+  /* the art box, the phone alone in its own shot (hero3d/shot.ts: HeroArt's still, then the 3D scene in its proportions): the
+     phone (87 % of the box's width, 91 % of its height) as wide as the window less 16 px a side, or as tall as the stage */
+  .vh #hero-art {
+    flex: none; width: min(calc((var(--vw, 100vw) - 32px) / .8743), calc((100svh - var(--top) - 24px) / .9107 * 350 / 644)); height: auto; aspect-ratio: 350 / 644;
+  }
+  .vh .kc-phone { width: 100%; height: 100%; }
+  .vh .kc-keys { display: none; }
+  .vh .ph-corner {
+    position: absolute; right: 0; top: 0; width: 580px; height: 450px; pointer-events: none; transform: translateX(120px);
+    background: var(--bg) right top / 580px 450px no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%);
+  }
+  .vh .hero-h1 { font-size: clamp(48px, 13.9vw, 60px); }
+  .vh .hero-sub { margin-top: 18px; font-size: 19px; line-height: 1.45; max-width: 14em; text-wrap: balance; }
+  .vh .hero-copy > .cta-row { justify-content: center; gap: 10px; margin-top: 30px; }
+  .vh .hero-copy > .cta-row > .plate { zoom: .75; }
+  .vh .signups { gap: 12px; margin-top: 28px; }
+  .vh .signups .faces { zoom: .75; }
+  .vh .signups .sans { font-size: 17px; }
+  /* the floating charms: the bands above and below the words (--band, from page 1's height) and beside the line (--subc) */
+  .vh .ph-floats { position: absolute; inset: 0; z-index: 0; pointer-events: none; --band: calc((100% - 24px - var(--c)) / 4); }
+  .vh .ph-float { position: absolute; display: block; pointer-events: auto; rotate: var(--r); }
+  .vh .f-bulb { --r: -14deg; --fd: 6.2s; left: 12%; top: calc(12px + var(--band) - 28px); }
+  .vh .f-plane { --r: 9deg; --fd: 7.4s; --fdl: -2.1s; right: 8%; top: calc(12px + var(--band) - 46px); }
+  .vh .f-bubble { --r: -8deg; --fd: 5.6s; --fdl: -3.3s; left: 2%; top: calc(2 * var(--band) + var(--subc) - 22px); }
+  .vh .f-scissors { --r: 16deg; --fd: 6.8s; --fdl: -1.2s; right: 3%; top: calc(2 * var(--band) + var(--subc) - 16px); }
+  .vh .f-heart { --r: -10deg; --fd: 7s; --fdl: -4.4s; left: 16%; bottom: calc(var(--band) - 27px); }
+  .vh .f-tile { --r: 12deg; --fd: 5.9s; --fdl: -2.7s; right: 15%; bottom: calc(var(--band) - 37px); }
+  :root.motion-live .vh .ph-float { animation: ph-float var(--fd) ease-in-out var(--fdl, 0s) infinite alternate both; }
+
+  .vh .ask {
+    display: block; max-width: 82%; padding: 11px 18px 12px; box-sizing: border-box; background: #2E6BE6; color: #fff; border-radius: 24px 24px 8px 24px;
+    font: 400 17px/1.4 var(--font-funnel-sans), system-ui, sans-serif; text-wrap: pretty;
+  }
+
+  /* ---------------------------------------------------------------- 2 you talk to it */
+  .vh .vs-talk { padding-top: 64px; padding-bottom: 24px; }
+  .vh .bleed-talk { height: 100%; background: linear-gradient(rgba(255, 255, 255, 0), #fff 96%), var(--bg) center top / 100% 100% no-repeat; }
+  .vh .talk-body { width: 100%; align-items: stretch; }
+  .vh .talk-head { flex-direction: row; align-items: center; gap: 14px; }
+  .vh .talk-charm { width: 60px; height: 56px; align-items: center; justify-content: center; }
+  .vh .talk-charm .charm-pic { zoom: .47; }
+  .vh .talk-head .s60 { font-size: 38px; }
+  .vh .exchanges { width: 100%; align-items: stretch; gap: 26px; margin-top: 30px; }
+  .vh .exchange { width: 100%; gap: 12px; }
+  .vh .ask .ln { display: inline; white-space: normal; }
+  .vh .vyra { gap: 12px; }
+  .vh .vyra > .reply { flex: 1 1 auto; min-width: 0; }
+  .vh .reply-charm { width: 48px; height: 44px; }
+  .vh .reply-charm .charm-pic { zoom: .69; }
+  .vh .reply { font-size: 23px; line-height: 1.25; }
+  .vh .vs-talk .cta { margin-top: 34px; }
+  .vh .vs-talk .plate { zoom: .8; }
+
+  /* ---------------------------------------------------------------- 3 the jobs: charm and heading as one line, then the card */
+  .vh .vs-jobs { padding-top: 64px; }
+  .vh .jobs { width: 100%; align-items: stretch; gap: 72px; }
+  .vh .job { flex-direction: column; align-items: stretch; width: 100%; gap: 22px; }
+  .vh .job-words { order: -1; display: grid; grid-template-columns: 60px 1fr; column-gap: 12px; align-items: center; width: auto; }
+  .vh .job-charm { width: 60px; height: 60px; align-items: center; justify-content: center; }
+  .vh .job-charm .charm-pic { zoom: .625; }
+  .vh .job-words > h2 { grid-column: 2; }
+  .vh .job-words > p { grid-column: 1 / -1; margin-top: 14px; color: #141518; }
+  .vh .job-card, .vh .lib-card { border-radius: 28px; }
+  .vh .job-card { width: 100%; height: auto; aspect-ratio: 736 / 540; }
+  .vh .job-card .card-pic { width: 100%; height: 100%; }
+
+  /* ---------------------------------------------------------------- 4 it learns your style: the shelf pans sideways */
+  .vh .vs-library { padding-top: 88px; }
+  .vh .lib-head { flex-direction: column; align-items: stretch; width: 100%; }
+  .vh .lib-title { flex-direction: row; align-items: center; gap: 12px; }
+  .vh .lib-charm { width: 60px; height: 60px; align-items: center; justify-content: center; }
+  .vh .lib-charm .charm-pic { zoom: .625; }
+  .vh .lib-head > p { margin-top: 14px; color: #141518; }
+  .vh .lib-card {
+    width: 100%; height: 300px; margin-top: 22px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .vh .lib-card::-webkit-scrollbar { display: none; }
+  .vh .lib-card .card-pic { width: 529px; height: 300px; }
+  .vh .lib-card .live-card { width: 529px; }
+  .vh .vs-library .cta { margin-top: 28px; }
+  .vh .vs-library .cta-row { gap: 10px; }
+  .vh .vs-library .plate { zoom: .75; }
+
+  /* ---------------------------------------------------------------- 5 the dark turn: the connectors on two chains, then the plans stacked */
+  .vh .vs-apps { padding: 72px 0 0; }
+  .vh .band { width: 100%; }
+  .vh .band-in, .vh .band-out { height: 170px; }
+  .vh .band-in > .bleed { background-position: center bottom; background-size: 1440px 300px; }
+  .vh .band-out > .bleed { background-position: center top; background-size: 1440px 300px; }
+  .vh .dark { width: 100%; height: auto; padding: 24px 0 20px; box-sizing: border-box; }
+  .vh .apps { width: 100%; }
+  .vh .apps-head { width: 100%; padding: 0 var(--pad); box-sizing: border-box; text-align: center; }
+  .vh .apps-head > h2 { font-size: 32px; line-height: 1.12; }
+  .vh .apps-head > p.lines { margin-top: 14px; color: #B6BAC2; }
+  .vh .status { margin-top: 12px; white-space: normal; }
+  .vh .apps-head > .status:first-of-type { margin-top: 22px; }
+  .vh .apps-chain { display: none; }
+  /* Live now on the first chain, Coming soon on the second: a fifth of the chain each, every charm whole under its eyelet */
+  .vh .ph-chain { position: relative; display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 18px; }
+  .vh .ph-chain-rail { position: relative; display: flex; align-items: flex-start; justify-content: center; gap: 8px; padding: 8px var(--pad) 6px; }
+  .vh .ph-chain-line {
+    position: absolute; left: 0; top: 12px; width: 100%; height: 4px; pointer-events: none;
+    background: radial-gradient(circle, #C9CCD3 1.4px, transparent 1.7px) 0 0 / 6px 4px repeat-x;
+  }
+  .vh .ph-hang { display: flex; flex: 0 0 min(calc((100% - 32px) / 5), 96px); flex-direction: column; align-items: center; transform-origin: 50% 0; }
+  .vh .ph-hang::before { content: ''; width: 2px; height: 26px; background: radial-gradient(circle, #C9CCD3 1px, transparent 1.3px) 0 0 / 2px 4px repeat-y; }
+  .vh .ph-hang > img { position: relative; height: auto; }
+
+  .vh .pricing-ground { width: 100%; height: auto; padding: 44px var(--pad) 64px; box-sizing: border-box; }
+  .vh .bleed-mist { height: 100%; background: var(--bg) center top / 1440px 1316px repeat, #141518; }
+  .vh .plans-on-mist, .vh .pricing { width: 100%; }
+  .vh .pricing { align-items: stretch; gap: 14px; }
+  .vh .pricing-head { text-align: center; }
+  .vh .pricing-head > h2 { font-size: 38px; }
+  .vh .pricing-head > p { margin-top: 10px; }
+  .vh .groups, .vh .plans { display: contents; }
+  .vh .group { width: auto; margin-top: 24px; flex-wrap: wrap; gap: 6px 10px; }
+  .vh .group:nth-child(1) { order: 1; } .vh .plan:nth-child(1) { order: 2; } .vh .plan:nth-child(2) { order: 3; }
+  .vh .group:nth-child(2) { order: 4; } .vh .plan:nth-child(3) { order: 5; } .vh .plan:nth-child(4) { order: 6; }
+  .vh .trial { order: 7; margin-top: 20px; white-space: normal; text-align: center; }
+  .vh .ai-icons svg { width: 20px; height: 20px; }
+  .vh .plan { width: 100%; }
+  .vh .plan-face { width: 100%; padding: 22px 22px 24px; }
+  .vh .plan-face > h3 { font-size: 28px; line-height: 1.15; }
+  .vh .plan-for { width: auto; height: auto; margin-top: 4px; }
+  .vh .plan-price { margin-top: 14px; align-items: baseline; }
+  .vh .plan-price .s60 { font-size: 48px; line-height: 1; }
+  .vh .meter { margin-top: 16px; }
+  .vh .plan-face > .lines { margin-top: 10px; }
+  .vh .plan-gets { gap: 8px; margin-top: 14px; }
+  .vh .check-slot { height: 26px; }
+  .vh .plan-face > .plate { margin-top: 24px; align-self: center; }
+
+  /* ---------------------------------------------------------------- 6 reviews: a row you swipe (direction B) */
+  .vh .vs-reviews { padding: 40px 0 0; }
+  .vh .rv-wall { width: 100%; }
+  .vh .rv-top { padding: 0 var(--pad); text-align: center; }
+  .vh .rv-top > h2 { font-size: 34px; }
+  .vh .rv-proof { flex-wrap: wrap; justify-content: center; gap: 8px 0; margin-top: 12px; }
+  .vh .rv-proof .faces { zoom: .7; margin-right: 10px; }
+  .vh .rv-proof .sans { font-size: 16px; }
+  .vh .rv-proof .dot { display: none; }
+  .vh .rv-rating { flex-basis: 100%; justify-content: center; gap: 6px; }
+  .vh .rv-rating .star { width: 16px; height: 16px; }
+  .vh .rv-board {
+    width: 100%; height: auto; margin-top: 18px; padding: 30px 0 14px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none;
+  }
+  .vh .rv-board::-webkit-scrollbar { display: none; }
+  .vh .rv-cols { gap: 12px; align-items: stretch; padding: 0 var(--pad); }
+  .vh .rv-col { display: contents; }
+  .vh .rv { width: min(78vw, 320px); scroll-snap-align: start; }
+  .vh .rv-face { width: 100%; flex: 1; padding: 20px 20px 18px; }
+  .vh .rv-head { width: 100%; }
+  .vh .rv-avatar { width: 48px; height: 48px; }
+  .vh .rv-name .b24 { font-size: 17px; line-height: 1.3; }
+  .vh .rv-name .b22 { font-size: 15px; line-height: 1.3; }
+  .vh .rv-head-many .rv-follows { gap: 4px; }
+  .vh .rv-follow { width: 44px; height: 44px; }
+  .vh .rv-quote { width: auto; height: auto !important; margin-top: 14px; }
+  .vh .rv-details { margin-top: 14px; gap: 4px; }
+  .vh .rv-details .b22 { font-size: 15px; }
+  .vh .rv-ico { height: 22px; }
+  .vh .rv-corner-b { display: none; }
+  .vh .rv-corner-a { left: calc(var(--pad) - 16px); top: 6px; z-index: 2; zoom: .55; }
+  .vh .ph-dots { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
+  .vh .ph-dots > i { width: 6px; height: 6px; border-radius: 3px; background: #D2D6DD; transition: width .35s var(--spring), background-color .3s; }
+  .vh .ph-dots > i.on { width: 18px; background: #141518; }
+  .vh .vs-reviews > .cta { margin-top: 22px; }
+  .vh .vs-reviews .plate { zoom: .8; }
+
+  /* ---------------------------------------------------------------- 8 questions: the answer, then the questions as one row you swipe */
+  .vh .vs-questions { padding-top: 88px; padding-bottom: 24px; }
+  .vh .qa { flex-direction: column; align-items: stretch; width: 100%; }
+  .vh .qa-left { display: contents; }
+  .vh .qa-left > h2 { order: 0; font-size: 38px; }
+  .vh .qa-left > p { order: 1; margin-top: 8px; color: #141518; }
+  .vh .qa-window { order: 2; width: 100%; margin-top: 22px; padding-bottom: 7px; border-radius: 28px; }
+  .vh .qa-chips { order: 3; flex-direction: row; flex-wrap: wrap; gap: 10px 8px; margin-top: 18px; }
+  /* once the questions are buttons (QuestionsChat): the window holds the longest answer, and the row sits right under it,
+     so the questions and the answer share the screen (Caleb, 2026-12-11) */
+  .vh .qa.enhanced .qa-chips {
+    flex-wrap: nowrap; margin: 14px calc(-1 * var(--pad)) 0; padding: 2px var(--pad) 8px; overflow-x: auto; overflow-y: hidden;
+    overscroll-behavior-x: contain; scroll-padding: 0 var(--pad); scroll-snap-type: x proximity; scrollbar-width: none;
+  }
+  .vh .qa.enhanced .qa-chips::-webkit-scrollbar { display: none; }
+  .vh .qa.enhanced .qa-chip { flex: none; scroll-snap-align: start; }
+  .vh .qa.enhanced .qa-chip-face { white-space: nowrap; }
+  .vh .qa.enhanced .qa-clip { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 36px); mask-image: linear-gradient(180deg, transparent 0, #000 36px); }
+  .vh .qa-chip-face { height: auto; min-height: 46px; padding: 0 16px; }
+  .vh .qa-chip-face .b24 { font-size: 17px; }
+  .vh .qa-inline { max-width: none; padding: 10px 16px 14px; }
+  .vh .qa-face { width: 100%; height: auto; min-height: 0; padding: 16px 16px 18px; border-radius: 28px; }
+  .vh .qa-who { height: auto; gap: 10px; padding-bottom: 12px; }
+  .vh .qa-tile { width: 26px; height: 29px; }
+  .vh .qa-rule { width: auto; }
+  .vh .qa-ex { align-items: stretch; margin-top: 16px; gap: 10px; }
+  .vh .qa-you, .vh .qa-vyra { width: auto; }
+  .vh .qa-ask { display: block; max-width: 85%; padding: 11px 18px 12px; box-sizing: border-box; border-radius: 24px 24px 8px 24px; }
+  .vh .qa-said { max-width: 90%; padding: 12px 16px; box-sizing: border-box; border-radius: 24px 24px 24px 8px; }
+  .vh .qa-said .b24 { line-height: 1.5; }
+
+  /* ---------------------------------------------------------------- the closing and the footer */
+  .vh .vs-closing { padding-top: 88px; padding-bottom: 0; }
+  .vh .closing { width: 100%; padding: 0; }
+  .vh .the-call { width: 100%; text-align: center; }
+  .vh .the-call > h2 { font-size: 38px; line-height: 1.08; }
+  .vh .dock { width: 100%; justify-content: space-around; align-items: flex-end; margin-top: 28px; padding: 16px 8px 18px; border-radius: 32px; }
+  .vh .dock-item { width: auto; flex: 1 1 0; }
+  .vh .dock-slot { width: auto; height: 60px; align-items: flex-end; justify-content: center; }
+  .vh .dock-slot .charm-pic { zoom: .5; }
+  .vh .the-call > .cta-row { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 12px; margin-top: 28px; }
+  .vh .the-call > .cta-row > .plate:first-child { grid-column: 1 / -1; justify-self: center; zoom: .85; }
+  .vh .the-call > .cta-row > .plate:not(:first-child) { zoom: .72; }
+  .vh .foot { width: 100%; align-items: stretch; margin-top: 56px; }
+  .vh .foot-links { flex-direction: column; width: 100%; gap: 0; }
+  .vh .foot-col { width: 100%; align-items: stretch; border-top: 1px solid var(--line); }
+  .vh .foot-col:last-child { border-bottom: 1px solid var(--line); }
+  .vh .foot-col > h3 { font-size: 17px; }
+  .vh .foot-toggle {
+    display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; padding: 0; border: 0; background: none;
+    font: inherit; color: inherit; text-align: left; cursor: pointer;
+  }
+  .vh .foot-toggle::after {
+    content: ''; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid var(--ink2); border-bottom: 2px solid var(--ink2);
+    transform: translateY(-3px) rotate(45deg); transition: transform .3s;
+  }
+  .vh .foot-col.open .foot-toggle::after { transform: translateY(2px) rotate(-135deg); }
+  :root:is(.motion-live, .motion-still) .vh .foot-col:not(.open) .foot-list { display: none; }
+  .vh .foot-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; padding-bottom: 10px; }
+  .vh .foot-list .lnk { display: flex; align-items: center; min-height: 48px; font-size: 16px; line-height: 1.25; }
+  .vh .the-name { width: 100%; height: auto; margin-top: 36px; }
+  .vh .wordmark { width: 100%; height: auto; }
+  .vh .foot-row { flex-direction: column; align-items: flex-start; width: 100%; margin-top: 18px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .vh .foot-row > .sans { padding: 6px 0 2px; font-size: 15px; }
+  .vh .foot-inline { flex-wrap: wrap; gap: 0 24px; }
+  .vh .foot-inline .lnk { display: flex; align-items: center; min-height: 48px; font-size: 15px; }
+
+  /* motion (PhoneMotion): rises on a spring, a charm's own move when it lands; nothing under motion-still */
+  :root.motion-live .vh .ph-r { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .45s ease-out, transform .9s var(--soft); }
+  :root.motion-live .vh .ph-r.ph-card { transform: translate3d(0, 44px, 0) scale(.96); transition: opacity .5s ease-out, transform 1.1s var(--spring); }
+  :root.motion-live .vh .ph-r.in { opacity: 1; transform: none; }
+  :root.motion-live .vh .ph-hop { animation: ph-hop .7s var(--spring); }
+  :root.motion-live .vh .ph-act > img[data-charm="bulb"] { animation: ph-flicker .9s steps(1) 1; }
+  :root.motion-live .vh .ph-act > img[data-charm="heart"] { animation: ph-lubdub .9s ease-out 1; }
+  :root.motion-live .vh .ph-act > img[data-charm="scissors"] { animation: ph-snip .7s ease-in-out 1; transform-origin: 50% 45%; }
+  :root.motion-live .vh .ph-act > img[data-charm="plane"] { animation: ph-fly .9s var(--spring) 1; }
+  :root.motion-live .vh .ph-act > img[data-charm="bubble"] { animation: ph-jelly .9s ease-out 1; }
+  :root.motion-live .vh .ph-act > img[data-charm="tile"] { animation: ph-shine 1s ease-in-out 1; }
+  :root.motion-still .vh .ph-dots > i { transition: none; }
+}
+
+@keyframes ph-hop { 30% { translate: 0 -10px; } }
+@keyframes ph-float { from { translate: 0 5px; rotate: calc(var(--r) - 3deg); } to { translate: 0 -7px; rotate: calc(var(--r) + 3deg); } }
+@keyframes ph-flicker { 0% { filter: none; } 12% { filter: brightness(1.5) saturate(1.3); } 20% { filter: brightness(.85); } 30% { filter: brightness(1.6) saturate(1.4); } 60% { filter: brightness(1.35) saturate(1.2); } 100% { filter: none; } }
+@keyframes ph-lubdub { 0%, 100% { transform: none; } 15% { transform: scale(1.14); } 28% { transform: scale(.98); } 42% { transform: scale(1.09); } 60% { transform: none; } }
+@keyframes ph-snip { 0%, 100% { transform: none; } 20% { transform: rotate(-9deg) scaleX(.9); } 40% { transform: rotate(4deg); } 60% { transform: rotate(-9deg) scaleX(.9); } 80% { transform: rotate(3deg); } }
+@keyframes ph-fly { 0%, 100% { transform: none; } 35% { transform: translate(10px, -14px) rotate(-8deg); } 60% { transform: translate(4px, -4px) rotate(-2deg); } }
+@keyframes ph-jelly { 0%, 100% { transform: none; } 20% { transform: scale(1.12, .88); } 40% { transform: scale(.92, 1.08); } 60% { transform: scale(1.05, .96); } 80% { transform: scale(.98, 1.02); } }
+@keyframes ph-shine { 0%, 100% { filter: none; } 40% { filter: brightness(1.35) saturate(1.15); } }
+
+/* the narrowest phones: the two buttons still share a row (taps stay 50 px tall) */
+@media (max-width: 380px) {
+  .vh .hero-copy > .cta-row > .plate, .vh .vs-library .plate { zoom: .7; }
+}
+
+/* the tablet tier: the same thread, roomier, in a 680 px column */
+@media (min-width: 640px) and (max-width: 999.98px) {
+  .vh { --pad: max(40px, calc((var(--vw, 100vw) - 680px) / 2)); }
+  .vh .vs-hero { --top: 104px; --c: 384px; --subc: 220px; }
+  .vh .ph-float { scale: 1.35; }
+  .vh .s96 { font-size: 72px; }
+  .vh .hero-sub { font-size: 20px; }
+  .vh .ph-corner { transform: none; }
+  .vh .hero-copy > .cta-row > .plate, .vh .vs-library .plate { zoom: .9; }
+  .vh .s60 { font-size: 44px; }
+  .vh .talk-head .s60, .vh .qa-left > h2, .vh .the-call > h2, .vh .pricing-head > h2 { font-size: 48px; }
+  .vh .lib-card { height: 400px; }
+  .vh .lib-card .card-pic, .vh .lib-card .live-card { width: 706px; height: 400px; }
+  .vh .pricing { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .vh .pricing-head, .vh .group, .vh .trial { grid-column: 1 / -1; }
+  .vh .rv { width: 320px; }
+  .vh .dock-slot { height: 84px; }
+  .vh .dock-slot .charm-pic { zoom: .7; }
+  .vh .foot-list { grid-template-columns: 1fr 1fr 1fr; }
+}

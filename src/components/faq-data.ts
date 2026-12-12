@@ -32,6 +32,6 @@ export const HOME_FAQS = [
   {
     question: "Can I try Vyra before paying?",
     answer:
-      "Yes. The web app has a 3-day free trial. On iPhone, new accounts get 100 free credits, with free exports at 720p and a watermark. Cancel anytime.",
+      "Yes. The web app has a 3-day free trial. The iPhone and Android apps offer a 3-day free trial of Vyra Plus or Pro. Cancel anytime.",
   },
 ];

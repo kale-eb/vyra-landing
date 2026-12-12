@@ -1,0 +1,117 @@
+/* The top pills of Sulan's final (the menu, and Log in / Get started), shared by the homepage and the blog. They sit 24 px down
+   and 120 px in from the board's edges and stay fixed to the window, drawn at the homepage's zoom (--vh-zoom). */
+:where(.vpill) *, :where(.vpill) *::before, :where(.vpill) *::after { box-sizing: content-box; flex-shrink: 0; }
+:where(.vpill) img { display: block; max-width: none; }
+:where(.vpill) a { display: block; color: inherit; text-decoration: none; }
+.vpill .gsf {
+  font-family: var(--font-gsf), system-ui, sans-serif; font-weight: 620; letter-spacing: -0.005em; font-variation-settings: 'ROND' 50;
+  white-space: nowrap;
+}
+.vpill .g20 { font-size: 20px; line-height: 30px; }
+.vpill { position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 0; pointer-events: none; zoom: var(--vh-zoom, 0.75); }
+.vpill-left, .vpill-right { position: absolute; top: 24px; pointer-events: auto; }
+.vpill-left { left: max(120px, calc(50% - 600px)); }
+.vpill-right { right: max(120px, calc(50% - 600px)); }
+.vpill-face {
+  display: flex; align-items: center; gap: 36px; height: 56px; padding: 0 28px 0 16px; background: #fff; border-radius: 999px;
+  box-sizing: border-box; transition: box-shadow .25s ease;
+}
+.vpill-account { gap: 20px; padding: 0 8px 0 24px; }
+:root.pin-away .vpill-face { box-shadow: 0 1px 2px rgba(20, 21, 24, .08), 0 6px 22px rgba(20, 21, 24, .12); }
+.vpill-logo { display: flex; flex-direction: row; align-items: center; gap: 10px; color: #141518; text-decoration: none; }
+.vpill-icon { width: 32px; height: 32px; object-fit: contain; display: block; }
+.vpill-name {
+  font-family: var(--font-gsf), system-ui, sans-serif; font-size: 24px; line-height: 34px; letter-spacing: -0.015em; font-weight: 500;
+  font-variation-settings: 'ROND' 100; color: #141518; white-space: nowrap;
+}
+.vpill-link {
+  display: block; font-family: var(--font-funnel-sans), system-ui, sans-serif; font-size: 20px; line-height: 30px; font-weight: 400;
+  color: #141518; white-space: nowrap; text-decoration: none;
+}
+
+:root {
+  --ease-plate: cubic-bezier(.3, 1.5, .45, 1); --dur-plate: .7s;
+  --ease-plate-in: cubic-bezier(.2, 1.25, .3, 1); --dur-plate-in: .9s;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-plate: linear(0, 0.035, 0.126, 0.257, 0.411, 0.572, 0.729, 0.871, 0.993, 1.09, 1.161, 1.207, 1.23, 1.233, 1.219, 1.194, 1.161, 1.124, 1.087, 1.051, 1.019, 0.993, 0.972, 0.958, 0.949, 0.946, 0.946, 0.951, 0.957, 0.965, 0.974, 0.983, 0.991, 0.998, 1.004, 1.008, 1.011, 1.012, 1.013, 1.012, 1);
+    --dur-plate: .73s;
+    --ease-plate-in: linear(0, 0.024, 0.09, 0.184, 0.298, 0.421, 0.547, 0.667, 0.779, 0.878, 0.963, 1.031, 1.085, 1.123, 1.148, 1.16, 1.163, 1.157, 1.145, 1.129, 1.11, 1.09, 1.069, 1.05, 1.032, 1.017, 1.003, 0.993, 0.985, 0.979, 0.975, 0.974, 0.974, 0.975, 0.977, 0.98, 0.983, 0.986, 0.989, 0.993, 1);
+    --dur-plate-in: .92s;
+  }
+}
+
+/* The plates (the lab's live.css .plate): a Blender plate with its words as real text; pressed, the picture of the same
+   plate pushed into the page takes its place and the words drop with its face (--pdy). */
+.plate { position: relative; display: flex; border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.plate-face { position: relative; display: block; transition: transform var(--dur-plate, .7s) var(--ease-plate, cubic-bezier(.3, 1.5, .45, 1)); }
+.plate:hover > .plate-face { transform: translate3d(0, -3px, 0); }
+.plate:active > .plate-face { transform: none; transition: transform .07s cubic-bezier(.3, .7, .4, 1); }
+.plate .plate-pic { position: absolute; left: -8px; top: -8px; width: calc(100% + 16px); height: calc(100% + 16px); max-width: none; object-fit: cover; }
+.plate .press { opacity: 0; }
+.plate:active .press { opacity: 1; }
+.plate:active .rest { opacity: 0; }
+.plate:focus-visible { outline: 2px solid #2A62F0; outline-offset: 5px; }
+.plate-label {
+  position: absolute; left: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; transition: transform .07s cubic-bezier(.3, .7, .4, 1);
+}
+.plate-label.has-icon { padding-left: 32px; padding-right: 36px; }
+.plate:active .plate-label { transform: translate3d(0, var(--pdy, 2px), 0); }
+:root.motion-still .plate > .plate-face { transform: none !important; transition: none; }
+
+
+/* Below 1000 px (the phone layout): one white bar across the top. The left pill keeps the logo and carries the bar; the
+   right pill's Log in, Get started and the menu button sit on its right end. The menu (phone/PhoneMenu) opens a sheet with
+   the links the board's pill shows inline. Nothing here applies from 1000 px up. */
+@media (min-width: 1000px) {
+  .vpill .ph-only { display: none !important; }
+}
+@media (max-width: 999.98px) {
+  .vpill { zoom: 1; }
+  .vpill-left, .vpill-right { top: 10px; }
+  .vpill-left { left: 12px; right: 12px; }
+  .vpill-right { right: 12px; }
+  .vpill-face { height: 60px; gap: 0; }
+  .vpill-left .vpill-face { padding: 0 8px 0 12px; }
+  .vpill-left .vpill-link { display: none; }
+  .vpill-right .vpill-face { gap: 4px; padding: 0 8px 0 0; background: transparent; }
+  :root.pin-away .vpill-right .vpill-face { box-shadow: none; }
+  .vpill-logo { gap: 8px; min-height: 44px; }
+  .vpill-icon { width: 30px; height: 30px; }
+  .vpill-name { font-size: 22px; line-height: 1; }
+  .vpill-account > .vpill-link { display: flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: 17px; line-height: 1; }
+  .vpill-account > .plate { zoom: .9; height: 49px !important; align-items: center; }
+  .ph-menu-btn {
+    display: grid; place-content: center; gap: 5px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .ph-menu-btn > i { display: block; width: 18px; height: 2px; border-radius: 2px; background: #141518; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+  .ph-menu-btn[aria-expanded="true"] > i:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .ph-menu-btn[aria-expanded="true"] > i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .ph-menu-btn:focus-visible { outline: 2px solid #2A62F0; outline-offset: 2px; }
+  .ph-sheet {
+    position: fixed; top: 78px; left: 12px; right: 12px; z-index: 41; display: flex; flex-direction: column; padding: 8px; background: #fff;
+    border-radius: 28px; box-shadow: 0 0 0 1px rgba(20, 21, 24, .06), 0 18px 40px rgba(20, 21, 24, .14); pointer-events: auto;
+  }
+  .ph-sheet[hidden] { display: none; }
+  .ph-sheet.open { animation: ph-sheet .45s cubic-bezier(.3, 1.4, .5, 1); }
+  :root.motion-still .ph-sheet.open { animation: none; }
+  .ph-sheet > a {
+    display: flex; align-items: center; min-height: 56px; padding: 0 18px; border-radius: 20px; color: #141518; text-decoration: none;
+    font-family: var(--font-gsf), system-ui, sans-serif; font-size: 20px; font-weight: 500; font-variation-settings: 'ROND' 60;
+  }
+  .ph-sheet > a:active { background: #F2F3F5; }
+  .ph-sheet > .ph-xs { display: none; }
+}
+@media (max-width: 379.98px) {
+  .vpill-account > .vpill-link { display: none; }
+  .ph-sheet > .ph-xs { display: flex; }
+}
+@media (min-width: 640px) and (max-width: 999.98px) {
+  .vpill-left { left: max(24px, calc(50% - 340px)); right: max(24px, calc(50% - 340px)); }
+  .vpill-right { right: max(24px, calc(50% - 340px)); }
+  .ph-sheet { left: auto; right: max(24px, calc(50% - 340px)); width: 320px; }
+}
+@keyframes ph-sheet { from { opacity: 0; transform: translateY(-8px) scale(.97); } }
