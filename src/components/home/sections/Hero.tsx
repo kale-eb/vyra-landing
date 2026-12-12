@@ -14,7 +14,7 @@ import PhoneMotion from "../phone/PhoneMotion";
  * and held there while its conversation plays (.hero-stage in its pin), with the page snapping between the two.
  * .ph-snap marks everything from the phone's page down as free to scroll (home-phone.css).
  */
-export default function Hero({ creatorsK }: { creatorsK: string }) {
+export default function Hero({ creators }: { creators: string }) {
   return (
     <section className="vs vs-hero" data-layer="1 Hero" id="top">
       <div className="bleed bleed-hero" aria-hidden="true" style={{ "--bg": `url(${homeMedia(HOME_IMAGES["dz-hero-r9m"].path)})` } as React.CSSProperties} data-layer="Dither ground" />
@@ -64,7 +64,7 @@ export default function Hero({ creatorsK }: { creatorsK: string }) {
             ))}
           </div>
           <p className="sans b24 ink">
-            <span className="live-k">{creatorsK}</span> creators and counting
+            <span className="live-n">{creators}</span> creators and counting
           </p>
         </div>
         <HeroFloats />

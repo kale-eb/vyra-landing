@@ -24,6 +24,7 @@ The homepage (`src/components/home/`) is Sulan's final design from Dec 2026, reb
   - `hero3d/` holds the three.js phone. It loads after `load`, only at 1000 px and up, and in its own chunk.
   - `cards/` holds the live edit and library cards.
 - **Shared pill:** the top pill (`NavPill.tsx`) is also the blog's header.
+- **Creator count:** the hero's exact count and the rounded "115k"s come from Supabase's `public_user_count()` (every row of public.users, one per account), read on the server at most once a minute (`src/lib/user-count.ts`). The page is rebuilt every minute, and `/api/creator-count` serves the same count to `client/LiveK.tsx`, which asks every 30 s and rolls up the hero's digits when the count rises. A failed read keeps the last count, and the browser never calls Supabase.
 
 ## Link previews
 

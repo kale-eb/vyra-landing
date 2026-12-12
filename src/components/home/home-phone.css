@@ -353,9 +353,20 @@
 @keyframes ph-jelly { 0%, 100% { transform: none; } 20% { transform: scale(1.12, .88); } 40% { transform: scale(.92, 1.08); } 60% { transform: scale(1.05, .96); } 80% { transform: scale(.98, 1.02); } }
 @keyframes ph-shine { 0%, 100% { filter: none; } 40% { filter: brightness(1.35) saturate(1.15); } }
 
-/* the narrowest phones: the two buttons still share a row (taps stay 50 px tall) */
+/* phones: the creators row, with its exact six-figure count (client/LiveK), sits centered under the two buttons and no
+   wider than them: four faces and 16 px words */
+@media (max-width: 639.98px) {
+  .vh .signups .faces { width: 134px; }
+  .vh .signups .face-at:nth-child(n+5) { display: none; }
+  .vh .signups .sans { font-size: 16px; }
+}
+
+/* the narrowest phones: the two buttons still share a row (taps stay 50 px tall), and the creators row shrinks with them */
 @media (max-width: 380px) {
   .vh .hero-copy > .cta-row > .plate, .vh .vs-library .plate { zoom: .7; }
+  .vh .signups { gap: 10px; }
+  .vh .signups .faces { zoom: .7; }
+  .vh .signups .sans { font-size: 15px; }
 }
 
 /* the tablet tier: the same thread, roomier, in a 680 px column */
