@@ -23,12 +23,14 @@ const FLING = 3.2; // how fast a fling slows (1/s)
 const BAR = 84;
 
 /**
- * How far the page's scroll has carried the phone layout's phone, 0..1: 0 with the page at its top, 1 once the phone's
- * box (client px) has gone up under the top bar but for its lower fifth, where the newest message sits.
+ * How far the page's scroll has carried the phone layout's phone, 0..1, from where its box (client px) is in the window:
+ * 0 while it comes up into the window (half of it showing), 1 once it has gone up under the top bar but for its lower
+ * quarter, where the newest message sits. The phone starts under the first screen (phone/HeroKeys), so this reads where
+ * it is, not how far the page has scrolled.
  */
 export function scrollShare(top: number, height: number) {
-  const y = window.scrollY;
-  return clamp(y / Math.max(1, top + y + height * 0.8 - BAR), 0, 1);
+  const from = window.innerHeight - height * 0.5, to = BAR - height * 0.75;
+  return clamp((from - top) / Math.max(1, from - to), 0, 1);
 }
 
 type Point = [number, number];

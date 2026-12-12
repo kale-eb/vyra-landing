@@ -18,7 +18,8 @@ export function mountFallback({
   /** The phone layout: the page's scroll plays the screen's conversation (flat.ts). */
   phone?: boolean;
 }): FallbackHandle {
-  const keys = art.querySelector<HTMLElement>(".kc-keys");
+  // the phone layout's keychain is the first screen's (phone/HeroKeys), which swings itself
+  const keys = phone ? null : art.querySelector<HTMLElement>(".kc-keys");
   const swing = keys ? mountSwing(art, keys) : null;
   let flat: FlatHandle | null = null, running = false, disposed = false, cursor = "";
   mountFlat({ art, base, signal, phone }).then((f) => {

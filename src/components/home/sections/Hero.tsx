@@ -4,10 +4,13 @@ import Plate from "../Plate";
 import HeroArt from "../client/HeroArt";
 import { homeMedia, HOME_IMAGES } from "@/lib/home-media";
 import { HERO_FACES } from "../content";
-import { PhoneCorner } from "../phone/parts";
+import { HeroKeys, PhoneCorner } from "../phone/parts";
 import PhoneMotion from "../phone/PhoneMotion";
 
-/** 1 · The first screen: the headline, the two calls, the creators, and the phone with its keychain. */
+/**
+ * 1 · The first screen: the headline, the two calls, the creators, and the phone with its keychain. On a phone the first
+ * screen is the headline and the keychain alone (HeroKeys); the phone comes up to it on scroll, then the rest of the words.
+ */
 export default function Hero({ creatorsK }: { creatorsK: string }) {
   return (
     <section className="vs vs-hero" data-layer="1 Hero" id="top">
@@ -51,6 +54,7 @@ export default function Hero({ creatorsK }: { creatorsK: string }) {
           </p>
         </div>
       </div>
+      <HeroKeys />
       <PhoneMotion />
     </section>
   );

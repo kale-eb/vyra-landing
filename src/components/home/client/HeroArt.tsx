@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import HomeImg from "../HomeImg";
 import { hasWebGL } from "../hero3d/webgl";
+import { liftKeys, type KeysLift } from "../phone/keysLift";
 import { HOME_MEDIA_SETS, homeMedia } from "@/lib/home-media";
 
 /** The board's layout from this width up; below it the phone layout draws the art box at the phone's width. */
@@ -13,8 +14,10 @@ const RACE_MS = 9000;
 const FIRST = ["scroll", "touchstart", "pointerdown", "keydown"] as const;
 /** The phone layout's pictures: the art box spans the phone's width (560 px from the tablet tier up). */
 const NARROW_SIZES = "(min-width: 640px) 560px, 100vw";
+/** From the live scene's start until its canvas has faded in over the still (hero.ts FADE, and a frame). */
+const SHOWN_MS = 420;
 
-type Live = { start(): void; stop(): void; dispose(): void };
+type Live = { start(): void; stop(): void; dispose(): void; attach?(on: boolean): void };
 
 /**
  * The hero's phone and keychain: the Blender still's two layers, server-rendered (the LCP picture and the picture without
@@ -24,6 +27,8 @@ type Live = { start(): void; stop(): void; dispose(): void };
  * pays for it, and there the page's scroll plays the conversation without anything being caught. Without WebGL the
  * keychain swings and the still phone's screen plays the conversation (hero3d/fallback, no three.js). Crossing between the
  * layouts (a tablet turned) lets the live one go and builds the other's.
+ * The phone layout's keychain is the first screen's (phone/HeroKeys, moved by phone/keysLift): it comes to the phone as the
+ * page scrolls, and where they meet the live scene hangs its own keychain on the phone in its place.
  */
 export default function HeroArt() {
   const ref = useRef<HTMLDivElement>(null);
@@ -36,6 +41,25 @@ export default function HeroArt() {
     const gone = new AbortController();
     const base = homeMedia(HOME_MEDIA_SETS.hero3d);
     let live: Live | null = null, run = 0, loaded = false, armed = false, idle = 0, timer = 0;
+    let lift: KeysLift | null = null, shown = false, shownT = 0;
+
+    // the first screen's keychain hangs on the phone once they meet: the live scene's own takes over there (at rest, where
+    // that one stopped) and it fades out over it; scrolled back up it shows again and the scene's comes off
+    const sync = () => {
+      const on = !!lift?.attached();
+      if (!live?.attach || !shown) return lift?.cover(false);
+      if (on) {
+        live.attach(true);
+        lift?.cover(true);
+      } else {
+        lift?.cover(false);
+        live.attach(false);
+      }
+    };
+    const keys = () => {
+      lift?.dispose();
+      lift = wide.matches ? null : liftKeys({ section, art, onAttach: sync });
+    };
 
     const boot = async () => {
       disarm();
@@ -45,6 +69,11 @@ export default function HeroArt() {
         if (!current()) return h.dispose();
         live = h;
         h.start();
+        if (!h.attach) return lift?.loose(true);
+        shownT = window.setTimeout(() => {
+          shown = true;
+          sync();
+        }, SHOWN_MS);
       };
       const fallback = () =>
         import("../hero3d/fallback")
@@ -91,7 +120,10 @@ export default function HeroArt() {
       run++;
       live?.dispose();
       live = null;
+      shown = false;
+      clearTimeout(shownT);
       disarm();
+      keys();
       if (loaded) begin();
     };
     const ready = () => {
@@ -103,6 +135,7 @@ export default function HeroArt() {
       else timer = window.setTimeout(ready, 200);
     };
     wide.addEventListener("change", onLayout);
+    keys();
     if (document.readyState === "complete") afterLoad();
     else window.addEventListener("load", afterLoad, { once: true });
 
@@ -112,10 +145,13 @@ export default function HeroArt() {
       disarm();
       if (idle) window.cancelIdleCallback(idle);
       clearTimeout(timer);
+      clearTimeout(shownT);
       run++;
       gone.abort();
       live?.dispose();
       live = null;
+      lift?.dispose();
+      lift = null;
     };
   }, []);
 
@@ -130,7 +166,7 @@ export default function HeroArt() {
     >
       <HomeImg k="hero-phone-candy" w={618} h={626} className="kc-phone" priority wide narrow={NARROW_SIZES} />
       <div className="kc-keys">
-        <HomeImg k="hero-keys-candy" w={618} h={626} priority wide narrow={NARROW_SIZES} />
+        <HomeImg k="hero-keys-candy" w={618} h={626} priority wide />
       </div>
     </div>
   );

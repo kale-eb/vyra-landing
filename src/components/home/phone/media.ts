@@ -5,7 +5,16 @@ import { homeMedia, HOME_MEDIA_SETS } from "@/lib/home-media";
 export const PHONE_MEDIA = {
   /** Corner light, the board's top-right field cut to the phone (drawn at half the board's size, 2 px dots) */
   corner: { path: "phone/top-corner-phone.webp", w: 1160, h: 900 },
+  /** The hero still's keychain alone: hero-keys-candy (1669 x 1692) cut at 700, 183 to its strap, ring and six charms */
+  keys: { path: "phone/hero-keys.webp", w: 948, h: 1452 },
 } as const;
+
+/**
+ * Where that cut sits on the hero's art box (fractions of its width and height: left, top, width, height), and the strap's
+ * top in the cut (fractions), the point it hangs and swings from: the board's .kc-keys pivot, 68.37 % 11.53 % of the box.
+ */
+export const KEYS_ON_ART = [700 / 1669, 183 / 1692, 948 / 1669, 1452 / 1692] as const;
+export const KEYS_PIVOT = [0.4653, 0.0083] as const;
 
 /**
  * The nine connectors as separate hanging charms, in the chains' order: each cut whole, eyelet and all, from its frame of the

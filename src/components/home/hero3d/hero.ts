@@ -4,6 +4,8 @@
 // whole conversation (talk.ts): it plays by itself, and a wheel, drag or swipe over it scrolls it by hand.
 // In the phone layout (phone: true) the same scene is drawn over the art box alone, with room for the charms to swing,
 // nothing on the page is caught (no pointer, wheel or touch), and the page's scroll plays the conversation (talk.scrub).
+// There the keychain first hangs on its own on the first screen (phone/HeroKeys) and comes to the phone as the page
+// scrolls: the scene draws the phone alone until they meet (attach), then its own keychain, at rest where that one stopped.
 //
 // The scene is laid out in the section's own px (1440 wide), so the board's CSS zoom only changes how many pixels the
 // canvas draws. It is drawn through the stills' own camera so it lands on them: the lab's blender/hero.py (phone2.camera)
@@ -61,6 +63,8 @@ export type HeroHandle = {
   stop(): void;
   /** stop(), then removes the canvas and every listener and frees the GPU. */
   dispose(): void;
+  /** The phone layout only: hangs the keychain on the phone at rest and sets it swinging (on), or takes it off (off). */
+  attach?(on: boolean): void;
 };
 export type HeroResult = HeroHandle | { ok: false };
 
@@ -208,6 +212,9 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       return null;
     }
     bunch.setCase(CASE);
+    // the phone layout draws the phone alone until the first screen's keychain reaches it (attach)
+    let keysOn = !phone, nudge = 0;
+    bunch.show(keysOn);
     const display = bunch.display;
 
     // ---- state ----------------------------------------------------------------------------------------------------------
@@ -407,17 +414,28 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       fade = window.setTimeout(() => {
         if (!started) return;
         stills().forEach((el) => (el.style.visibility = "hidden"));
-        bunch.kick(NUDGE);
+        if (!phone) bunch.kick(NUDGE);
       }, FADE * 1000 + 60);
       running = true;
       lastT = performance.now();
       raf = requestAnimationFrame(loop);
+    }
+    function attach(on: boolean) {
+      if (!phone || on === keysOn || !alive) return;
+      keysOn = on;
+      bunch.show(on);
+      clearTimeout(nudge);
+      if (!on) return;
+      // it starts as the keychain it takes over from (at rest), which fades out over it; then it is set swinging
+      bunch.reset();
+      nudge = window.setTimeout(() => started && keysOn && bunch.kick(NUDGE), 280);
     }
     function stop() {
       running = false;
       started = false;
       cancelAnimationFrame(raf);
       clearTimeout(fade);
+      clearTimeout(nudge);
       drop();
       if (grabCursor) {
         grabCursor = "";
@@ -443,6 +461,6 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       };
       teardown.push(() => delete w.__hero3dDebug);
     }
-    return { ok: true, start, stop, dispose: cleanup };
+    return phone ? { ok: true, start, stop, dispose: cleanup, attach } : { ok: true, start, stop, dispose: cleanup };
   }
 }

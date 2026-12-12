@@ -1,8 +1,38 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { preload } from "react-dom";
-import { APP_PIC_W, PHONE_APPS, appPic, phoneMedia } from "./media";
+import { APP_PIC_W, PHONE_APPS, PHONE_MEDIA, appPic, phoneMedia } from "./media";
 
 // The phone layout's own pieces (below 1000 px; .ph-only never shows on the board). Server-rendered; PhoneMotion moves them.
+
+const WIDE = "(min-width: 1000px)";
+const NARROW = "(max-width: 999.98px)";
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+/** The keychain's first-screen width (home-phone.css .ph-keys-at): 86 % of the window, 360 px at most. */
+const KEYS_SIZES = "(min-width: 640px) 360px, 86vw";
+
+/**
+ * The hero's first screen on a phone (Caleb, 2026-12-12: "title text and charms on the first page, scroll -> and then the
+ * phone sim"): the hero's keychain hanging alone under the headline. As the page scrolls it waits where it is while the
+ * phone comes up to it, until its strap meets the phone's eyelet (client/HeroArt with phone/keysLift). The board never
+ * downloads it: wide windows get a blank pixel and the preload is for narrow windows only.
+ */
+export function HeroKeys() {
+  const { w, h } = PHONE_MEDIA.keys;
+  const { props } = getImageProps({ src: phoneMedia("keys"), width: w, height: h, alt: "", quality: 90, sizes: KEYS_SIZES, loading: "eager", fetchPriority: "high" });
+  preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: props.sizes, fetchPriority: "high", media: NARROW });
+  return (
+    <div className="ph-only ph-keys" aria-hidden="true">
+      <div className="ph-keys-at">
+        <div className="ph-keys-move">
+          <picture>
+            <source media={WIDE} srcSet={BLANK} />
+            <img {...props} alt="" draggable={false} />
+          </picture>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /** Corner light at the hero's top right, cut for the phone. */
 export function PhoneCorner() {

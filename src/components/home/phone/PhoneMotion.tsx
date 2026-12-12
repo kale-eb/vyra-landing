@@ -10,12 +10,15 @@ const PHONE = "(max-width: 999.98px)";
 
 // Read in page order; whatever is already on the first screen when the page loads stays as it is.
 const RISE = [
-  ".vs-talk h2", ".exchange .you", ".exchange .vyra", ".vs-talk .cta-row",
+  ".hero-sub", ".vs-hero .cta-row", ".signups", ".vs-talk h2", ".exchange .you", ".exchange .vyra", ".vs-talk .cta-row",
   ".job-words h2", ".job-words > p", ".job-card", ".lib-head h2", ".lib-head > p", ".lib-card", ".vs-library .cta-row",
   ".apps-head > *", ".ph-chain", ".pricing-head > *", ".group", ".plan", ".trial", ".rv-top > *", ".rv-board",
   ".vs-reviews .cta-row", ".qa h2", ".qa-left > p", ".qa-window", ".qa-chips", ".the-call h2", ".dock", ".the-call .cta-row",
 ].join(",");
 const CARDS = ".job-card, .lib-card, .plan, .rv-board, .qa-window, .dock";
+// The rows you swipe sideways, and how far (px) each fades at an edge that has more past it (home-phone.css .ph-swipe).
+const SWIPE = ".qa-chips, .rv-board, .lib-card";
+const FADE_L = 36, FADE_R = 44;
 
 type Body = { el: HTMLElement; a: number; v: number; k: number; c: number; g: number; amp: number; ph: number; max: number; on: boolean };
 
@@ -54,6 +57,22 @@ export default function PhoneMotion() {
         ds.forEach((d, j) => d.classList.toggle("on", j === i));
       };
       on(rail, "scroll", set, { passive: true });
+      set();
+    });
+
+    // a sideways row fades at an edge with more past it (Caleb, 2026-12-12: "make it obvious that there's more to the
+    // right"), the fade as wide as what is left that way up to its full width, so it comes and goes with the swipe
+    board.querySelectorAll<HTMLElement>(SWIPE).forEach((row) => {
+      row.classList.add("ph-swipe");
+      const set = () => {
+        const max = row.scrollWidth - row.clientWidth, x = row.scrollLeft;
+        row.style.setProperty("--fade-l", `${max > 2 ? Math.round(Math.min(FADE_L, Math.max(0, x))) : 0}px`);
+        row.style.setProperty("--fade-r", `${max > 2 ? Math.round(Math.min(FADE_R, Math.max(0, max - x))) : 0}px`);
+      };
+      on(row, "scroll", set, { passive: true });
+      const ro = new ResizeObserver(set);
+      ro.observe(row);
+      offs.push(() => ro.disconnect());
       set();
     });
 

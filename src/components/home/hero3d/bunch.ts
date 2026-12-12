@@ -385,6 +385,10 @@ export async function makeBunch(scene: THREE.Scene, dist: number, beads: Beads, 
       theCase.color.set(hex);
       strapMat.color.set(hex);
     },
+    /** Shows or hides the keychain (strap, ring, chains and charms), the phone staying as it is. */
+    show(on: boolean) {
+      for (const m of [cords[0], cords[1], knot, ringMesh, beads.mesh, ...charms.map((c) => c.g)]) m.visible = on;
+    },
     /** Sets the bunch swinging (rad/s on the ring, a little more on each charm further down the list). */
     kick(a: number) {
       ring.om += a;
