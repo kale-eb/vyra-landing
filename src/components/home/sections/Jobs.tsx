@@ -2,6 +2,7 @@ import Gap from "../Gap";
 import Charm from "../Charm";
 import Lines from "../Lines";
 import HomeImg from "../HomeImg";
+import { phoneZoom } from "@/lib/home-media";
 import LiveCard from "../client/LiveCard";
 import { JOBS } from "../content";
 
@@ -13,14 +14,14 @@ export default function Jobs() {
         {JOBS.map((job, i) => {
           const card = (
             <div className="card job-card" data-layer="Card">
-              <HomeImg k={job.card} w={736} h={540} alt={job.cardAlt} className="card-pic" layer={`Story card: ${job.id}`} />
+              <HomeImg k={job.card} w={736} h={540} alt={job.cardAlt} className="card-pic" layer={`Story card: ${job.id}`} narrow="(min-width: 640px) 678px, calc(100vw - 34px)" />
               {job.live && <LiveCard beat="edit" title="Vyra edits a night of clips into a finished reel" />}
             </div>
           );
           const words = (
             <div className="job-words" data-layer="Words">
               <span className="charm-slot job-charm" data-layer={`Charm: ${job.charm}`}>
-                <Charm kind={job.charm} w={job.charmSize[0]} h={job.charmSize[1]} />
+                <Charm kind={job.charm} w={job.charmSize[0]} h={job.charmSize[1]} narrow={phoneZoom(job.charmSize[0], 0.625)} />
               </span>
               <Gap h={28} />
               <Lines as="h2" lines={job.heading} className="serif s60" layer="Heading" />

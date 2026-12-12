@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { HOME_MEDIA_SETS, homeMedia } from "@/lib/home-media";
+import { askSizes, boardSizes, HOME_MEDIA_SETS, homeMedia } from "@/lib/home-media";
 import { NUNITO_WEIGHTS, nunito } from "./font";
 import { mountGround } from "./ground";
 import { LEARN_COVERS } from "./learnMedia";
@@ -29,6 +29,16 @@ const LIFT = 22, TURN = 0.3;
 const PHI = 23, FX = W * FOCUS;
 
 const media = (file: string) => homeMedia(HOME_MEDIA_SETS.learnCard + file);
+/**
+ * A cover's picture: 360 x 640 and, for denser or larger shelves, 630 x 1120 cut from the same Instagram cover. A cover is
+ * CW of the stage's px wide (the pulled one up to 207), on a stage drawn 529 px wide on a phone, 706 on a tablet and the
+ * board's 1200 above.
+ */
+const coverSet = (file: string) => `${media(file)} 360w, ${media(file.replace(/\.webp$/, "-w630.webp"))} 630w`;
+const coverSizes = (w: number) =>
+  askSizes(`(max-width: 639.98px) ${Math.ceil((w * 529) / W)}px, (max-width: 999.98px) ${Math.ceil((w * 706) / W)}px, ${boardSizes(w)}`);
+const COVER_SIZES = coverSizes(CW);
+const PULLED_SIZES = coverSizes(207);
 
 /** How open the row is at slot i: the covers near the pulled one stand further apart and face you more. */
 const openAt = (i: number) => Math.exp(-(i - PHI) * (i - PHI) * 1.6);
@@ -84,7 +94,7 @@ export default function LearnCard({ onReady }: LiveCardProps) {
             >
               <div className={s.pic}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- exact small covers on a 3D shelf */}
-                <img src={media(c.cover)} alt="" draggable={false} />
+                <img src={media(c.cover)} srcSet={coverSet(c.cover)} sizes={c.p ? PULLED_SIZES : COVER_SIZES} alt="" draggable={false} />
               </div>
               <i className={`${s.mark} ${s[c.col]}${c.slot % 3 === 2 ? ` ${s.markRight}` : ""}`}>{c.mark}</i>
               <div className={s.tag}>

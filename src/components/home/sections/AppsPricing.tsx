@@ -3,7 +3,7 @@ import Lines from "../Lines";
 import Plate from "../Plate";
 import HomeImg from "../HomeImg";
 import { AssistantIcons } from "../icons";
-import { homeMedia, HOME_IMAGES } from "@/lib/home-media";
+import { homeDither } from "@/lib/home-media";
 import { APPS, PRICING, type Plan } from "../content";
 import { AppChain } from "../phone/parts";
 
@@ -62,7 +62,7 @@ export default function AppsPricing() {
   return (
     <section className="vs vs-apps" data-layer="5 Your apps and pricing">
       <div className="band band-in" aria-hidden="true" data-layer="Dither fade in">
-        <div className="bleed" style={{ "--bg": `url(${homeMedia(HOME_IMAGES["dz-in-300"].path)})` } as React.CSSProperties} />
+        <div className="bleed" style={{ "--bg": homeDither("dz-in-300") } as React.CSSProperties} />
       </div>
       <div className="dark" data-layer="Dark ground">
         <div className="bleed bleed-dark" aria-hidden="true" />
@@ -95,7 +95,7 @@ export default function AppsPricing() {
         </div>
       </div>
       <div className="pricing-ground" data-layer="Pricing ground">
-        <div className="bleed bleed-mist" aria-hidden="true" style={{ "--bg": `url(${homeMedia(HOME_IMAGES["dz-dark-mist-r8"].path)})` } as React.CSSProperties} data-layer="Dither mist" />
+        <div className="bleed bleed-mist" aria-hidden="true" style={{ "--bg": homeDither("dz-dark-mist-r8") } as React.CSSProperties} data-layer="Dither mist" />
         <div className="plans-on-mist" data-layer="Plans on the mist">
           <Gap h={260} />
           <div className="pricing" data-layer="Pricing" id="pricing">
@@ -134,7 +134,7 @@ export default function AppsPricing() {
         </div>
       </div>
       <div className="band band-out" aria-hidden="true" data-layer="Dither fade out">
-        <div className="bleed" style={{ "--bg": `url(${homeMedia(HOME_IMAGES["dz-out-300"].path)})` } as React.CSSProperties} />
+        <div className="bleed" style={{ "--bg": homeDither("dz-out-300") } as React.CSSProperties} />
       </div>
     </section>
   );

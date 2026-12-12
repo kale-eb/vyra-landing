@@ -25,12 +25,12 @@ export default function NavPill({ home = false }: { home?: boolean }) {
         <div className="vpill-face" data-layer="Navigation">
           {home ? (
             <a className="vpill-logo" data-layer="Logo" href="#top" aria-label="vyra, back to the top">
-              <HomeImg k="icon-tile" w={32} h={32} className="vpill-icon" priority />
+              <HomeImg k="icon-tile" w={32} h={32} className="vpill-icon" narrow="30px" priority />
               <span className="gsf vpill-name">vyra</span>
             </a>
           ) : (
             <Link className="vpill-logo" data-layer="Logo" href="/" aria-label="vyra home">
-              <HomeImg k="icon-tile" w={32} h={32} className="vpill-icon" />
+              <HomeImg k="icon-tile" w={32} h={32} className="vpill-icon" narrow="30px" />
               <span className="gsf vpill-name">vyra</span>
             </Link>
           )}

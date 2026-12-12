@@ -258,7 +258,7 @@ export default function QuestionsChat({ items, open, intro }: { items: readonly 
         <div className="qa-face" data-layer="Face">
           <div className="qa-who" data-layer="Who answers">
             <span ref={tile} className="qa-tile-at">
-              <HomeImg k="c-tile" w={36} h={40} className="qa-tile" layer="Charm: tile" />
+              <HomeImg k="c-tile" w={36} h={40} className="qa-tile" layer="Charm: tile" narrow="26px" />
             </span>
             <span className="sans b24 ink w500">Vyra</span>
           </div>

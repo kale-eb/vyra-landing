@@ -3,6 +3,7 @@ import Lines from "../Lines";
 import Plate from "../Plate";
 import Charm from "../Charm";
 import HomeImg from "../HomeImg";
+import { phoneZoom } from "@/lib/home-media";
 import { FollowersIcon, PlatformIcon, RoleIcon } from "../icons";
 import { REVIEW_COLUMNS, REVIEW_FACES, TINTS, type Review } from "../content";
 import { PhoneDots } from "../phone/parts";
@@ -12,7 +13,7 @@ function ReviewCard({ r }: { r: Review }) {
   const one = r.links.length === 1;
   const who = (
     <>
-      <HomeImg k={r.avatar} w={56} h={56} className="rv-avatar" layer="Avatar" />
+      <HomeImg k={r.avatar} w={56} h={56} className="rv-avatar" layer="Avatar" narrow="48px" />
       <span className="rv-name" data-layer="Name">
         <span className="sans b24 ink w500">{r.name}</span>
         <span className="sans b22 muted" data-layer="Handle">
@@ -89,7 +90,7 @@ export default function Reviews({ creatorsK }: { creatorsK: string }) {
             <div className="faces" data-layer="Faces" aria-hidden="true">
               {REVIEW_FACES.map((k, i) => (
                 <span key={k} className="face-at" style={{ left: i * 30 }}>
-                  <HomeImg k={k} w={44} h={44} className="face-pic" />
+                  <HomeImg k={k} w={44} h={44} className="face-pic" narrow={phoneZoom(44, 0.7)} />
                 </span>
               ))}
             </div>
@@ -102,7 +103,7 @@ export default function Reviews({ creatorsK }: { creatorsK: string }) {
             </span>
             <span className="rv-rating" data-layer="Rating">
               <span className="sans b24 muted">4.8</span>
-              <HomeImg k="star-ink" w={24} h={24} className="star" alt="stars" />
+              <HomeImg k="star-ink" w={24} h={24} className="star" alt="stars" narrow="16px" />
               <span className="sans b24 muted">on the App Store</span>
             </span>
           </div>
@@ -119,7 +120,7 @@ export default function Reviews({ creatorsK }: { creatorsK: string }) {
             ))}
           </div>
           <span className="rv-corner rv-corner-a" data-layer="Charm on a corner">
-            <Charm kind="heart" w={96} h={95} pic="rot-c-heart" />
+            <Charm kind="heart" w={96} h={95} pic="rot-c-heart" narrow={phoneZoom(96, 0.55)} />
           </span>
           <span className="rv-corner rv-corner-b" data-layer="Charm on a corner">
             <Charm kind="plane" w={112} h={78} pic="rot-c-plane" />
