@@ -16,7 +16,7 @@ for(const path of ['pricing','answers/can-chatgpt-edit-videos','answers/can-clau
 const pricing=readFileSync('.next/server/app/pricing.html','utf8');
 const graph=[...pricing.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].flatMap(m=>JSON.parse(m[1]));
 const product=graph.find(x=>x['@type']==='Product');
-assert.equal(product.image,'https://www.usevyra.com/vyra-share-preview.jpg');
+assert.equal(product.image,'https://www.usevyra.com/vyra-share-2026-12.jpg');
 assert.equal(product.offers.length,4);
 assert.ok(pricing.includes('Prices are in USD, billed monthly.'));
 console.log('Audit metadata checks passed: nine descriptive titles, four descriptions, canonicals, H1s, pricing image and unchanged four offers.');

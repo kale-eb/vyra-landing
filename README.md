@@ -25,6 +25,10 @@ The homepage (`src/components/home/`) is Sulan's final design from Dec 2026, reb
   - `cards/` holds the live edit and library cards.
 - **Shared pill:** the top pill (`NavPill.tsx`) is also the blog's header.
 
+## Link previews
+
+Every page shares `/vyra-share-2026-12.jpg` (`og:image` and the X card), set once in `src/lib/share-image.ts`. A blog or newsletter post with a cover shares its cover. A new picture gets a new file name, so apps that cached the old one fetch it afresh; the old files stay in `public/` for caches and outside links.
+
 ## Getting Started
 
 First, run the development server:

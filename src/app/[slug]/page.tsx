@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DirectoryPage from "@/components/directory/DirectoryPage";
 import { SITE_URL, getEntries, getEntry } from "@/lib/content";
+import { SHARE_IMAGE, SHARE_IMAGE_TWITTER } from "@/lib/share-image";
 
 // Top-level product pages: /ai-video-editor, /mcp, /claude, /chatgpt, /cursor.
 // Only slugs present in src/content/product are served; everything else 404s.
@@ -28,9 +29,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       siteName: "Vyra",
       title: e.title,
       description: e.description,
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: e.title }],
+      images: [SHARE_IMAGE],
     },
-    twitter: { card: "summary_large_image", title: e.title, description: e.description, images: ["/og-image.png"] },
+    twitter: { card: "summary_large_image", title: e.title, description: e.description, images: [SHARE_IMAGE_TWITTER] },
   };
 }
 

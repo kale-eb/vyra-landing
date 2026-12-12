@@ -4,6 +4,7 @@ import DirectoryNav from "@/components/directory/DirectoryNav";
 import Markdown from "@/components/directory/Markdown";
 import Footer from "@/components/Footer";
 import { SECTIONS, SITE_URL, getEntries } from "@/lib/content";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 /* One page for the whole glossary. Each term is an anchor (#slug); the old
    /glossary/<slug> URLs redirect here. */
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   title: `${meta.title} | Vyra`,
   description: meta.description,
   alternates: { canonical: `${SITE_URL}/glossary` },
-  openGraph: { type: "website", url: `${SITE_URL}/glossary`, siteName: "Vyra", title: meta.title, description: meta.description, images: [{ url: "/og-image.png", width: 1200, height: 630, alt: meta.title }] },
+  openGraph: { type: "website", url: `${SITE_URL}/glossary`, siteName: "Vyra", title: meta.title, description: meta.description, images: [SHARE_IMAGE] },
 };
 
 export default function GlossaryPage() {

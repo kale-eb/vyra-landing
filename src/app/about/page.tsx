@@ -3,6 +3,7 @@ import Link from "next/link";
 import DirectoryNav from "@/components/directory/DirectoryNav";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
+import { SHARE_IMAGE } from "@/lib/share-image";
 
 const TITLE = "About Vyra";
 const DESCRIPTION =
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     siteName: "Vyra",
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "About Vyra" }],
+    images: [SHARE_IMAGE],
   },
 };
 

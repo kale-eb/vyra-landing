@@ -5,6 +5,7 @@ import DirectoryNav from "@/components/directory/DirectoryNav";
 import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { getNewsletterPost, getNewsletterPosts } from "@/lib/newsletter";
+import { SHARE_IMAGE, SHARE_IMAGE_TWITTER } from "@/lib/share-image";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -21,8 +22,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `${p.title} | Viral by Vyra`,
     description: p.subtitle,
     alternates: { canonical: url },
-    openGraph: { type: "article", url, siteName: "Vyra", title: p.title, description: p.subtitle, publishedTime: p.date, authors: ["Sulan Zhang"], images: [{ url: p.cover ?? "/og-image.png", alt: p.title }] },
-    twitter: { card: "summary_large_image", title: p.title, description: p.subtitle, images: [p.cover ?? "/og-image.png"] },
+    openGraph: { type: "article", url, siteName: "Vyra", title: p.title, description: p.subtitle, publishedTime: p.date, authors: ["Sulan Zhang"], images: [p.cover ? { url: p.cover, alt: p.title } : SHARE_IMAGE] },
+    twitter: { card: "summary_large_image", title: p.title, description: p.subtitle, images: [p.cover ?? SHARE_IMAGE_TWITTER] },
   };
 }
 
@@ -45,7 +46,7 @@ export default async function NewsletterPost({ params }: Params) {
       url,
       datePublished: p.date,
       dateModified: p.date,
-      image: p.cover ? `${SITE_URL}${p.cover}` : `${SITE_URL}/og-image.png`,
+      image: p.cover ? `${SITE_URL}${p.cover}` : SHARE_IMAGE.secureUrl,
       author: { "@type": "Person", name: "Sulan Zhang", url: `${SITE_URL}/author/sulan`, sameAs: ["https://www.instagram.com/sulansart"] },
       publisher: { "@type": "Organization", name: "Vyra", url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/vyra-logo.png` } },
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
