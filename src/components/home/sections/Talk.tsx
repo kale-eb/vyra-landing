@@ -1,18 +1,18 @@
 import Gap from "../Gap";
 import Plate from "../Plate";
 import Charm from "../Charm";
-import { homeMedia, HOME_IMAGES } from "@/lib/home-media";
+import { homeMedia, phoneZoom, HOME_FADES } from "@/lib/home-media";
 import { TALK } from "../content";
 
 /** 2 · You talk to it: four asks and Vyra's replies, each with its charm. */
 export default function Talk() {
   return (
     <section className="vs vs-talk" data-layer="2 You talk to it">
-      <div className="bleed bleed-talk" aria-hidden="true" style={{ "--bg": `url(${homeMedia(HOME_IMAGES["dz-talk-r9m"].path)})` } as React.CSSProperties} data-layer="Dither ground" />
+      <div className="bleed bleed-talk" aria-hidden="true" style={{ "--bg": `url(${homeMedia(HOME_FADES["dz-talk-r9m"])})` } as React.CSSProperties} data-layer="Dither ground" />
       <div className="talk-body" data-layer="Over the mist">
         <div className="talk-head" data-layer="Heading">
           <span className="charm-slot talk-charm" data-layer="Charm: bubble">
-            <Charm kind="bubble" w={127} h={120} />
+            <Charm kind="bubble" w={127} h={120} narrow={phoneZoom(127, 0.47)} />
           </span>
           <Gap h={28} />
           <h2 className="lines serif s60" data-layer="Heading">
@@ -31,7 +31,7 @@ export default function Talk() {
               <Gap h={22} />
               <div className="vyra" data-layer="Vyra">
                 <span className="charm-slot reply-charm" data-layer="Charm">
-                  <Charm kind={x.charm} w={x.size[0]} h={x.size[1]} />
+                  <Charm kind={x.charm} w={x.size[0]} h={x.size[1]} narrow={phoneZoom(x.size[0], 0.69)} />
                 </span>
                 <Gap w={20} />
                 <p className="serif s36 reply" data-layer="Reply">

@@ -1,10 +1,8 @@
-import { homeMedia, HOME_MEDIA_SETS } from "@/lib/home-media";
+import { homeBackdrop, homeMedia, HOME_MEDIA_SETS } from "@/lib/home-media";
 
 // The phone layout's own media (below 1000 px), beside the board's list in lib/home-media.ts. New files go up with the additive
 // uploader under the same prefix (landing/home-2026-12/phone/…).
 export const PHONE_MEDIA = {
-  /** Corner light, the board's top-right field cut to the phone (drawn at half the board's size, 2 px dots) */
-  corner: { path: "phone/top-corner-phone.webp", w: 1160, h: 900 },
   /** The hero's phone alone in the phone layout's shot (hero3d/shot.ts): the 3D scene's own frame at rest, without the eyelet */
   shot: { path: "phone/hero-phone-page.webp", w: 1200, h: 2208 },
 } as const;
@@ -27,9 +25,24 @@ export const PHONE_APPS = [
 ] as const;
 /** The widest picture: it fills its place on the chain, and every other charm is drawn at the same scale. */
 export const APP_PIC_W = 300;
-export const appPic = (name: string) => homeMedia(`phone/apps-r2/${name}.webp`);
+/** A charm's picture at its own size (w) and at twice it (cut from the chain's 4x renders), as an img's src and srcset. */
+export const appPic = (name: string, w: number) => ({
+  src: homeMedia(`phone/apps-r2/${name}.webp`),
+  srcSet: `${homeMedia(`phone/apps-r2/${name}.webp`)} ${w}w, ${homeMedia(`phone/sets/app-${name}-w${2 * w}.webp`)} ${2 * w}w`,
+});
 
 export const phoneMedia = (key: keyof typeof PHONE_MEDIA) => homeMedia(PHONE_MEDIA[key].path);
+
+/**
+ * Corner light, the board's top-right field cut to the phone (drawn 580 x 450, 2 px dots): the same dots in whole pixels at
+ * 1x to 4x (phone/sets/top-corner-phone-wW.webp), as a CSS background and its preload.
+ */
+const CORNER = [580, 1160, 1740, 2320] as const;
+export const phoneCorner = {
+  bg: homeBackdrop(CORNER, "phone/sets", "top-corner-phone"),
+  src: homeMedia("phone/sets/top-corner-phone-w1160.webp"),
+  srcSet: CORNER.map((w) => `${homeMedia(`phone/sets/top-corner-phone-w${w}.webp`)} ${w / CORNER[0]}x`).join(", "),
+};
 
 /** The 24-frame Blender turntables (turn/candy), and where each still sits in its 1200 px frame square (the lab's DATA.turn). */
 export const TURN_SQUARE = 1200;

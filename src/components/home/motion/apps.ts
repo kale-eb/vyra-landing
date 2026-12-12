@@ -87,6 +87,23 @@ export function mountApps(m: Engine, apps: HTMLElement) {
   const X = (v: number) => ox + v * sc;
   const Y = (v: number) => oy + v * sc + PADT;
   let swapped = false;
+  // The still comes at 2x and at 4x of the board (lib/home-media). The layers are taken at the size the screen took the still
+  // at (apps/candy/ or apps/candy-x4/, the same cuts at twice the pixels), so they still lie on it pixel for pixel: the still
+  // loads now rather than near the section, and the layers once it has picked. Every position here stays in the 2x still's
+  // px; K turns one into the 4x pictures' own.
+  let K = 1;
+  still.loading = "eager";
+  const picked = (
+    still.currentSrc
+      ? Promise.resolve()
+      : new Promise<void>((done) => {
+          still.addEventListener("load", () => done(), { once: true });
+          still.addEventListener("error", () => done(), { once: true });
+        })
+  ).then(() => {
+    K = /-w5760\.webp$/.test(still.currentSrc) ? 2 : 1;
+  });
+  const file = (src: string) => homeMedia(K === 2 ? src.replace(/^apps\/candy\//, "apps/candy-x4/") : src);
 
   if (getComputedStyle(apps).position === "static") apps.style.position = "relative";
   const stage = D.createElement("div");
@@ -109,7 +126,9 @@ export function mountApps(m: Engine, apps: HTMLElement) {
     im.alt = "";
     im.draggable = false;
     im.crossOrigin = "anonymous";
-    im.src = homeMedia(src);
+    void picked.then(() => {
+      im.src = file(src);
+    });
     im.style.cssText = `position:absolute;left:${x.toFixed(3)}px;top:${y.toFixed(3)}px;width:${w.toFixed(3)}px;height:${h.toFixed(3)}px;max-width:none`;
     return im;
   };
@@ -394,7 +413,7 @@ export function mountApps(m: Engine, apps: HTMLElement) {
             c.width = w;
             c.height = h;
             const g = c.getContext("2d", { willReadFrequently: true })!;
-            g.drawImage(u.im, b[0] - i0[0], b[1] - i0[1], b[2] - b[0], b[3] - b[1], 0, 0, w, h);
+            g.drawImage(u.im, (b[0] - i0[0]) * K, (b[1] - i0[1]) * K, (b[2] - b[0]) * K, (b[3] - b[1]) * K, 0, 0, w, h);
             const px = g.getImageData(0, 0, w, h).data;
             const al = new Uint8Array(w * h);
             for (let j = 0; j < al.length; j++) al[j] = px[j * 4 + 3];
@@ -420,7 +439,9 @@ export function mountApps(m: Engine, apps: HTMLElement) {
                 im.decoding = "async";
                 im.onload = () => im.decode().then(() => res(im), () => res(im));
                 im.onerror = () => res(null);
-                im.src = homeMedia(`${u.c.src}${String(i).padStart(2, "0")}.webp`);
+                void picked.then(() => {
+                  im.src = file(`${u.c.src}${String(i).padStart(2, "0")}.webp`);
+                });
               }),
         ),
       );
@@ -442,7 +463,7 @@ export function mountApps(m: Engine, apps: HTMLElement) {
       const i0 = u.img;
       const bw = b[2] - b[0];
       const bh = b[3] - b[1];
-      const w = Math.min(bw, Math.round(parseFloat(u.cv.style.width) * m.zoom() * Math.min(2, devicePixelRatio || 1)));
+      const w = Math.min(bw * K, Math.round(parseFloat(u.cv.style.width) * m.zoom() * Math.min(2 * K, devicePixelRatio || 1)));
       const h = Math.round((w * bh) / bw);
       if (u.cv.width !== w) {
         u.cv.width = w;
@@ -452,7 +473,7 @@ export function mountApps(m: Engine, apps: HTMLElement) {
       const draw = (i: number) => {
         const f = fs[i % N]!;
         g.clearRect(0, 0, u.cv.width, u.cv.height);
-        if (f === u.im) g.drawImage(f, b[0] - i0[0], b[1] - i0[1], bw, bh, 0, 0, u.cv.width, u.cv.height);
+        if (f === u.im) g.drawImage(f, (b[0] - i0[0]) * K, (b[1] - i0[1]) * K, bw * K, bh * K, 0, 0, u.cv.width, u.cv.height);
         else g.drawImage(f, 0, 0, u.cv.width, u.cv.height);
       };
       draw(0);

@@ -3,6 +3,7 @@ import Charm from "../Charm";
 import Lines from "../Lines";
 import Plate from "../Plate";
 import HomeImg from "../HomeImg";
+import { phoneZoom } from "@/lib/home-media";
 import LiveCard from "../client/LiveCard";
 import { PhoneCtas } from "../phone/parts";
 import { LIBRARY } from "../content";
@@ -14,7 +15,7 @@ export default function Library() {
       <div className="lib-head" data-layer="Heading and sentence">
         <div className="lib-title" data-layer="Heading">
           <span className="charm-slot lib-charm" data-layer="Charm: tile">
-            <Charm kind="tile" w={87} h={96} />
+            <Charm kind="tile" w={87} h={96} narrow={phoneZoom(87, 0.625)} />
           </span>
           <Gap h={28} />
           <h2 className="lines serif s60" data-layer="Heading">
@@ -25,7 +26,7 @@ export default function Library() {
       </div>
       <Gap h={56} />
       <div className="card lib-card" data-layer="Card">
-        <HomeImg k="card-r4-light-dither-learn" w={1200} h={680} alt="A shelf of six of Sulan’s own reels with their views" className="card-pic" layer="Story card: learn" />
+        <HomeImg k="card-r4-light-dither-learn" w={1200} h={680} alt="A shelf of six of Sulan’s own reels with their views" className="card-pic" layer="Story card: learn" narrow="(min-width: 640px) 706px, 529px" />
         <LiveCard beat="learn" title="Your own reels on a shelf, last week’s a little higher" />
       </div>
       <Gap h={96} />

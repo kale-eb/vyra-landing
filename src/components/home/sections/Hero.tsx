@@ -2,7 +2,7 @@ import HomeImg from "../HomeImg";
 import Gap from "../Gap";
 import Plate from "../Plate";
 import HeroArt from "../client/HeroArt";
-import { homeMedia, HOME_IMAGES } from "@/lib/home-media";
+import { homeMedia, phoneZoom, HOME_FADES } from "@/lib/home-media";
 import { HERO_FACES } from "../content";
 import { HeroFloats, PhoneCorner, PhoneCtas } from "../phone/parts";
 import PhoneMotion from "../phone/PhoneMotion";
@@ -17,7 +17,7 @@ import PhoneMotion from "../phone/PhoneMotion";
 export default function Hero({ creators }: { creators: string }) {
   return (
     <section className="vs vs-hero" data-layer="1 Hero" id="top">
-      <div className="bleed bleed-hero" aria-hidden="true" style={{ "--bg": `url(${homeMedia(HOME_IMAGES["dz-hero-r9m"].path)})` } as React.CSSProperties} data-layer="Dither ground" />
+      <div className="bleed bleed-hero" aria-hidden="true" style={{ "--bg": `url(${homeMedia(HOME_FADES["dz-hero-r9m"])})` } as React.CSSProperties} data-layer="Dither ground" />
       <div className="hero-top" aria-hidden="true" data-layer="Top dither">
         <HomeImg k="top-corner" w={2560} h={1000} priority wide />
       </div>
@@ -59,7 +59,7 @@ export default function Hero({ creators }: { creators: string }) {
           <div className="faces" data-layer="Faces" aria-hidden="true">
             {HERO_FACES.map((k, i) => (
               <span key={k} className="face-at" style={{ left: i * 30 }}>
-                <HomeImg k={k} w={44} h={44} className="face-pic" />
+                <HomeImg k={k} w={44} h={44} className="face-pic" narrow={phoneZoom(44, 0.75)} />
               </span>
             ))}
           </div>

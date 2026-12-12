@@ -30,6 +30,12 @@ type Clip = { el: HTMLVideoElement; v: ClipInfo; band: number; on: boolean; mix:
 
 export type Screen = Awaited<ReturnType<typeof makeScreen>>;
 
+/**
+ * The conversation's folder under the hero's: screen/ is drawn at 2x of the app's points, screen-x3/ at 3x (the iPhone's own
+ * capture), for screens denser than 2x, where the 2x picture would be drawn larger than itself.
+ */
+export const screenDir = () => ((window.devicePixelRatio || 1) > 2.2 ? "screen-x3/" : "screen/");
+
 // the capture's pictures were uploaded as .webp; screen.json may still name the .png originals
 const uploaded = (file: string) => file.replace(/\.(png|jpe?g)$/i, ".webp");
 

@@ -1,7 +1,7 @@
 // The still phone's screen for a page without WebGL (or when the 3D hero does not load): the same conversation as the 3D
 // phone's (talk.ts over screen.ts, no three.js) on a canvas put in perspective onto the still's screen with matrix3d, under
 // the keychain picture. In the phone layout (phone: true) nothing is caught and the page's scroll plays it (talk.scrub).
-import { makeScreen, type Screen } from "./screen";
+import { makeScreen, screenDir, type Screen } from "./screen";
 import { makeTalk, pinShare, STILL_BANDS } from "./talk";
 import { listeners } from "./events";
 import { PHONE_BOX, PHONE_QUAD } from "./shot";
@@ -46,7 +46,7 @@ export async function mountFlat({
   if (!still) return null;
   let screen: Screen;
   try {
-    screen = await makeScreen(base + "screen/", base + "video/", signal, phone);
+    screen = await makeScreen(base + screenDir(), base + "video/", signal, phone);
   } catch (e) {
     if (!signal?.aborted) console.warn("hero flat phone: did not load", e);
     return null;

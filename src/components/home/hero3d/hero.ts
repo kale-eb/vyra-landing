@@ -14,7 +14,7 @@
 // Same lens, same place (an off-centre view, setViewOffset), the phone in the stills' pose, the keychain in their layout.
 import * as THREE from "three";
 import { PX, clamp, damp, rad, studioEnv, Beads, disposeTree } from "./kit";
-import { makeScreen, type Screen } from "./screen";
+import { makeScreen, screenDir, type Screen } from "./screen";
 import { makeTalk, pinShare, STILL_BANDS } from "./talk";
 import { makeBunch, type Look, type ModelsInfo } from "./bunch";
 import { listeners } from "./events";
@@ -190,7 +190,7 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
     if (!res.ok) throw new Error(`models.json ${res.status}`);
     const info = (await res.json()) as ModelsInfo;
     if (!alive) return null;
-    const scr = await makeScreen(base + "screen/", base + "video/", signal, phone);
+    const scr = await makeScreen(base + screenDir(), base + "video/", signal, phone);
     if (!alive) {
       scr.dispose();
       return null;
@@ -218,7 +218,7 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
     const par = { x: 0, y: 0 };
     const wv = new THREE.Vector3();
     const html = document.documentElement;
-    const dpr = () => Math.min(2, window.devicePixelRatio || 1);
+    const dpr = () => Math.min(3, window.devicePixelRatio || 1);
     let started = false, running = false, raf = 0, lastT = 0, fade = 0, holding = false, seen = true;
     let lastTop: number | null = null, grabCursor = "";
     let client: { x: number; y: number } | null = null, last: { x: number; y: number } | null = null;

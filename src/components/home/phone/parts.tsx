@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { preload } from "react-dom";
 import Plate from "../Plate";
 import Charm, { type CharmKind } from "../Charm";
-import { APP_PIC_W, PHONE_APPS, appPic, phoneMedia } from "./media";
+import { askSizes, phoneZoom } from "@/lib/home-media";
+import { APP_PIC_W, PHONE_APPS, appPic, phoneCorner } from "./media";
 
 // The phone layout's own pieces (below 1000 px; .ph-only never shows on the board). Server-rendered; PhoneMotion moves them.
 
@@ -28,6 +28,8 @@ const FLOATS: { kind: CharmKind; w: number; h: number }[] = [
   { kind: "heart", w: 64, h: 62 },
   { kind: "tile", w: 52, h: 58 },
 ];
+/** The tablet tier draws them larger (home-phone.css .ph-float). */
+const FLOAT_TABLET = 1.35;
 
 /**
  * The first page's charms (Caleb, 2026-12-12: "Instead of the keychain, we have some of the charms floating around"):
@@ -38,7 +40,7 @@ export function HeroFloats() {
     <div className="ph-only ph-floats" aria-hidden="true">
       {FLOATS.map((f) => (
         <span key={f.kind} className={`ph-float f-${f.kind}`}>
-          <Charm kind={f.kind} w={f.w} h={f.h} />
+          <Charm kind={f.kind} w={f.w} h={f.h} narrow={phoneZoom(f.w, 1, FLOAT_TABLET)} />
         </span>
       ))}
     </div>
@@ -47,8 +49,8 @@ export function HeroFloats() {
 
 /** Corner light at the hero's top right, cut for the phone. */
 export function PhoneCorner() {
-  preload(phoneMedia("corner"), { as: "image", fetchPriority: "high", media: "(max-width: 999.98px)" });
-  return <div className="ph-only ph-corner" aria-hidden="true" style={{ "--bg": `url(${phoneMedia("corner")})` } as React.CSSProperties} />;
+  preload(phoneCorner.src, { as: "image", imageSrcSet: phoneCorner.srcSet, fetchPriority: "high", media: "(max-width: 999.98px)" });
+  return <div className="ph-only ph-corner" aria-hidden="true" style={{ "--bg": phoneCorner.bg } as React.CSSProperties} />;
 }
 
 /**
@@ -56,6 +58,9 @@ export function PhoneCorner() {
  * on the second. Each charm has a fifth of the chain and hangs whole from its own eyelet, all at one scale, so none is
  * cut and none touches its neighbour.
  */
+/** A charm's drawn width: its share of a hang, a fifth of the chain (home-phone.css .ph-hang), at most 96 px. */
+const hangSizes = (w: number) => askSizes(`(min-width: 544px) ${Math.ceil((96 * w) / APP_PIC_W)}px, calc((100vw - 64px) / 5 * ${+(w / APP_PIC_W).toFixed(4)})`);
+
 export function AppChain() {
   const chains = [PHONE_APPS.filter((a) => a.live), PHONE_APPS.filter((a) => !a.live)];
   return (
@@ -65,12 +70,15 @@ export function AppChain() {
           <span className="ph-chain-line" />
           {apps.map((a) => (
             <span key={a.name} className="ph-hang">
-              <Image
-                src={appPic(a.name)}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                {...appPic(a.name, a.w)}
+                sizes={hangSizes(a.w)}
                 width={Math.round(a.w * 0.3)}
                 height={Math.round(a.h * 0.3)}
                 alt=""
-                quality={90}
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 style={{ width: `${((a.w / APP_PIC_W) * 100).toFixed(2)}%`, marginTop: `${((-a.eye / APP_PIC_W) * 100).toFixed(2)}%` }}
               />

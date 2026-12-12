@@ -3,6 +3,7 @@ import Gap from "../Gap";
 import Plate from "../Plate";
 import Charm from "../Charm";
 import HomeImg from "../HomeImg";
+import { phoneZoom } from "@/lib/home-media";
 import { DOCK } from "../content";
 import { footerLinks } from "@/lib/footer-links";
 import FootToggle from "../phone/FootToggle";
@@ -28,7 +29,7 @@ export default function Closing() {
             {DOCK.map((d) => (
               <div key={d.label} className="dock-item" data-layer={d.label}>
                 <span className="charm-slot dock-slot" data-layer={`Charm: ${d.charm}`}>
-                  <Charm kind={d.charm} w={d.size[0]} h={d.size[1]} />
+                  <Charm kind={d.charm} w={d.size[0]} h={d.size[1]} narrow={phoneZoom(d.size[0], 0.5, 0.7)} />
                 </span>
               </div>
             ))}
@@ -63,7 +64,7 @@ export default function Closing() {
         </nav>
         <Gap h={80} />
         <div className="the-name" data-layer="The name">
-          <HomeImg k="wordmark" w={1200} h={441} className="wordmark" alt="vyra" layer="vyra, in candy" />
+          <HomeImg k="wordmark" w={1200} h={441} className="wordmark" alt="vyra" layer="vyra, in candy" narrow="(min-width: 640px) 680px, calc(100vw - 32px)" />
         </div>
         <Gap h={40} />
         <div className="foot-row" data-layer="Footer">
