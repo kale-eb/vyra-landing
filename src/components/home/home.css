@@ -210,6 +210,7 @@
 .vh .qa-inline { padding: 12px 22px 16px; white-space: normal; max-width: 560px; }
 .vh button.qa-chip { border: 0; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .vh .qa.enhanced .qa-inline { display: none; }
+.vh .qa-open-tile { display: none; }
 .vh .qa-window { display: flex; flex-direction: column; width: 660px; padding: 0 0 8px; background: #8FAEF5; border-radius: 24px; box-sizing: border-box; }
 .vh .qa-face {
   display: flex; flex-direction: column; width: 660px; height: 674px; padding: 34px; box-sizing: border-box; border-radius: 24px;

@@ -13,6 +13,11 @@ const PHONE = "(max-width: 999.98px)";
 /** Room over the newest exchange in the phone layout's window, where the one before it fades out. */
 const FADE_ROOM = 40;
 const subscribe = () => () => {};
+const onNarrow = (cb: () => void) => {
+  const m = matchMedia(PHONE);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
 
 function Exchange({ item, earlier }: { item: Item; earlier: boolean }) {
   return (
@@ -100,9 +105,15 @@ function arrive(ex: HTMLElement, tile: HTMLElement | null, d: number) {
  * 8 · Questions, live: tap a question and it joins the chat and Vyra answers it, the way it does in the app. Before the page
  * is interactive (and for crawlers) every question is a native disclosure holding its whole answer; once it is, the questions
  * become buttons and the answers come in the chat window, which keeps the last few exchanges.
+ * In the phone layout the questions stay disclosures, one open at a time, each answer in Vyra's bubble right under its
+ * question (Sulan, 2026-12-12: "you cannot have the FAQs UNDER the responses ... needs to be where i can input any FAQ and
+ * see the answer easily quickly"); the first one opens once the page is interactive.
  */
 export default function QuestionsChat({ items, open, intro }: { items: readonly Item[]; open: number; intro: React.ReactNode }) {
   const live = useSyncExternalStore(subscribe, () => true, () => false);
+  const narrow = useSyncExternalStore(onNarrow, () => matchMedia(PHONE).matches, () => false);
+  // the chat window and its buttons (the board); the phone layout keeps the disclosures
+  const chat = live && !narrow;
   const [now, setNow] = useState(open);
   const [thread, setThread] = useState<Said[]>([
     { key: 0, i: 0 },
@@ -218,13 +229,13 @@ export default function QuestionsChat({ items, open, intro }: { items: readonly 
   const rising = entrance !== "rest";
   const shown = entrance === "in" ? " m-in" : "";
   return (
-    <div className={`qa${live ? " enhanced" : ""}`} data-layer="Questions A" id="questions" ref={root}>
+    <div className={`qa${chat ? " enhanced" : ""}`} data-layer="Questions A" id="questions" ref={root}>
       <div className="qa-left" data-layer="Ask">
         {intro}
         <Gap h={40} />
         <div className="qa-chips" data-layer="Questions">
           {items.map((item, i) =>
-            live ? (
+            chat ? (
               <button
                 key={item.q}
                 type="button"
@@ -239,11 +250,22 @@ export default function QuestionsChat({ items, open, intro }: { items: readonly 
                 </span>
               </button>
             ) : (
-              <details key={item.q} name="home-faq" className={`qa-chip${i === now ? " on" : ""}`} data-layer={`Question: ${item.q}`}>
+              <details
+                key={item.q}
+                name="home-faq"
+                className={`qa-chip${i === now ? " on" : ""}`}
+                open={narrow && i === 0}
+                data-layer={`Question: ${item.q}`}
+              >
                 <summary className="qa-chip-face" data-layer="Face">
                   <span className="sans b24">{item.q}</span>
                 </summary>
-                <p className="qa-inline sans b24 muted">{item.lines.join(" ")}</p>
+                <div className="qa-open" data-layer="Vyra answered">
+                  <span className="qa-open-tile" aria-hidden="true">
+                    <HomeImg k="c-tile" w={36} h={40} className="qa-tile" narrow="26px" />
+                  </span>
+                  <p className="qa-inline sans b24 ink">{item.lines.join(" ")}</p>
+                </div>
               </details>
             ),
           )}

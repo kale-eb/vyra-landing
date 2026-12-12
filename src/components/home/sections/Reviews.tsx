@@ -5,12 +5,13 @@ import Charm from "../Charm";
 import HomeImg from "../HomeImg";
 import { phoneZoom } from "@/lib/home-media";
 import { FollowersIcon, PlatformIcon, RoleIcon } from "../icons";
-import { REVIEW_COLUMNS, REVIEW_FACES, TINTS, type Review } from "../content";
-import { PhoneDots } from "../phone/parts";
+import { PHONE_REVIEWS, REVIEW_COLUMNS, REVIEW_FACES, TINTS, type Review } from "../content";
 
 function ReviewCard({ r }: { r: Review }) {
   const t = TINTS[r.tint];
   const one = r.links.length === 1;
+  // the phone shows only its five, stacked in their own order (home-phone.css .rv[data-ph])
+  const ph = (PHONE_REVIEWS as readonly string[]).indexOf(r.name);
   const who = (
     <>
       <HomeImg k={r.avatar} w={56} h={56} className="rv-avatar" layer="Avatar" narrow="48px" />
@@ -26,7 +27,8 @@ function ReviewCard({ r }: { r: Review }) {
     <article
       className="rv"
       data-layer={`Review: ${r.name}`}
-      style={{ "--base": t.base, "--top": t.top, "--line": t.line, "--follow": t.follow } as React.CSSProperties}
+      data-ph={ph >= 0 ? ph : undefined}
+      style={{ "--base": t.base, "--top": t.top, "--line": t.line, "--follow": t.follow, "--ph": ph >= 0 ? ph : undefined } as React.CSSProperties}
     >
       <div className="rv-face" data-layer="Face">
         {one ? (
@@ -76,7 +78,7 @@ function ReviewCard({ r }: { r: Review }) {
   );
 }
 
-/** 6 · What creators say: nine cards in three columns, with a charm on two corners. */
+/** 6 · What creators say: nine cards in three columns, with a charm on two corners; on a phone the best five, stacked. */
 export default function Reviews({ creatorsK }: { creatorsK: string }) {
   return (
     <section className="vs vs-reviews" data-layer="6 Reviews">
@@ -126,7 +128,6 @@ export default function Reviews({ creatorsK }: { creatorsK: string }) {
             <Charm kind="plane" w={112} h={78} pic="rot-c-plane" />
           </span>
         </div>
-        <PhoneDots n={9} of=".rv-board" />
       </div>
       <Gap h={96} />
       <div className="cta" data-layer="Call to action">

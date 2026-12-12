@@ -4,15 +4,14 @@ import Plate from "../Plate";
 import HeroArt from "../client/HeroArt";
 import { homeMedia, phoneZoom, HOME_FADES } from "@/lib/home-media";
 import { HERO_FACES } from "../content";
-import { HeroFloats, PhoneCorner, PhoneCtas } from "../phone/parts";
+import { PhoneCorner, PhoneCtas } from "../phone/parts";
 import PhoneMotion from "../phone/PhoneMotion";
 
 /**
- * 1 · The first screen: the headline, the two calls, the creators, and the phone with its keychain. On a phone the hero is
- * two pages (Caleb, 2026-12-12: "the first page and the second page should be individual pages"): the words, the calls in
- * fewer words (PhoneCtas) and the charms floating loose around them (HeroFloats); then the phone alone, filling the window
- * and held there while its conversation plays (.hero-stage in its pin), with the page snapping between the two.
- * .ph-snap marks everything from the phone's page down as free to scroll (home-phone.css).
+ * 1 · The first screen: the headline, the two calls, the creators, and the phone with its keychain. On a phone (Sulan,
+ * 2026-12-12, round 1 option 2: "i think i like 2 the most") the board's art comes first, the leaning phone with its keychain
+ * at the column's width, its screen scrolling by itself, then the words, centred, and the calls in fewer words (PhoneCtas),
+ * on one ground that turns to the talk's mist with no line between them (home-phone.css).
  */
 export default function Hero({ creators }: { creators: string }) {
   return (
@@ -23,16 +22,8 @@ export default function Hero({ creators }: { creators: string }) {
       </div>
       <PhoneCorner />
       <div className="hero-art-at" data-layer="Hero art">
-        <span className="ph-only ph-snap" aria-hidden="true" />
         <div className="hero-stage">
           <HeroArt />
-          <button type="button" className="ph-only ph-next" aria-label="Scroll to You talk to it">
-            <span aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </span>
-          </button>
         </div>
       </div>
       <div className="hero-copy" data-layer="Copy">
@@ -67,7 +58,6 @@ export default function Hero({ creators }: { creators: string }) {
             <span className="live-n">{creators}</span> creators and counting
           </p>
         </div>
-        <HeroFloats />
       </div>
       <PhoneMotion />
     </section>

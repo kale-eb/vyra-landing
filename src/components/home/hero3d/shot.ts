@@ -19,3 +19,11 @@ export const PHONE_QUAD: readonly [number, number][] = [
   [282.39, 605.14],
   [39.32, 580.09],
 ];
+
+/**
+ * The phone layout's hero with the keychain (Sulan, 2026-12-12, round 1 option 2: "i think i like 2 the most"): the board's own
+ * shot, the leaning phone with its keychain on its corner, in the board's art box (board px) drawn at the window's width, and
+ * the room (board px) the canvas keeps around the box for the phone's bob and the keychain's swing.
+ */
+export const KEYS_BOX = [618, 626] as const;
+export const KEYS_ROOM = 56;

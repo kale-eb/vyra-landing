@@ -3,17 +3,14 @@
 import { useEffect, useRef } from "react";
 import HomeImg from "../HomeImg";
 import { hasWebGL } from "../hero3d/webgl";
-import { phoneMedia } from "../phone/media";
 import { HOME_MEDIA_SETS, homeMedia } from "@/lib/home-media";
 
 /** The board's layout from this width up; below it the phone layout draws the art box at the phone's width. */
 const WIDE = "(min-width: 1000px)";
 /** How long the 3D scene may take (its chunk, models, screen) before the still's own motion takes over instead. */
 const RACE_MS = 9000;
-/** What wakes the phone layout's scene: the visitor's first scroll or touch once the page has loaded. */
-const FIRST = ["scroll", "touchstart", "pointerdown", "keydown"] as const;
-/** The phone layout's picture: the art box is as wide as the window less a little, or as tall as its page (home-phone.css). */
-const NARROW_SIZES = "(min-width: 640px) 560px, 105vw";
+/** The phone layout's pictures: the art box is as wide as the column (home-phone.css), 93% of a phone's window at its 0.88. */
+const NARROW_SIZES = "(min-width: 640px) 680px, 93vw";
 
 type Live = { start(): void; stop(): void; dispose(): void };
 
@@ -25,9 +22,11 @@ type Live = { start(): void; stop(): void; dispose(): void };
  * pays for it, and there the page's scroll plays the conversation without anything being caught. Without WebGL the
  * keychain swings and the still phone's screen plays the conversation (hero3d/fallback, no three.js). Crossing between the
  * layouts (a tablet turned) lets the live one go and builds the other's.
- * The phone layout's phone stands alone on its own page, upright and filling the window (Caleb, 2026-12-12: "i wouldnt link
- * the keychain onto the phone", "The phone should be bigger"): its still is the scene's own frame in that shot
- * (hero3d/shot.ts), and the scene draws no keychain. The scene wakes at the first scroll or touch on the first page.
+ * The phone layout's hero (Sulan, 2026-12-12, round 1 option 2: "i think i like 2 the most"): the board's own shot, the
+ * leaning phone with its keychain, at the column's width above the words, its screen scrolling by itself in a thumb's flicks
+ * ("one sweep that accelerates naturally ... and then pause a little and then scroll again in sweeps"): mountHero and
+ * mountFallback with keys. It is on the first screen, so its scene wakes once the page has loaded and gone idle, as on the
+ * board.
  */
 export default function HeroArt() {
   const ref = useRef<HTMLDivElement>(null);
@@ -39,10 +38,9 @@ export default function HeroArt() {
     const wide = window.matchMedia(WIDE);
     const gone = new AbortController();
     const base = homeMedia(HOME_MEDIA_SETS.hero3d);
-    let live: Live | null = null, run = 0, loaded = false, armed = false, idle = 0, timer = 0;
+    let live: Live | null = null, run = 0, loaded = false, idle = 0, timer = 0;
 
     const boot = async () => {
-      disarm();
       const id = ++run, phone = !wide.matches;
       const current = () => id === run && !gone.signal.aborted;
       const take = (h: Live) => {
@@ -52,7 +50,7 @@ export default function HeroArt() {
       };
       const fallback = () =>
         import("../hero3d/fallback")
-          .then((m) => take(m.mountFallback({ art, base, signal: gone.signal, phone })))
+          .then((m) => take(m.mountFallback({ art, base, signal: gone.signal, phone, keys: phone })))
           .catch((e) => console.warn("hero: the still's motion did not load", e));
 
       if (!hasWebGL()) return fallback();
@@ -62,7 +60,7 @@ export default function HeroArt() {
       const t = window.setTimeout(end, RACE_MS);
       const ended = new Promise<null>((res) => race.signal.addEventListener("abort", () => res(null), { once: true }));
       const h = await Promise.race([
-        import("../hero3d/hero").then((m) => m.mountHero({ section, art, look: "candy", base, signal: race.signal, phone })),
+        import("../hero3d/hero").then((m) => m.mountHero({ section, art, look: "candy", base, signal: race.signal, phone, keys: phone })),
         ended,
       ]).catch((e) => {
         console.warn("hero: the 3D scene did not load", e);
@@ -74,28 +72,12 @@ export default function HeroArt() {
       if (current()) return fallback();
     };
 
-    // the phone layout's scene waits for the visitor, and only while the hero is near enough to be seen
-    const wake = () => {
-      const r = art.getBoundingClientRect();
-      if (r.bottom > -innerHeight && r.top < innerHeight * 2) boot();
-    };
-    function arm() {
-      if (armed) return;
-      armed = true;
-      FIRST.forEach((type) => window.addEventListener(type, wake, { passive: true }));
-    }
-    function disarm() {
-      if (!armed) return;
-      armed = false;
-      FIRST.forEach((type) => window.removeEventListener(type, wake));
-    }
-    const begin = () => (wide.matches ? boot() : arm());
+    const begin = () => boot();
 
     const onLayout = () => {
       run++;
       live?.dispose();
       live = null;
-      disarm();
       if (loaded) begin();
     };
     const ready = () => {
@@ -113,7 +95,6 @@ export default function HeroArt() {
     return () => {
       window.removeEventListener("load", afterLoad);
       wide.removeEventListener("change", onLayout);
-      disarm();
       if (idle) window.cancelIdleCallback(idle);
       clearTimeout(timer);
       run++;
@@ -132,9 +113,9 @@ export default function HeroArt() {
       aria-label="Vyra’s chat on an iPhone, with a keychain of six candy charms"
       data-keys="259.6,68.1,609.1,604.7"
     >
-      <HomeImg k="hero-phone-candy" w={618} h={626} className="kc-phone" priority wide narrow={NARROW_SIZES} narrowSrc={phoneMedia("shot")} narrowLate />
+      <HomeImg k="hero-phone-candy" w={618} h={626} className="kc-phone" priority wide narrow={NARROW_SIZES} />
       <div className="kc-keys">
-        <HomeImg k="hero-keys-candy" w={618} h={626} priority wide />
+        <HomeImg k="hero-keys-candy" w={618} h={626} priority wide narrow={NARROW_SIZES} />
       </div>
     </div>
   );

@@ -5,6 +5,10 @@
 // On a phone nothing on the phone is caught: the page's own scroll plays it (scrub) while the phone's page holds it in the
 // window (Caleb, 2026-12-12: "it hijacks your scroll for a little bit"), down the conversation as the page goes down and
 // back up as it goes up.
+// The phone layout's hero with the keychain (sweep, Sulan 2026-12-12: "can we have the phone screen scroll on it's own? ...
+// one sweep that accelerates naturally as it should and then pause a little and then scroll again in sweeps") has the whole
+// conversation in and scrolls it by itself the way a thumb does: a flick that speeds up and glides to a stop, a pause to read
+// (longer where a reel is playing), the next flick; at the end a longer pause and one smooth glide back to the top.
 // Used by the 3D phone (hero.ts) and the flat phone without WebGL (flat.ts).
 import type { Screen } from "./screen";
 import type { Listen } from "./events";
@@ -20,6 +24,16 @@ const IDLE = 4.5; // s after the last touch before it plays on by itself
 const HOLD = 5; // s at the end before it rewinds
 const REWIND = 16; // messages a second, going back to the top
 const FLING = 3.2; // how fast a fling slows (1/s)
+// the sweeps: a flick's share of its time spent speeding up (the thumb on the glass), then the glide's time constant (both
+// shares of the flick's time); how long a flick takes, the pauses after it, and the glide back to the top (s)
+const SW_PUSH = 0.16, SW_GLIDE = 0.24;
+const SW_NORM = SW_PUSH / 2 + SW_GLIDE * (1 - Math.exp(-(1 - SW_PUSH) / SW_GLIDE));
+const SW_FLICK = 1.3, SW_FIRST = 2.2, SW_READ = [1.6, 2.4] as const, SW_REEL = 3.8, SW_END = 2.8, SW_BACK = 1.15, SW_TOP = 1.4;
+/** A flick, 0..1 over its time: speeds up while the thumb pushes, then glides to a stop on its own (an exponential slowdown). */
+const flick = (u: number) =>
+  (u < SW_PUSH ? (u * u) / (2 * SW_PUSH) : SW_PUSH / 2 + SW_GLIDE * (1 - Math.exp(-(u - SW_PUSH) / SW_GLIDE))) / SW_NORM;
+/** The glide back to the top (as when the status bar is tapped): eases in and out. */
+const glide = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 /**
  * How far the page's scroll has carried the phone layout's pinned phone, 0..1: 0 as its page comes to rest in the window,
  * 1 where the pin lets go. The art box sits in a stage held in the window (position: sticky) inside a taller pin; the pin's
@@ -59,8 +73,53 @@ export function makeTalk(screen: Screen, quad: Quad) {
     return k;
   };
 
+  // ---- the sweeps (sweep(true)): every message in, the view moved by flicks ---------------------------------------------
+  let sweeping = false, rest = SW_FIRST, flight: { from: number; to: number; t: number; dur: number; back: boolean } | null = null;
+  const home = () => screen.scrollFor(STILL_BANDS);
+  // the reels' tops and feet in the conversation (each is shorter than the window; its card is not)
+  const reels = bands.flatMap((b) => (b.video ? [[b.video.rect[1], b.video.rect[1] + b.video.rect[3]] as const] : []));
+  const whole = (s: number, t: number, f: number) => t >= s - 8 && f <= s + view + 8;
+  // how long to rest at a place: longer where a whole reel is in view (it starts half a second after it is seen)
+  const restAt = (s: number) =>
+    reels.some(([t, f]) => whole(s, t, f)) ? SW_REEL : SW_READ[0] + Math.random() * (SW_READ[1] - SW_READ[0]);
+  function sweepStep(dt: number) {
+    cursor = target = n;
+    if (flight) {
+      flight.t += dt;
+      const u = Math.min(1, flight.t / flight.dur);
+      chat = want = flight.from + (flight.to - flight.from) * (flight.back ? glide(u) : flick(u));
+      if (u >= 1) {
+        rest = flight.back ? Math.max(SW_TOP, restAt(want)) : want >= max - 1 ? SW_END : restAt(want);
+        flight = null;
+      }
+      return;
+    }
+    rest -= dt;
+    if (rest > 0) return;
+    if (want >= max - 1) {
+      flight = { from: want, to: home(), t: 0, dur: SW_BACK, back: true };
+      return;
+    }
+    // a flick of about two thirds of the window, never leaving a sliver for the next one
+    let to = Math.min(max, want + view * (0.56 + Math.random() * 0.22));
+    // a flick that would leave a new reel cut off stops where the whole of it shows (a thumb stops for a video), or, when
+    // that is too far for one flick, short of it, so the next one brings it in whole
+    for (const [t, f] of reels) {
+      if (whole(want, t, f) || t >= to + view || f <= to || whole(to, t, f)) continue;
+      let fit = clamp(to, f + 16 - view, t - 16);
+      if (fit - want > view * 1.05) fit = Math.max(want + view * 0.4, t - view - 8);
+      if (fit > want + view * 0.3) to = Math.min(max, fit);
+    }
+    if (max - to < view * 0.3) to = max;
+    flight = { from: want, to, t: 0, dur: SW_FLICK * (0.85 + (0.3 * (to - want)) / view), back: false };
+  }
+
   /** Advances the conversation; true when the screen's canvas changed. live: the phone is on screen. */
   function step(dt: number, live: boolean) {
+    if (sweeping) {
+      sweepStep(dt);
+      return screen.draw(cursor, chat, dt, live);
+    }
     if (follow !== null) {
       want = opening + (max - opening) * follow;
       target = Math.max(STILL_BANDS, inView(want));
@@ -230,6 +289,13 @@ export function makeTalk(screen: Screen, quad: Quad) {
     follow = share === null ? null : clamp(share, 0, 1);
   }
 
+  /** The conversation scrolls by itself in a thumb's flicks (the phone layout's hero with the keychain), or plays as before. */
+  function sweep(on: boolean) {
+    sweeping = on;
+    flight = null;
+    rest = SW_FIRST;
+  }
+
   /** Back to `from` bands in, scrolled to them, playing on by itself from there. */
   function reset(from = 0) {
     cursor = target = from;
@@ -241,7 +307,9 @@ export function makeTalk(screen: Screen, quad: Quad) {
     rewinding = false;
     if (drag) document.documentElement.style.userSelect = "";
     drag = null;
+    flight = null;
+    rest = SW_FIRST;
     screen.reset();
   }
-  return { step, over, attach, reset, scrub, dragging: () => !!drag };
+  return { step, over, attach, reset, scrub, sweep, dragging: () => !!drag };
 }

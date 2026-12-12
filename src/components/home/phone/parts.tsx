@@ -1,8 +1,8 @@
 import { preload } from "react-dom";
 import Plate from "../Plate";
-import Charm, { type CharmKind } from "../Charm";
-import { askSizes, phoneZoom } from "@/lib/home-media";
+import { askSizes } from "@/lib/home-media";
 import { APP_PIC_W, PHONE_APPS, appPic, phoneCorner } from "./media";
+import { CHAIN_RX, CHAIN_RY, CHAIN_SAG, chainDip } from "./chain";
 
 // The phone layout's own pieces (below 1000 px; .ph-only never shows on the board). Server-rendered; PhoneMotion moves them.
 
@@ -19,34 +19,6 @@ export function PhoneCtas() {
   );
 }
 
-/** The six charms floating loose around the first page's words, at their own sizes (px) and tilts (home-phone.css .f-*). */
-const FLOATS: { kind: CharmKind; w: number; h: number }[] = [
-  { kind: "bulb", w: 40, h: 67 },
-  { kind: "plane", w: 78, h: 66 },
-  { kind: "bubble", w: 48, h: 45 },
-  { kind: "scissors", w: 38, h: 49 },
-  { kind: "heart", w: 64, h: 62 },
-  { kind: "tile", w: 52, h: 58 },
-];
-/** The tablet tier draws them larger (home-phone.css .ph-float). */
-const FLOAT_TABLET = 1.35;
-
-/**
- * The first page's charms (Caleb, 2026-12-12: "Instead of the keychain, we have some of the charms floating around"):
- * decorative, each drifting on its own slow float; a tap gives it a little bounce (PhoneMotion).
- */
-export function HeroFloats() {
-  return (
-    <div className="ph-only ph-floats" aria-hidden="true">
-      {FLOATS.map((f) => (
-        <span key={f.kind} className={`ph-float f-${f.kind}`}>
-          <Charm kind={f.kind} w={f.w} h={f.h} narrow={phoneZoom(f.w, 1, FLOAT_TABLET)} />
-        </span>
-      ))}
-    </div>
-  );
-}
-
 /** Corner light at the hero's top right, cut for the phone. */
 export function PhoneCorner() {
   preload(phoneCorner.src, { as: "image", imageSrcSet: phoneCorner.srcSet, fetchPriority: "high", media: "(max-width: 999.98px)" });
@@ -56,10 +28,20 @@ export function PhoneCorner() {
 /**
  * The connectors on two chains (Caleb, 2026-12-11: the swiped chain read as cut off): Live now on the first, Coming soon
  * on the second. Each charm has a fifth of the chain and hangs whole from its own eyelet, all at one scale, so none is
- * cut and none touches its neighbour.
+ * cut and none touches its neighbour. Each chain dips like the board's (Sulan, 2026-12-12: "it should have a slight dip in
+ * these chains, like smiles instead of straight lines"): the bottom of a wide ellipse through both ends of the rail, and
+ * every charm hangs from the point of the curve above it (--dip, CHAIN_DIP; PhoneMotion measures it again on the page).
+ * Gmail's and Dropbox's eyelets sit low, between their shapes, so their strings run on down to them (--eye) and their
+ * tops line up with the others' ("they're too tall / high up compared to the rest").
  */
 /** A charm's drawn width: its share of a hang, a fifth of the chain (home-phone.css .ph-hang), at most 96 px. */
 const hangSizes = (w: number) => askSizes(`(min-width: 544px) ${Math.ceil((96 * w) / APP_PIC_W)}px, calc((100vw - 64px) / 5 * ${+(w / APP_PIC_W).toFixed(4)})`);
+
+/** Where each charm hangs across a phone's rail (a fifth of it each, the rail 16 px in from both sides), before PhoneMotion measures. */
+const hangShare = (i: number, n: number) => {
+  const W = 443, inner = W - 32, w = (inner - 32) / 5, row = n * w + (n - 1) * 8, x0 = 16 + (inner - row) / 2;
+  return (x0 + w / 2 + i * (w + 8)) / W;
+};
 
 export function AppChain() {
   const chains = [PHONE_APPS.filter((a) => a.live), PHONE_APPS.filter((a) => !a.live)];
@@ -67,9 +49,15 @@ export function AppChain() {
     <div className="ph-only ph-chain" aria-hidden="true">
       {chains.map((apps, c) => (
         <div key={c} className={c ? "ph-chain-rail soon" : "ph-chain-rail"}>
-          <span className="ph-chain-line" />
-          {apps.map((a) => (
-            <span key={a.name} className="ph-hang">
+          <svg className="ph-chain-line" width="100%" height="48" aria-hidden="true">
+            <ellipse cx="50%" cy={14 + CHAIN_SAG - CHAIN_RY} rx={`${CHAIN_RX * 50}%`} ry={CHAIN_RY} />
+          </svg>
+          {apps.map((a, i) => (
+            <span
+              key={a.name}
+              className="ph-hang"
+              style={{ "--dip": `${chainDip(hangShare(i, apps.length)).toFixed(1)}px`, "--eye": a.eye } as React.CSSProperties}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 {...appPic(a.name, a.w)}
@@ -85,17 +73,6 @@ export function AppChain() {
             </span>
           ))}
         </div>
-      ))}
-    </div>
-  );
-}
-
-/** Page dots under a phone carousel (the motion code lights the one in view). */
-export function PhoneDots({ n, of }: { n: number; of: string }) {
-  return (
-    <div className="ph-only ph-dots" data-dots-for={of} aria-hidden="true">
-      {Array.from({ length: n }, (_, i) => (
-        <i key={i} className={i === 0 ? "on" : undefined} />
       ))}
     </div>
   );

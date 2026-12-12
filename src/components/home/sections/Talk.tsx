@@ -4,6 +4,9 @@ import Charm from "../Charm";
 import { homeMedia, phoneZoom, HOME_FADES } from "@/lib/home-media";
 import { TALK } from "../content";
 
+/** A reply with each hyphenated word kept whole, so a narrow line never breaks one at its hyphen ("52-" / "second"). */
+const whole = (s: string) => s.split(/(\S+-\S+)/).map((part, i) => (i % 2 ? <span key={i} style={{ whiteSpace: "nowrap" }}>{part}</span> : part));
+
 /** 2 · You talk to it: four asks and Vyra's replies, each with its charm. */
 export default function Talk() {
   return (
@@ -35,7 +38,7 @@ export default function Talk() {
                 </span>
                 <Gap w={20} />
                 <p className="serif s36 reply" data-layer="Reply">
-                  {x.reply}
+                  {whole(x.reply)}
                 </p>
               </div>
             </div>

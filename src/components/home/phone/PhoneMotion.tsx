@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { TURN_BOX, TURN_SQUARE, turnFrame } from "./media";
+import { chainDip } from "./chain";
 
 // The phone layout's motion (below 1000 px at load; the board's engine takes the other side). One IntersectionObserver for
 // the rises and the charms' landings, one spring loop for the hanging things, a tap to turn a charm. :root.motion-still
@@ -12,12 +13,13 @@ const PHONE = "(max-width: 999.98px)";
 const RISE = [
   ".vs-talk h2", ".exchange .you", ".exchange .vyra", ".vs-talk .cta-row",
   ".job-words h2", ".job-words > p", ".job-card", ".lib-head h2", ".lib-head > p", ".lib-card", ".vs-library .cta-row",
-  ".apps-head > *", ".ph-chain", ".pricing-head > *", ".group", ".plan", ".trial", ".rv-top > *", ".rv-board",
-  ".vs-reviews .cta-row", ".qa h2", ".qa-left > p", ".qa-window", ".qa-chips", ".the-call h2", ".dock", ".the-call .cta-row",
+  ".apps-head > *", ".ph-chain", ".pricing-head > *", ".group", ".plan", ".trial", ".rv-top > *", ".rv[data-ph]",
+  ".vs-reviews .cta-row", ".qa h2", ".qa-left > p", ".qa-chip", ".the-call h2", ".dock", ".the-call .cta-row",
 ].join(",");
-const CARDS = ".job-card, .lib-card, .plan, .rv-board, .qa-window, .dock";
-// The rows you swipe sideways, and how far (px) each fades at an edge that has more past it (home-phone.css .ph-swipe).
-const SWIPE = ".qa-chips, .rv-board, .lib-card";
+const CARDS = ".job-card, .lib-card, .plan, .rv, .dock";
+// The rows you swipe sideways, and how far (px) each fades at an edge that has more past it (home-phone.css .ph-swipe). The
+// reviews and the questions are stacked since Dec 12 (Sulan: "having a side scroll feels a bit unintuitive on mobile").
+const SWIPE = ".lib-card";
 const FADE_L = 36, FADE_R = 44;
 
 type Body = { el: HTMLElement; a: number; v: number; k: number; c: number; g: number; amp: number; ph: number; max: number; on: boolean };
@@ -44,22 +46,6 @@ export default function PhoneMotion() {
     const shelf = board.querySelector<HTMLElement>(".lib-card");
     if (shelf) shelf.scrollLeft = (shelf.scrollWidth - shelf.clientWidth) / 2;
 
-    // a carousel's dots follow the card at its start
-    board.querySelectorAll<HTMLElement>("[data-dots-for]").forEach((dots) => {
-      const rail = board.querySelector<HTMLElement>(dots.dataset.dotsFor ?? "");
-      const items = rail ? Array.from(rail.querySelectorAll<HTMLElement>(".rv")) : [];
-      if (!rail || items.length < 2) return;
-      const ds = Array.from(dots.children);
-      const set = () => {
-        const step = items[1].offsetLeft - items[0].offsetLeft || 1;
-        const end = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
-        const i = end ? ds.length - 1 : Math.min(ds.length - 1, Math.round(rail.scrollLeft / step));
-        ds.forEach((d, j) => d.classList.toggle("on", j === i));
-      };
-      on(rail, "scroll", set, { passive: true });
-      set();
-    });
-
     // a sideways row fades at an edge with more past it (Caleb, 2026-12-12: "make it obvious that there's more to the
     // right"), the fade as wide as what is left that way up to its full width, so it comes and goes with the swipe
     board.querySelectorAll<HTMLElement>(SWIPE).forEach((row) => {
@@ -76,48 +62,20 @@ export default function PhoneMotion() {
       set();
     });
 
-    // page 2's arrow (Caleb, 2026-12-12: "an arrow at the bottom just to indicate theres more down there, and if the user
-    // clicks the arrow at the bottom it auto scrolls to the next thing"): shown while the phone's page holds the window, gone
-    // once it lets go. A tap carries the page through the rest of the hold, the chat playing on the way, to "You talk to it"
-    // under the pill; a touch, a wheel or a key on the way hands the page back. With motion still it goes there at once. Each
-    // step is an instant scroll (the site's html is scroll-behavior: smooth, which would ease every step on its own).
-    const next = board.querySelector<HTMLElement>(".ph-next");
-    const hold = next?.closest<HTMLElement>(".hero-art-at");
-    const head = board.querySelector<HTMLElement>(".vs-talk .talk-head") ?? board.querySelector<HTMLElement>(".vs-talk");
-    if (next && hold && head) {
-      let tick = 0, run = 0;
-      const plain = (on: boolean) => void (document.documentElement.style.scrollBehavior = on ? "auto" : "");
-      const show = () => {
-        tick = 0;
-        const r = hold.getBoundingClientRect(), h = window.innerHeight;
-        next.classList.toggle("on", r.top <= h * 0.35 && r.bottom > (still ? h * 0.65 : h + 24));
-      };
-      const stop = () => {
-        cancelAnimationFrame(run);
-        run = 0;
-        plain(false);
-      };
-      on(window, "scroll", () => void (tick ||= requestAnimationFrame(show)), { passive: true });
-      on(window, "resize", show);
-      offs.push(() => cancelAnimationFrame(tick), stop);
-      for (const type of ["touchstart", "wheel", "keydown"])
-        on(window, type, (e) => void ((e.target as Element | null)?.closest?.(".ph-next") || stop()), { passive: true });
-      on(next, "click", () => {
-        const top = parseFloat(getComputedStyle(hold.closest(".vs-hero") ?? head).getPropertyValue("--top")) || 84;
-        const to = Math.round(head.getBoundingClientRect().top + window.scrollY - top);
-        stop();
-        plain(true);
-        if (still) return void (window.scrollTo(0, to), plain(false));
-        const from = window.scrollY, d = to - from, ms = Math.min(3200, Math.max(900, Math.abs(d) / 1.1)), t0 = performance.now();
-        const step = (t: number) => {
-          const k = Math.min(1, Math.max(0, (t - t0) / ms));
-          window.scrollTo(0, Math.round(from + d * (0.5 - Math.cos(Math.PI * k) / 2)));
-          if (k < 1) run = requestAnimationFrame(step);
-          else stop();
-        };
-        run = requestAnimationFrame(step);
+    // the connectors' chains dip like smiles (parts.tsx chainDip): each charm hangs from the curve above its middle
+    const rails = Array.from(board.querySelectorAll<HTMLElement>(".ph-chain-rail"));
+    const dips = () =>
+      rails.forEach((rail) => {
+        const w = rail.clientWidth || 1;
+        rail.querySelectorAll<HTMLElement>(".ph-hang").forEach((h) => {
+          h.style.setProperty("--dip", `${chainDip((h.offsetLeft + h.offsetWidth / 2) / w).toFixed(1)}px`);
+        });
       });
-      show();
+    if (rails.length) {
+      const ro = new ResizeObserver(dips);
+      rails.forEach((r) => ro.observe(r));
+      offs.push(() => ro.disconnect());
+      dips();
     }
 
     if (still) return () => offs.forEach((f) => f());
@@ -207,18 +165,10 @@ export default function PhoneMotion() {
         requestAnimationFrame(step);
       });
     };
-    // the first page's floating charms only bounce (and do their own move)
-    const hop = (c: HTMLElement) => {
-      c.classList.remove("ph-hop");
-      void c.offsetWidth;
-      c.classList.add("ph-hop");
-      act(c);
-    };
     on(board, "click", (e) => {
       const c = (e.target as Element).closest?.(".charm-pic");
       if (!(c instanceof HTMLElement) || c.closest("a")) return;
-      if (c.closest(".ph-floats")) hop(c);
-      else spin(c);
+      spin(c);
     });
 
     // springs: the connectors swing with the scroll and float a little at rest

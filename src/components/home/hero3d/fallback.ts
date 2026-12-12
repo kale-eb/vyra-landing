@@ -11,18 +11,21 @@ export function mountFallback({
   base,
   signal,
   phone = false,
+  keys: withKeys = false,
 }: {
   art: HTMLElement;
   base: string;
   signal?: AbortSignal;
   /** The phone layout: the page's scroll plays the screen's conversation (flat.ts). */
   phone?: boolean;
+  /** With phone: the board's still with its keychain, the screen scrolling by itself (flat.ts). */
+  keys?: boolean;
 }): FallbackHandle {
-  // the phone layout's phone stands alone
-  const keys = phone ? null : art.querySelector<HTMLElement>(".kc-keys");
+  // the phone layout's own phone stands alone; with keys it keeps its keychain
+  const keys = phone && !withKeys ? null : art.querySelector<HTMLElement>(".kc-keys");
   const swing = keys ? mountSwing(art, keys) : null;
   let flat: FlatHandle | null = null, running = false, disposed = false, cursor = "";
-  mountFlat({ art, base, signal, phone }).then((f) => {
+  mountFlat({ art, base, signal, phone, keys: withKeys }).then((f) => {
     if (!f) return;
     if (disposed) return f.dispose();
     flat = f;
