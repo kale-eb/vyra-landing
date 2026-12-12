@@ -7,20 +7,25 @@ export const PHONE_MEDIA = {
   corner: { path: "phone/top-corner-phone.webp", w: 1160, h: 900 },
 } as const;
 
-/** The nine connectors as separate hanging charms (cut from apps/candy/<name>-00.webp), in the chain's order. h: the picture's height. */
+/**
+ * The nine connectors as separate hanging charms, in the chains' order: each cut whole, eyelet and all, from its frame of the
+ * board's chain (apps/candy/<name>-00.webp), centred on the point the board's rig hangs it from (motion/data.ts hang).
+ * w, h: the picture; eye: how far down it the eyelet's top is (Gmail's and Dropbox's sit low, between their shapes).
+ */
 export const PHONE_APPS = [
-  { name: "instagram", label: "Instagram", h: 264, live: true },
-  { name: "youtube", label: "YouTube", h: 256, live: true },
-  { name: "drive", label: "Google Drive", h: 299, live: true },
-  { name: "dropbox", label: "Dropbox", h: 278, live: true },
-  { name: "notion", label: "Notion", h: 266, live: true },
-  { name: "tiktok", label: "TikTok", h: 327, live: false },
-  { name: "facebook", label: "Facebook", h: 274, live: false },
-  { name: "gmail", label: "Gmail", h: 228, live: false },
-  { name: "shopify", label: "Shopify", h: 299, live: false },
+  { name: "instagram", label: "Instagram", w: 247, h: 270, eye: 5, live: true },
+  { name: "youtube", label: "YouTube", w: 293, h: 224, eye: 5, live: true },
+  { name: "drive", label: "Google Drive", w: 293, h: 274, eye: 5, live: true },
+  { name: "dropbox", label: "Dropbox", w: 299, h: 244, eye: 31, live: true },
+  { name: "notion", label: "Notion", w: 255, h: 271, eye: 5, live: true },
+  { name: "tiktok", label: "TikTok", w: 271, h: 286, eye: 5, live: false },
+  { name: "facebook", label: "Facebook", w: 253, h: 264, eye: 5, live: false },
+  { name: "gmail", label: "Gmail", w: 281, h: 211, eye: 53, live: false },
+  { name: "shopify", label: "Shopify", w: 239, h: 287, eye: 5, live: false },
 ] as const;
-export const APP_PIC_W = 288;
-export const appPic = (name: string) => homeMedia(`phone/apps/${name}.webp`);
+/** The widest picture: it fills its place on the chain, and every other charm is drawn at the same scale. */
+export const APP_PIC_W = 300;
+export const appPic = (name: string) => homeMedia(`phone/apps-r2/${name}.webp`);
 
 export const phoneMedia = (key: keyof typeof PHONE_MEDIA) => homeMedia(PHONE_MEDIA[key].path);
 

@@ -134,16 +134,16 @@
   .vh .status { margin-top: 12px; white-space: normal; }
   .vh .apps-head > .status:first-of-type { margin-top: 22px; }
   .vh .apps-chain { display: none; }
-  /* Live now on the first chain, Coming soon on the second: five charms across the window at most, none cut off */
-  .vh .ph-chain { position: relative; display: flex; flex-direction: column; gap: 4px; width: 100%; margin-top: 18px; }
-  .vh .ph-chain-rail { position: relative; display: flex; align-items: flex-start; justify-content: center; gap: 2px; padding: 8px var(--pad) 10px; }
+  /* Live now on the first chain, Coming soon on the second: a fifth of the chain each, every charm whole under its eyelet */
+  .vh .ph-chain { position: relative; display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 18px; }
+  .vh .ph-chain-rail { position: relative; display: flex; align-items: flex-start; justify-content: center; gap: 8px; padding: 8px var(--pad) 6px; }
   .vh .ph-chain-line {
     position: absolute; left: 0; top: 12px; width: 100%; height: 4px; pointer-events: none;
     background: radial-gradient(circle, #C9CCD3 1.4px, transparent 1.7px) 0 0 / 6px 4px repeat-x;
   }
-  .vh .ph-hang { display: flex; flex: 0 0 min(calc((100% - 8px) / 5), 104px); flex-direction: column; align-items: center; transform-origin: 50% 0; }
-  .vh .ph-hang::before { content: ''; width: 2px; height: 18px; background: radial-gradient(circle, #C9CCD3 1px, transparent 1.3px) 0 0 / 2px 4px repeat-y; }
-  .vh .ph-hang > img { width: calc(100% + 16px); max-width: none; height: auto; margin: -6px -8px 0; }
+  .vh .ph-hang { display: flex; flex: 0 0 min(calc((100% - 32px) / 5), 96px); flex-direction: column; align-items: center; transform-origin: 50% 0; }
+  .vh .ph-hang::before { content: ''; width: 2px; height: 26px; background: radial-gradient(circle, #C9CCD3 1px, transparent 1.3px) 0 0 / 2px 4px repeat-y; }
+  .vh .ph-hang > img { position: relative; height: auto; }
 
   .vh .pricing-ground { width: 100%; height: auto; padding: 44px var(--pad) 64px; box-sizing: border-box; }
   .vh .bleed-mist { height: 100%; background: var(--bg) center top / 1440px 1316px repeat, #141518; }

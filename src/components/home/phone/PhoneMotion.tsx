@@ -181,7 +181,7 @@ export default function PhoneMotion() {
         if (e.isIntersecting) kick();
       });
     };
-    const hangs = Array.from(board.querySelectorAll<HTMLElement>(".ph-hang")).map((h, i) => body(h, { k: 26 + i * 2, c: 2.8, g: 0.08, amp: 2.2 }));
+    const hangs = Array.from(board.querySelectorAll<HTMLElement>(".ph-hang")).map((h, i) => body(h, { k: 26 + i * 2, c: 2.8, g: 0.05, amp: 1.6, max: 5 }));
     group(board.querySelector(".ph-chain"), hangs);
     on(window, "scroll", () => {
       const dy = window.scrollY - lastY;

@@ -12,7 +12,8 @@ export function PhoneCorner() {
 
 /**
  * The connectors on two chains (Caleb, 2026-12-11: the swiped chain read as cut off): Live now on the first, Coming soon
- * on the second, each charm swinging on its own ring, all of them inside the window.
+ * on the second. Each charm has a fifth of the chain and hangs whole from its own eyelet, all at one scale, so none is
+ * cut and none touches its neighbour.
  */
 export function AppChain() {
   const chains = [PHONE_APPS.filter((a) => a.live), PHONE_APPS.filter((a) => !a.live)];
@@ -23,7 +24,15 @@ export function AppChain() {
           <span className="ph-chain-line" />
           {apps.map((a) => (
             <span key={a.name} className="ph-hang">
-              <Image src={appPic(a.name)} width={Math.round(APP_PIC_W * 0.32)} height={Math.round(a.h * 0.32)} alt="" quality={90} draggable={false} />
+              <Image
+                src={appPic(a.name)}
+                width={Math.round(a.w * 0.3)}
+                height={Math.round(a.h * 0.3)}
+                alt=""
+                quality={90}
+                draggable={false}
+                style={{ width: `${((a.w / APP_PIC_W) * 100).toFixed(2)}%`, marginTop: `${((-a.eye / APP_PIC_W) * 100).toFixed(2)}%` }}
+              />
             </span>
           ))}
         </div>
