@@ -76,6 +76,50 @@ export default function PhoneMotion() {
       set();
     });
 
+    // page 2's arrow (Caleb, 2026-12-12: "an arrow at the bottom just to indicate theres more down there, and if the user
+    // clicks the arrow at the bottom it auto scrolls to the next thing"): shown while the phone's page holds the window, gone
+    // once it lets go. A tap carries the page through the rest of the hold, the chat playing on the way, to "You talk to it"
+    // under the pill; a touch, a wheel or a key on the way hands the page back. With motion still it goes there at once. Each
+    // step is an instant scroll (the site's html is scroll-behavior: smooth, which would ease every step on its own).
+    const next = board.querySelector<HTMLElement>(".ph-next");
+    const hold = next?.closest<HTMLElement>(".hero-art-at");
+    const head = board.querySelector<HTMLElement>(".vs-talk .talk-head") ?? board.querySelector<HTMLElement>(".vs-talk");
+    if (next && hold && head) {
+      let tick = 0, run = 0;
+      const plain = (on: boolean) => void (document.documentElement.style.scrollBehavior = on ? "auto" : "");
+      const show = () => {
+        tick = 0;
+        const r = hold.getBoundingClientRect(), h = window.innerHeight;
+        next.classList.toggle("on", r.top <= h * 0.35 && r.bottom > (still ? h * 0.65 : h + 24));
+      };
+      const stop = () => {
+        cancelAnimationFrame(run);
+        run = 0;
+        plain(false);
+      };
+      on(window, "scroll", () => void (tick ||= requestAnimationFrame(show)), { passive: true });
+      on(window, "resize", show);
+      offs.push(() => cancelAnimationFrame(tick), stop);
+      for (const type of ["touchstart", "wheel", "keydown"])
+        on(window, type, (e) => void ((e.target as Element | null)?.closest?.(".ph-next") || stop()), { passive: true });
+      on(next, "click", () => {
+        const top = parseFloat(getComputedStyle(hold.closest(".vs-hero") ?? head).getPropertyValue("--top")) || 84;
+        const to = Math.round(head.getBoundingClientRect().top + window.scrollY - top);
+        stop();
+        plain(true);
+        if (still) return void (window.scrollTo(0, to), plain(false));
+        const from = window.scrollY, d = to - from, ms = Math.min(3200, Math.max(900, Math.abs(d) / 1.1)), t0 = performance.now();
+        const step = (t: number) => {
+          const k = Math.min(1, Math.max(0, (t - t0) / ms));
+          window.scrollTo(0, Math.round(from + d * (0.5 - Math.cos(Math.PI * k) / 2)));
+          if (k < 1) run = requestAnimationFrame(step);
+          else stop();
+        };
+        run = requestAnimationFrame(step);
+      });
+      show();
+    }
+
     if (still) return () => offs.forEach((f) => f());
 
     // rises: each block comes up on a spring as it enters; a charm does its own thing when it lands

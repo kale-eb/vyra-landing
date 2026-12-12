@@ -1,7 +1,6 @@
-import HomeImg from "./HomeImg";
 import Gap from "./Gap";
 import { AppleIcon, DesktopIcon, PhoneIcon, PlayIcon } from "./icons";
-import type { HomeImageKey } from "@/lib/home-media";
+import { homePlate, type HomePlateKey } from "@/lib/home-media";
 import { APP_STORE_URL } from "@/components/IosAppButton";
 import { PLAY_STORE_URL } from "@/lib/campaign";
 
@@ -33,6 +32,15 @@ export type PlateAction =
   | { kind: "android" }
   | { kind: "link"; href: string };
 
+/** The plate's picture (Blender's, home-media homePlate) at the screen's density, straight from the file: no optimizer pass. */
+function PlatePic({ k, w, h, className, pressed = false }: { k: HomePlateKey; w: number; h: number; className: string; pressed?: boolean }) {
+  const { src, srcSet } = homePlate(k, pressed);
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} srcSet={srcSet} width={w} height={h} alt="" className={className} loading="lazy" decoding="async" draggable={false} aria-hidden={pressed || undefined} />
+  );
+}
+
 export default function Plate({
   label,
   words,
@@ -48,7 +56,7 @@ export default function Plate({
 }: {
   label: string;
   words?: React.ReactNode;
-  plate: HomeImageKey;
+  plate: HomePlateKey;
   w: number;
   h: keyof typeof FACE;
   tone: keyof typeof TONES;
@@ -81,8 +89,8 @@ export default function Plate({
       style={{ width: w, height: h }}
     >
       <span className="plate-face" data-layer="Face" style={{ width: w, height: h }}>
-        <HomeImg k={plate} w={w + 16} h={h + 16} className="plate-pic rest" />
-        <HomeImg k={`${plate}-press` as HomeImageKey} w={w + 16} h={h + 16} className="plate-pic press" hidden />
+        <PlatePic k={plate} w={w + 16} h={h + 16} className="plate-pic rest" />
+        <PlatePic k={plate} w={w + 16} h={h + 16} className="plate-pic press" pressed />
         <span
           className={Icon ? "plate-label has-icon" : "plate-label"}
           aria-hidden="true"
