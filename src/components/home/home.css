@@ -78,10 +78,13 @@
 .vh .kc-keys img { width: 618px; height: 626px; }
 .vh .hero-copy { position: absolute; left: 120px; top: 293px; display: flex; flex-direction: column; align-items: flex-start; }
 .vh .signups { display: flex; flex-direction: row; align-items: center; gap: 16px; }
-/* the live count (client/LiveK): tabular figures, so a changed digit rolls up in a window one line tall without moving the line */
+/* the live count (client/LiveK): tabular figures, so a changed digit rolls up in a window one line tall without moving the line.
+   The column of digits stands on the window's foot with the new one in place, and the roll moves its top rather than a
+   transform, so the digit lands on the same pixels as the plain text that replaces it */
 .vh .live-n { font-variant-numeric: tabular-nums; }
-.vh .lk-d { display: inline-block; height: 1lh; overflow: hidden; vertical-align: top; }
-.vh .lk-c, .vh .lk-c > span { display: block; }
+.vh .lk-d { display: inline-flex; flex-direction: column; justify-content: flex-end; height: 1lh; overflow: hidden; vertical-align: top; }
+.vh .lk-c { position: relative; display: block; }
+.vh .lk-c > span { display: block; }
 .vh .faces { position: relative; width: 164px; height: 44px; }
 .vh .face-at { position: absolute; top: 0; display: block; }
 .vh .face-pic { width: 44px; height: 44px; object-fit: cover; border-radius: 999px; border: 2px solid #fff; box-sizing: border-box; }

@@ -54,10 +54,9 @@ function show(el: HTMLElement, to: string, roll: boolean) {
   el.replaceChildren(...parts);
   for (const { col, k } of wheels) {
     anims.push(
-      col.animate([{ transform: "translateY(0)" }, { transform: `translateY(${(-100 * k) / (k + 1)}%)` }], {
+      col.animate([{ top: `${100 * k}%` }, { top: "0" }], {
         duration: Math.min(1100, 520 + 120 * k),
         easing: "cubic-bezier(.2,.8,.25,1)",
-        fill: "forwards",
       }),
     );
   }
