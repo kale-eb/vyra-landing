@@ -152,7 +152,7 @@ function appsHead(m: Engine, apps: HTMLElement) {
   const hs = apps.querySelector<HTMLElement>(".apps-head");
   if (!hs || m.inView(hs)) return;
   const goHead = m.lift(m.linesOf(q(hs, "Heading")));
-  const goSub = m.rise([q(hs, "One sentence"), q(hs, "Live now"), q(hs, "Coming soon")], { delay: 0.2, step: 0.1, y: 18 });
+  const goSub = m.rise([q(hs, "One sentence"), q(hs, "Live now"), q(hs, "On your phone"), q(hs, "Coming soon")], { delay: 0.2, step: 0.1, y: 18 });
   m.when(hs, () => {
     goHead();
     goSub();

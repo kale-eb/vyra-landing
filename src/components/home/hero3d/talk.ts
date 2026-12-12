@@ -2,6 +2,8 @@
 // phone that goes through more of the features, almost like a full conversation"). Left alone it plays message by message,
 // holds at the end and rewinds to the top. A wheel, a drag or a swipe over the screen scrolls it (each message comes in as
 // it is reached); a few seconds after the last touch it plays on from there. At either end the wheel scrolls the page.
+// On a phone (Caleb, 2026-12-11: the 3D phone back in the phone layout, never taking the page's scroll) nothing is caught:
+// the page's own scroll plays it (scrub), down the conversation as the page goes down and back up as it goes up.
 // Used by the 3D phone (hero.ts) and the flat phone without WebGL (flat.ts).
 import type { Screen } from "./screen";
 import type { Listen } from "./events";
@@ -17,6 +19,17 @@ const IDLE = 4.5; // s after the last touch before it plays on by itself
 const HOLD = 5; // s at the end before it rewinds
 const REWIND = 16; // messages a second, going back to the top
 const FLING = 3.2; // how fast a fling slows (1/s)
+/** The phone layout's fixed bar at the top of the window (its foot, in client px): the phone leaves the view under it. */
+const BAR = 84;
+
+/**
+ * How far the page's scroll has carried the phone layout's phone, 0..1: 0 with the page at its top, 1 once the phone's
+ * box (client px) has gone up under the top bar but for its lower fifth, where the newest message sits.
+ */
+export function scrollShare(top: number, height: number) {
+  const y = window.scrollY;
+  return clamp(y / Math.max(1, top + y + height * 0.8 - BAR), 0, 1);
+}
 
 type Point = [number, number];
 /** The screen's corners on the page now, in client px (TL, TR, BR, BL), or null while it is not shown. */
@@ -37,6 +50,8 @@ export function makeTalk(screen: Screen, quad: Quad) {
   };
   let cursor = 0, target = 0, chat = 0, want = 0, timer = START, user = false, idle = 0, vel = 0, rewinding = false;
   let drag: { y: number; t: number; k: number } | null = null;
+  let follow: number | null = null;
+  const opening = screen.scrollFor(STILL_BANDS);
   const inView = (s: number) => {
     let k = 0;
     while (k < n && bands[k].y0 < s + view - 24) k++;
@@ -45,7 +60,12 @@ export function makeTalk(screen: Screen, quad: Quad) {
 
   /** Advances the conversation; true when the screen's canvas changed. live: the phone is on screen. */
   function step(dt: number, live: boolean) {
-    if (user) {
+    if (follow !== null) {
+      want = opening + (max - opening) * follow;
+      target = Math.max(STILL_BANDS, inView(want));
+      cursor = damp(cursor, target, 7.5, dt);
+      chat = damp(chat, want, 9, dt);
+    } else if (user) {
       if (!drag && Math.abs(vel) > 1) {
         want = clamp(want + vel * dt, 0, max);
         vel *= Math.exp(-FLING * dt);
@@ -204,6 +224,11 @@ export function makeTalk(screen: Screen, quad: Quad) {
     on(window, "touchcancel", (e) => release(e.timeStamp), { passive: true });
   }
 
+  /** The page's scroll plays the conversation (share: scrollShare), or null to let it play by itself again. */
+  function scrub(share: number | null) {
+    follow = share === null ? null : clamp(share, 0, 1);
+  }
+
   /** Back to `from` bands in, scrolled to them, playing on by itself from there. */
   function reset(from = 0) {
     cursor = target = from;
@@ -217,5 +242,5 @@ export function makeTalk(screen: Screen, quad: Quad) {
     drag = null;
     screen.reset();
   }
-  return { step, over, attach, reset, dragging: () => !!drag };
+  return { step, over, attach, reset, scrub, dragging: () => !!drag };
 }

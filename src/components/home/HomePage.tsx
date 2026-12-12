@@ -10,6 +10,7 @@ import Closing from "./sections/Closing";
 import HomeCtas from "./client/HomeCtas";
 import LiveK from "./client/LiveK";
 import HomeMotion from "./client/HomeMotion";
+import FaventeOff from "./client/FaventeOff";
 import { HOME_FONTS } from "./home-fonts";
 import { QUESTIONS, answerText } from "./content";
 import { fetchUserCount, thousands } from "@/lib/user-count";
@@ -47,6 +48,7 @@ export default async function HomePage() {
       <HomeCtas />
       <LiveK />
       <HomeMotion />
+      <FaventeOff />
     </div>
   );
 }

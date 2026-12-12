@@ -9,6 +9,9 @@ type Item = { q: string; lines: readonly string[] };
 type Said = { key: number; i: number };
 
 const KEEP = 4;
+const PHONE = "(max-width: 999.98px)";
+/** Room over the newest exchange in the phone layout's window, where the one before it fades out. */
+const FADE_ROOM = 40;
 const subscribe = () => () => {};
 
 function Exchange({ item, earlier }: { item: Item; earlier: boolean }) {
@@ -27,6 +30,25 @@ function Exchange({ item, earlier }: { item: Item; earlier: boolean }) {
       </div>
     </div>
   );
+}
+
+/** The phone layout's window: tall enough for the longest exchange, measured on a hidden copy of the newest one. */
+function tallest(clip: HTMLElement, items: readonly Item[]) {
+  const ex = clip.querySelector<HTMLElement>(".qa-thread > .qa-ex:last-child");
+  if (!ex) return clip.offsetHeight;
+  const probe = ex.cloneNode(true) as HTMLElement;
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.cssText = "position:absolute;left:0;right:0;top:0;margin:0;visibility:hidden;pointer-events:none";
+  clip.append(probe);
+  const ask = probe.querySelector(".qa-ask"), said = probe.querySelector(".qa-said > p");
+  let h = 0;
+  for (const it of items) {
+    if (ask) ask.textContent = it.q;
+    if (said) said.textContent = it.lines.join(" ");
+    h = Math.max(h, probe.offsetHeight);
+  }
+  probe.remove();
+  return Math.ceil(h) + FADE_ROOM;
 }
 
 /** One of the spring curves home.css writes as CSS linear() easings. */
@@ -97,9 +119,27 @@ export default function QuestionsChat({ items, open, intro }: { items: readonly 
   const moves = useRef(false);
 
   useEffect(() => {
+    const c = clip.current;
+    if (!c) return;
+    // the thread's box keeps its first height: later exchanges push the earlier ones up and out of its top. In the phone
+    // layout it holds the longest exchange instead, so the row of questions under it stays put whichever one is open
+    if (!matchMedia(PHONE).matches) {
+      c.style.height = `${c.offsetHeight}px`;
+      return;
+    }
+    let w = 0;
+    const fit = () => {
+      if (c.offsetWidth === w) return;
+      w = c.offsetWidth;
+      c.style.height = `${tallest(c, items)}px`;
+    };
+    fit();
+    window.addEventListener("resize", fit, { passive: true });
+    return () => window.removeEventListener("resize", fit);
+  }, [items]);
+
+  useEffect(() => {
     moves.current = document.documentElement.classList.contains("motion-live");
-    // the thread's box keeps its first height: later exchanges push the earlier ones up and out of its top
-    if (clip.current) clip.current.style.height = `${clip.current.offsetHeight}px`;
     const win = root.current?.querySelector(".qa-window");
     if (!moves.current || !win || !matchMedia("(min-width: 1000px)").matches) return;
     let first = true;

@@ -75,6 +75,9 @@ export default function AppsPricing() {
             <p className="status sans b24 light" data-layer="Live now">
               <strong className="w500">Live now:</strong> {APPS.live}
             </p>
+            <p className="status sans b24 light" data-layer="On your phone">
+              <strong className="w500">On your phone:</strong> {APPS.phone}
+            </p>
             <p className="status sans b24 dim" data-layer="Coming soon">
               <strong className="w500 light">Coming soon:</strong> {APPS.soon}
             </p>

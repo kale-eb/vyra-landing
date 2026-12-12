@@ -14,7 +14,8 @@ const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
  * A picture of the homepage at its size on the 1440 board. The files are 2x, so the optimizer serves 1x and 2x copies of
  * the board size. The class sets the layout size; width and height here only reserve the space and pick the copies.
  * wide: a picture only the board shows. Below 1000 px it resolves to a blank pixel, and its preload (with priority) is
- * for wide windows only, so phones never download it.
+ * for wide windows only, so phones never download it. narrow: with wide, the phone layout shows the picture too, at these
+ * sizes and from its own copies (with priority, its own preload for narrow windows), instead of the blank pixel.
  */
 export default function HomeImg({
   k,
@@ -24,6 +25,7 @@ export default function HomeImg({
   alt = "",
   priority = false,
   wide = false,
+  narrow,
   layer,
   charm,
   hidden = false,
@@ -35,6 +37,7 @@ export default function HomeImg({
   alt?: string;
   priority?: boolean;
   wide?: boolean;
+  narrow?: string;
   layer?: string;
   charm?: string;
   hidden?: boolean;
@@ -57,12 +60,14 @@ export default function HomeImg({
   if (!wide) return <Image {...common} {...attrs} alt={alt} preload={priority} />;
 
   const { props } = getImageProps({ ...common, alt, loading: priority ? "eager" : "lazy", fetchPriority: priority ? "high" : undefined });
+  const phone = narrow ? getImageProps({ ...common, alt, sizes: narrow }).props : null;
   if (priority) {
     preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: props.sizes, fetchPriority: "high", media: WIDE });
+    if (phone) preload(phone.src, { as: "image", imageSrcSet: phone.srcSet, imageSizes: phone.sizes, fetchPriority: "high", media: NARROW });
   }
   return (
     <picture>
-      <source media={NARROW} srcSet={BLANK} />
+      <source media={NARROW} srcSet={phone?.srcSet ?? BLANK} sizes={phone?.sizes} />
       <img {...props} {...attrs} alt={alt} />
     </picture>
   );

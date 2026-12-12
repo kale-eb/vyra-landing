@@ -4,7 +4,7 @@ import Plate from "../Plate";
 import HeroArt from "../client/HeroArt";
 import { homeMedia, HOME_IMAGES } from "@/lib/home-media";
 import { HERO_FACES } from "../content";
-import { HeroThread, PhoneCorner, PhoneKeys } from "../phone/parts";
+import { PhoneCorner } from "../phone/parts";
 import PhoneMotion from "../phone/PhoneMotion";
 
 /** 1 · The first screen: the headline, the two calls, the creators, and the phone with its keychain. */
@@ -16,7 +16,6 @@ export default function Hero({ creatorsK }: { creatorsK: string }) {
         <HomeImg k="top-corner" w={2560} h={1000} priority wide />
       </div>
       <PhoneCorner />
-      <PhoneKeys />
       <div className="hero-art-at" data-layer="Hero art">
         <HeroArt />
       </div>
@@ -26,12 +25,12 @@ export default function Hero({ creatorsK }: { creatorsK: string }) {
             <span className="lni">Your personal </span>
           </span>
           <span className="ln">
-            <span className="lni">content agent.</span>
+            <span className="lni">content agent</span>
           </span>
         </h1>
         <Gap h={28} />
         <p className="sans b24 ink hero-sub" data-layer="What it does">
-          <span className="ln">A whole content team that lives in one chat.</span>
+          <span className="ln">A whole content team that lives in one chat</span>
         </p>
         <Gap h={36} />
         <div className="cta-row" data-layer="Buttons">
@@ -52,7 +51,6 @@ export default function Hero({ creatorsK }: { creatorsK: string }) {
           </p>
         </div>
       </div>
-      <HeroThread />
       <PhoneMotion />
     </section>
   );

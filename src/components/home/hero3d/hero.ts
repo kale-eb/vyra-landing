@@ -2,6 +2,8 @@
 // over the hero still. The phone bobs and turns a little toward the pointer; every charm swings on its own ball chain, is
 // carried along by a passing pointer, can be grabbed and thrown; scrolling shakes the bunch a little. The screen is the
 // whole conversation (talk.ts): it plays by itself, and a wheel, drag or swipe over it scrolls it by hand.
+// In the phone layout (phone: true) the same scene is drawn over the art box alone, with room for the charms to swing,
+// nothing on the page is caught (no pointer, wheel or touch), and the page's scroll plays the conversation (talk.scrub).
 //
 // The scene is laid out in the section's own px (1440 wide), so the board's CSS zoom only changes how many pixels the
 // canvas draws. It is drawn through the stills' own camera so it lands on them: the lab's blender/hero.py (phone2.camera)
@@ -11,7 +13,7 @@
 import * as THREE from "three";
 import { PX, clamp, damp, rad, studioEnv, Beads, disposeTree } from "./kit";
 import { makeScreen, type Screen } from "./screen";
-import { makeTalk, STILL_BANDS } from "./talk";
+import { makeTalk, scrollShare, STILL_BANDS } from "./talk";
 import { makeBunch, type Look, type ModelsInfo } from "./bunch";
 import { listeners } from "./events";
 import { hasWebGL } from "./webgl";
@@ -27,6 +29,9 @@ const LOOKS = {
 } as const;
 /** Where the art box stood (section px) when LOOKS was measured; a later layout moves the scene by the art box's move. */
 const ART_AT = { candy: [711, 147], voxel: [731, 147] } as const;
+/** The art box (px) and, in the phone layout, the room around it the canvas keeps for the bunch's swing (left, top, right, bottom). */
+const ART = [618, 626] as const;
+const ROOM = [40, 40, 60, 90] as const;
 const CASE = "#2A62F0";
 const LOAD_LIMIT = 8000;
 /**
@@ -45,6 +50,8 @@ export type HeroOptions = {
   base: string;
   /** Aborting it ends a mount in progress, which then resolves { ok: false }. */
   signal?: AbortSignal;
+  /** The phone layout: the art box is drawn at the phone's width and only the page's scroll moves the conversation. */
+  phone?: boolean;
 };
 export type HeroHandle = {
   ok: true;
@@ -74,16 +81,27 @@ function artOffset(art: HTMLElement, section: HTMLElement) {
 export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
   const { section, art, base, signal } = opts;
   const look: Look = opts.look === "voxel" ? "voxel" : "candy";
+  const phone = !!opts.phone;
   const FAIL = { ok: false } as const;
   if (!section || !art || signal?.aborted || !hasWebGL()) return FAIL;
   const sr = section.getBoundingClientRect();
-  const H = sr.width > 0 && sr.height > 0 ? Math.round((W * sr.height) / sr.width) : 1000;
-  const [ax, ay] = artOffset(art, section);
+  const H = !phone && sr.width > 0 && sr.height > 0 ? Math.round((W * sr.height) / sr.width) : 1000;
+  // the phone layout keeps the art box where the scene was measured and draws only around it
+  const [ax, ay] = phone ? ART_AT[look] : artOffset(art, section);
+  // the part of the section (its px) the canvas shows: all of it, or the art box with the room for the swing
+  const win = phone
+    ? { x: ax - ROOM[0], y: ay - ROOM[1], w: ART[0] + ROOM[0] + ROOM[2], h: ART[1] + ROOM[1] + ROOM[3] }
+    : { x: 0, y: 0, w: W, h: H };
+  const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
   const canvas = document.createElement("canvas");
   canvas.className = "hero3d";
   canvas.setAttribute("aria-hidden", "true");
-  // inside the art box, so the page's entrance for the art carries it, but covering the section
-  canvas.style.cssText = `position:absolute;left:${-ax}px;top:${-ay}px;width:${W}px;height:${H}px;max-width:none;pointer-events:none;visibility:hidden;opacity:0;display:block`;
+  // inside the art box, so the page's entrance for the art carries it, but covering the section (on a phone, in the
+  // art box's own proportions, so it scales with the box)
+  const place = phone
+    ? `left:${pct(-ROOM[0], ART[0])};top:${pct(-ROOM[1], ART[1])};width:${pct(win.w, ART[0])};height:${pct(win.h, ART[1])}`
+    : `left:${-ax}px;top:${-ay}px;width:${W}px;height:${H}px`;
+  canvas.style.cssText = `position:absolute;${place};max-width:none;pointer-events:none;visibility:hidden;opacity:0;display:block`;
   let renderer: THREE.WebGLRenderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
@@ -148,7 +166,7 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
     const pu = L.axis[0] + dx, pv = L.axis[1] + dy; // the lens's axis, in the section's px
     const fw = 2 * Math.max(pu, W - pu), fh = 2 * Math.max(pv, H - pv);
     const camera = new THREE.PerspectiveCamera((2 * Math.atan(fh / 2 / PX / dist) * 180) / Math.PI, fw / fh, 1, dist + 30);
-    camera.setViewOffset(fw, fh, fw / 2 - pu, fh / 2 - pv, W, H);
+    camera.setViewOffset(fw, fh, fw / 2 - pu + win.x, fh / 2 - pv + win.y, win.w, win.h);
     camera.position.set(0, 0, dist);
     camera.updateProjectionMatrix();
     // section px -> world (the axis is the world's origin; z toward the camera), and back
@@ -235,8 +253,8 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
     // the screen's corners in client px as the phone was drawn last (the hit test of the wheel, the drag and the swipe)
     const talk = makeTalk(scr, () => {
       if (!started || !box) return null;
-      const b = box, z = b.width / W;
-      return screenPx().map(([sx, sy]) => [b.left + sx * z, b.top + sy * z] as [number, number]);
+      const b = box, z = b.width / win.w;
+      return screenPx().map(([sx, sy]) => [b.left + (sx - win.x) * z, b.top + (sy - win.y) * z] as [number, number]);
     });
     // the pointer in the section's px and on the plane z = 0, from where it is on the screen now: the canvas scrolls
     // with the page, so a pointer that stays put moves through the scene as the page moves
@@ -247,8 +265,8 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
         last = null;
         return;
       }
-      env.mx = ((client.x - r.left) * W) / (r.width || 1);
-      env.my = ((client.y - r.top) * H) / (r.height || 1);
+      env.mx = win.x + ((client.x - r.left) * win.w) / (r.width || 1);
+      env.my = win.y + ((client.y - r.top) * win.h) / (r.height || 1);
       world(env.mx, env.my, 0, wv);
       env.tx = wv.x;
       env.ty = wv.y;
@@ -273,7 +291,7 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       const r = rect();
       fitBuffer(r);
       // the page's scroll speed in the section's px (the section moves up the screen as the page scrolls down)
-      const z = r.width / W || 1;
+      const z = r.width / win.w || 1;
       const sv = lastTop == null ? 0 : -(r.top - lastTop) / z / dt;
       lastTop = r.top;
       env.scrollV = damp(env.scrollV, clamp(sv, -6000, 6000), 14, dt);
@@ -286,6 +304,7 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       last = client ? { x: client.x, y: client.y } : null;
       env.pvx = damp(env.pvx, clamp(hx, -60, 60), 18, dt);
       env.pvy = damp(env.pvy, clamp(hy, -60, 60), 18, dt);
+      if (phone) talk.scrub(scrollShare(r.top + ROOM[1] * z, ART[1] * z));
       if (talk.step(dt, started && seen)) tex.needsUpdate = true;
       pose(dt);
       beads.begin();
@@ -321,14 +340,14 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
 
     // ---- input ----------------------------------------------------------------------------------------------------------
     on(window, "resize", () => (at = null), { passive: true });
-    on(window, "pointermove", (e) => (client = { x: e.clientX, y: e.clientY }), { passive: true });
+    on(window, "pointermove", (e) => (client = phone ? null : { x: e.clientX, y: e.clientY }), { passive: true });
     on(document, "pointerleave", () => (client = null));
     on(window, "blur", () => drop());
     on(
       window,
       "pointerdown",
       (e) => {
-        if (!running || e.button) return;
+        if (!running || e.button || phone) return;
         client = { x: e.clientX, y: e.clientY };
         local(rect());
         env.px = env.tx;
@@ -353,7 +372,7 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       html.style.webkitUserSelect = "";
     }
     on(window, "pointerup", drop);
-    talk.attach(on, { enabled: () => running && seen, taken: () => holding });
+    if (!phone) talk.attach(on, { enabled: () => running && seen, taken: () => holding });
     on(window, "pointercancel", drop);
     const io = new IntersectionObserver((es) => (seen = es[es.length - 1].isIntersecting), { threshold: 0 });
     io.observe(section);

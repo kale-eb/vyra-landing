@@ -20,7 +20,7 @@ import s from "./learn.module.css";
 const { w: W, h: H } = CARD_STAGE.learn;
 const TINT = "#EEE9FF";
 const ASK = "can you edit this one like last week’s?";
-const SAY = "On it! Same cursive title and beat cuts as last time.";
+const SAY = "On it! Same cursive title and beat cuts as last time";
 
 const CW = 172, CH = Math.round((CW * 16) / 9), CRATE_H = 470, ROW_B = 66, FOCUS = 0.56, PULL = 92;
 const GAP = CW * 0.25, EX = CW * 0.5, MAXA = 56;

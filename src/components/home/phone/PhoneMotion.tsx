@@ -5,12 +5,12 @@ import { TURN_BOX, TURN_SQUARE, turnFrame } from "./media";
 
 // The phone layout's motion (below 1000 px at load; the board's engine takes the other side). One IntersectionObserver for
 // the rises and the charms' landings, one spring loop for the hanging things, a tap to turn a charm. :root.motion-still
-// (Reduce Motion, or #still) keeps everything as it is drawn: no rises, no springs, no turns, and the reel shows its poster.
+// (Reduce Motion, or #still) keeps everything as it is drawn: no rises, no springs, no turns.
 const PHONE = "(max-width: 999.98px)";
 
 // Read in page order; whatever is already on the first screen when the page loads stays as it is.
 const RISE = [
-  ".ph-thread > *", ".vs-talk h2", ".exchange .you", ".exchange .vyra", ".vs-talk .cta-row",
+  ".vs-talk h2", ".exchange .you", ".exchange .vyra", ".vs-talk .cta-row",
   ".job-words h2", ".job-words > p", ".job-card", ".lib-head h2", ".lib-head > p", ".lib-card", ".vs-library .cta-row",
   ".apps-head > *", ".ph-chain", ".pricing-head > *", ".group", ".plan", ".trial", ".rv-top > *", ".rv-board",
   ".vs-reviews .cta-row", ".qa h2", ".qa-left > p", ".qa-window", ".qa-chips", ".the-call h2", ".dock", ".the-call .cta-row",
@@ -56,43 +56,6 @@ export default function PhoneMotion() {
       on(rail, "scroll", set, { passive: true });
       set();
     });
-
-    // the chat bar: a tap anywhere on it is a tap on its plate; it shows once the hero's buttons are gone, until the closing
-    const bar = document.querySelector<HTMLElement>("[data-ph-bar]");
-    const from = board.querySelector(".hero-copy .cta-row");
-    if (bar && from) {
-      const plate = bar.querySelector<HTMLAnchorElement>("a.plate");
-      on(bar, "click", (e) => {
-        if (plate && !(e.target as Element).closest("a")) plate.click();
-      });
-      let past = false;
-      const near = new Set<Element>();
-      const set = () => bar.classList.toggle("show", past && near.size === 0);
-      watch([from], ([e]) => {
-        past = !e.isIntersecting && e.boundingClientRect.top < 0;
-        set();
-      });
-      watch(Array.from(board.querySelectorAll("#get, .foot")), (es) => {
-        es.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target)));
-        set();
-      });
-    }
-
-    // the hero's reel plays only while it is on screen, and not before the page has loaded (its poster is the first paint)
-    if (!still) {
-      let idle = 0;
-      const reels = () =>
-        watch(Array.from(board.querySelectorAll("video[data-ph-auto]")), (es) =>
-          es.forEach((e) => {
-            const v = e.target as HTMLVideoElement;
-            if (e.isIntersecting) v.play().catch(() => {});
-            else v.pause();
-          }), { threshold: 0.25 });
-      const later = () => (idle = window.setTimeout(reels, 800));
-      if (document.readyState === "complete") later();
-      else on(window, "load", later);
-      offs.push(() => window.clearTimeout(idle));
-    }
 
     if (still) return () => offs.forEach((f) => f());
 
@@ -182,7 +145,7 @@ export default function PhoneMotion() {
       if (c instanceof HTMLElement && !c.closest("a")) spin(c);
     });
 
-    // springs: the keychain and the connectors swing with the scroll (and the chain with a swipe), and float a little at rest
+    // springs: the connectors swing with the scroll and float a little at rest
     const bodies: Body[] = [];
     const body = (el: HTMLElement, o: Partial<Body>) => {
       const b: Body = { el, a: 0, v: 0, k: 26, c: 3, g: 0.06, amp: 1.2, ph: Math.random() * 6, max: 16, on: false, ...o };
@@ -218,26 +181,14 @@ export default function PhoneMotion() {
         if (e.isIntersecting) kick();
       });
     };
-    const keys = board.querySelector<HTMLElement>(".ph-keys");
-    if (keys) group(board.querySelector(".vs-hero"), [body(keys, { k: 18, c: 2.2, g: 0.05, amp: 1.6 })]);
-    const rail = board.querySelector<HTMLElement>(".ph-chain-rail");
     const hangs = Array.from(board.querySelectorAll<HTMLElement>(".ph-hang")).map((h, i) => body(h, { k: 26 + i * 2, c: 2.8, g: 0.08, amp: 2.2 }));
-    group(rail, hangs);
+    group(board.querySelector(".ph-chain"), hangs);
     on(window, "scroll", () => {
       const dy = window.scrollY - lastY;
       lastY = window.scrollY;
       for (const b of bodies) if (b.on) b.v += Math.max(-60, Math.min(60, -dy * b.g * 10));
       kick();
     }, { passive: true });
-    if (rail) {
-      let lx = rail.scrollLeft;
-      on(rail, "scroll", () => {
-        const dx = rail.scrollLeft - lx;
-        lx = rail.scrollLeft;
-        for (const b of hangs) b.v += Math.max(-40, Math.min(40, -dx * 0.5));
-        kick();
-      }, { passive: true });
-    }
     return () => offs.forEach((f) => f());
   }, []);
   return null;

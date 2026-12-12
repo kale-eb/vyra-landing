@@ -4,6 +4,7 @@ import { listeners } from "./events";
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const W = (2 * Math.PI) / 1.5, ZT = 0.075, LIM = 13; // 1.5 s a swing, lightly damped, at most 13 degrees
+const ART_W = 618; // the art box's width in the px of its data-keys (the phone layout draws the box at its own width)
 
 export type SwingHandle = {
   start(): void;
@@ -19,7 +20,7 @@ export function mountSwing(art: HTMLElement, keys: HTMLElement): SwingHandle {
   let th = 0, w = 0, last: number | null = null, t = 0, shown = 1e9, seen = true, px: number | null = null, pt = 0;
   let running = false, raf = 0, shove = 0;
   const local = (x: number, y: number) => {
-    const r = art.getBoundingClientRect(), k = art.offsetWidth / (r.width || 1);
+    const r = art.getBoundingClientRect(), k = ART_W / (r.width || 1);
     return { x: (x - r.left) * k, y: (y - r.top) * k };
   };
   const inside = (p: { x: number; y: number }, m: number) => p.x > box[0] - m && p.x < box[2] + m && p.y > box[1] - m && p.y < box[3] + m;

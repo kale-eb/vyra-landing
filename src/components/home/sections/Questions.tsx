@@ -16,7 +16,7 @@ export default function Questions() {
               <span className="ln">Questions</span>
             </h2>
             <Gap h={16} />
-            <Lines as="p" lines={["Tap one. Vyra answers the way", "it does in the app."]} className="sans b24 muted" layer="One sentence" />
+            <Lines as="p" lines={["Tap one and Vyra answers the", "way it does in the app"]} className="sans b24 muted" layer="One sentence" />
           </>
         }
       />

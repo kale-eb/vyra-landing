@@ -1,8 +1,8 @@
 // The still phone's screen for a page without WebGL (or when the 3D hero does not load): the same conversation as the 3D
 // phone's (talk.ts over screen.ts, no three.js) on a canvas put in perspective onto the still's screen with matrix3d, under
-// the keychain picture.
+// the keychain picture. In the phone layout (phone: true) nothing is caught and the page's scroll plays it (talk.scrub).
 import { makeScreen, type Screen } from "./screen";
-import { makeTalk, STILL_BANDS } from "./talk";
+import { makeTalk, scrollShare, STILL_BANDS } from "./talk";
 import { listeners } from "./events";
 
 type Point = [number, number];
@@ -15,6 +15,7 @@ const QUAD: readonly Point[] = [
   [13.96, 528.61],
 ];
 const RADIUS = 73; // the display's corner, in screen points
+const ART_W = 618; // the art box's width in the px QUAD is in (the phone layout draws the box at its own width)
 const FADE = 0.35;
 
 export type FlatHandle = {
@@ -28,9 +29,19 @@ export type FlatHandle = {
   dragging(): boolean;
 };
 
-export async function mountFlat({ art, base, signal }: { art: HTMLElement; base: string; signal?: AbortSignal }): Promise<FlatHandle | null> {
-  const phone = art.querySelector(".kc-phone");
-  if (!phone) return null;
+export async function mountFlat({
+  art,
+  base,
+  signal,
+  phone = false,
+}: {
+  art: HTMLElement;
+  base: string;
+  signal?: AbortSignal;
+  phone?: boolean;
+}): Promise<FlatHandle | null> {
+  const still = art.querySelector(".kc-phone");
+  if (!still) return null;
   let screen: Screen;
   try {
     screen = await makeScreen(base + "screen/", base + "video/", signal);
@@ -45,17 +56,22 @@ export async function mountFlat({ art, base, signal }: { art: HTMLElement; base:
   const { width: SW, height: SH } = screen.meta, cv = screen.canvas;
   cv.className = "hero-flat-screen";
   cv.setAttribute("aria-hidden", "true");
-  cv.style.cssText = `position:absolute;left:0;top:0;width:${SW}px;height:${SH}px;max-width:none;transform-origin:0 0;border-radius:${RADIUS}px;pointer-events:none;opacity:0;visibility:hidden;display:none;transform:${matrix3d(QUAD, SW, SH)}`;
-  phone.after(cv);
+  const toQuad = matrix3d(QUAD, SW, SH);
+  // the art box at its own width (the phone layout's) scales the quad with it
+  const fit = () => (cv.style.transform = `scale(${(art.offsetWidth || ART_W) / ART_W}) ${toQuad}`);
+  cv.style.cssText = `position:absolute;left:0;top:0;width:${SW}px;height:${SH}px;max-width:none;transform-origin:0 0;border-radius:${RADIUS}px;pointer-events:none;opacity:0;visibility:hidden;display:none`;
+  fit();
+  still.after(cv);
 
   const talk = makeTalk(screen, () => {
     if (!shown) return null;
-    const r = art.getBoundingClientRect(), z = r.width / (art.offsetWidth || 1);
+    const r = art.getBoundingClientRect(), z = r.width / ART_W;
     return QUAD.map(([x, y]) => [r.left + x * z, r.top + y * z] as Point);
   });
   let shown = false, seen = true, raf = 0, last = 0;
   const { on, off } = listeners();
-  talk.attach(on, { enabled: () => shown && seen });
+  if (!phone) talk.attach(on, { enabled: () => shown && seen });
+  on(window, "resize", fit, { passive: true });
   const io = new IntersectionObserver((es) => (seen = es[es.length - 1].isIntersecting), { threshold: 0 });
   io.observe(art);
   const loop = (now: number) => {
@@ -66,6 +82,10 @@ export async function mountFlat({ art, base, signal }: { art: HTMLElement; base:
       last = 0;
       screen.hold();
       return;
+    }
+    if (phone) {
+      const r = art.getBoundingClientRect();
+      talk.scrub(scrollShare(r.top, r.height));
     }
     talk.step(dt, true);
   };

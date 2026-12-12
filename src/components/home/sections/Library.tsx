@@ -30,8 +30,8 @@ export default function Library() {
       <Gap h={96} />
       <div className="cta" data-layer="Call to action">
         <div className="cta-row" data-layer="Buttons">
-          <Plate label="Make reels on desktop" plate="pl-make-reels-on-desktop-blue-h72" w={388} h={72} tone="blue" icon="desktop" action={{ kind: "web" }} />
-          <Plate label="Make reels on your phone" plate="pl-make-reels-on-your-phone-pearl-h72" w={414} h={72} tone="pearl" icon="phone" action={{ kind: "app" }} />
+          <Plate label="Make videos on desktop" plate="pl-make-videos-on-desktop-blue-h72" w={410} h={72} tone="blue" icon="desktop" action={{ kind: "web" }} />
+          <Plate label="Make videos on your phone" plate="pl-make-videos-on-your-phone-pearl-h72" w={436} h={72} tone="pearl" icon="phone" action={{ kind: "app" }} />
         </div>
       </div>
     </section>

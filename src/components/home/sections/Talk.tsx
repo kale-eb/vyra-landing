@@ -16,7 +16,7 @@ export default function Talk() {
           </span>
           <Gap h={28} />
           <h2 className="lines serif s60" data-layer="Heading">
-            <span className="ln">You talk to it.</span>
+            <span className="ln">You talk to it</span>
           </h2>
         </div>
         <Gap h={56} />

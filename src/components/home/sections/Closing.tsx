@@ -6,7 +6,6 @@ import HomeImg from "../HomeImg";
 import { DOCK } from "../content";
 import { footerLinks } from "@/lib/footer-links";
 import FootToggle from "../phone/FootToggle";
-import { StartBar } from "../phone/parts";
 
 const COLUMNS = [
   { title: "Product", links: footerLinks.product },
@@ -22,7 +21,7 @@ export default function Closing() {
       <div className="closing" data-layer="Closing" id="get">
         <div className="the-call" data-layer="The call">
           <h2 className="lines serif s60" data-layer="Heading">
-            <span className="ln">Your content, start to finish.</span>
+            <span className="ln">Your content, start to finish</span>
           </h2>
           <Gap h={80} />
           <div className="dock" data-layer="The dock">
@@ -98,7 +97,6 @@ export default function Closing() {
         <Gap h={56} />
         </footer>
       </div>
-      <StartBar />
     </div>
   );
 }

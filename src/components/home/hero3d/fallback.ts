@@ -6,11 +6,22 @@ import { listeners } from "./events";
 
 export type FallbackHandle = { start(): void; stop(): void; dispose(): void };
 
-export function mountFallback({ art, base, signal }: { art: HTMLElement; base: string; signal?: AbortSignal }): FallbackHandle {
+export function mountFallback({
+  art,
+  base,
+  signal,
+  phone = false,
+}: {
+  art: HTMLElement;
+  base: string;
+  signal?: AbortSignal;
+  /** The phone layout: the page's scroll plays the screen's conversation (flat.ts). */
+  phone?: boolean;
+}): FallbackHandle {
   const keys = art.querySelector<HTMLElement>(".kc-keys");
   const swing = keys ? mountSwing(art, keys) : null;
   let flat: FlatHandle | null = null, running = false, disposed = false, cursor = "";
-  mountFlat({ art, base, signal }).then((f) => {
+  mountFlat({ art, base, signal, phone }).then((f) => {
     if (!f) return;
     if (disposed) return f.dispose();
     flat = f;

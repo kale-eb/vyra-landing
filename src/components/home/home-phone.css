@@ -1,7 +1,8 @@
 /* The phone layout (below 1000 px). Direction A, "One thread" (MARK-416 phone exploration): the page reads as one chat with
-   Vyra. Each section opens with its charm beside the heading, the cards follow at full width, and a Start a chat bar stays at
-   the foot of the window. Two pieces come from direction B: the reviews as a swipeable row, and the connectors on a chain
-   you can swipe. The board above 1000 px never sees any of this: every rule here is inside the phone query, and the
+   Vyra. Each section opens with its charm beside the heading and the cards follow at full width. The hero keeps the board's
+   3D phone and keychain under its words (Caleb, 2026-12-11), its conversation played by the page's scroll. From direction B:
+   the reviews as a swipeable row. The connectors hang on two chains inside the window, and the questions are one row you
+   swipe under the answer. The board above 1000 px never sees any of this: every rule here is inside the phone query, and the
    phone-only pieces (.ph-only, phone/) are display: none on the board. A tablet tier (640 px up) sets the same layout roomier. */
 
 @media (min-width: 1000px) {
@@ -42,19 +43,22 @@
   .vh .charm-pic { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .vh .charm-pic > .ph-turn { position: absolute; display: none; max-width: none; pointer-events: none; }
 
-  /* ---------------------------------------------------------------- 1 the hero: the words, the keychain from the pill, the thread */
-  .vh .vs-hero { height: auto; padding-top: 84px; padding-bottom: 8px; overflow: clip; }
+  /* ---------------------------------------------------------------- 1 the hero: the words, then the phone and its keychain */
+  .vh .vs-hero { display: flex; flex-direction: column; height: auto; padding-top: 84px; padding-bottom: 8px; overflow: clip; }
   .vh .bleed-hero { height: 100%; background-size: 100% 100%; }
-  .vh .hero-top, .vh .hero-art-at { display: none; }
+  .vh .hero-top { display: none; }
+  /* the board's art box at the phone's width (HeroArt: the still, then the 3D scene in its proportions) */
+  .vh .hero-art-at { position: relative; left: auto; top: auto; order: 1; align-self: center; width: min(calc(100% + 2 * var(--pad)), 560px); margin-top: 6px; }
+  .vh #hero-art { width: 100%; height: auto; aspect-ratio: 618 / 626; }
+  .vh .kc-phone, .vh .kc-keys, .vh .kc-keys img { width: 100%; height: 100%; }
+  .vh .kc-keys { transform-origin: 68.37% 11.53%; }
   .vh .ph-corner {
     position: absolute; right: 0; top: 0; width: 580px; height: 450px; pointer-events: none; transform: translateX(120px);
     background: var(--bg) right top / 580px 450px no-repeat;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%);
   }
-  .vh .ph-keys { position: absolute; top: 58px; right: 12px; z-index: 2; width: 128px; height: 197px; transform-origin: 62% 2%; pointer-events: none; }
-  .vh .ph-keys > img { width: 100%; height: 100%; }
   .vh .hero-copy { position: relative; left: auto; top: auto; z-index: 1; display: block; }
-  .vh .hero-h1 { max-width: 232px; padding-top: 14px; }
+  .vh .hero-h1 { padding-top: 14px; }
   .vh .hero-copy > .sans { margin-top: 18px; font-size: 19px; line-height: 1.45; max-width: 30em; }
   .vh .hero-copy > .cta-row { flex-wrap: wrap; gap: 10px; margin-top: 22px; }
   .vh .hero-copy > .cta-row > .plate { zoom: .6667; }
@@ -62,25 +66,9 @@
   .vh .signups .faces { zoom: .75; }
   .vh .signups .sans { font-size: 17px; }
 
-  .vh .ph-thread { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; padding: 34px 0 8px; }
-  .vh .ph-you { display: flex; justify-content: flex-end; }
-  .vh .ph-ask, .vh .ask {
+  .vh .ask {
     display: block; max-width: 82%; padding: 11px 18px 12px; box-sizing: border-box; background: #2E6BE6; color: #fff; border-radius: 24px 24px 8px 24px;
     font: 400 17px/1.4 var(--font-funnel-sans), system-ui, sans-serif; text-wrap: pretty;
-  }
-  .vh .ph-vy { display: flex; align-items: flex-end; gap: 10px; }
-  .vh .ph-vy-tile { width: 32px; height: 32px; border-radius: 9px; }
-  .vh .ph-said {
-    font-family: var(--font-hedvig), Georgia, serif; font-size: 23px; line-height: 1.25; letter-spacing: -0.015em; font-variation-settings: 'opsz' 24;
-    -webkit-text-stroke: 0.014em currentColor; color: #141518;
-  }
-  .vh .ph-preview { width: min(240px, 62vw); margin-left: 42px; padding: 12px; box-sizing: border-box; background: #F7F5F0; border: 1.5px solid var(--line); border-radius: 28px; }
-  .vh .ph-pv-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 6px 10px; font: 400 15px/1.3 var(--font-funnel-sans), system-ui, sans-serif; color: var(--ink2); }
-  .vh .ph-pv-title { font-size: 17px; font-weight: 500; color: #141518; }
-  .vh .ph-reel { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; background: #E4E1DA; }
-  .vh .ph-pv-btn {
-    display: flex; align-items: center; justify-content: center; height: 44px; margin-top: 10px; border-radius: 999px; background: #2F5E9E; color: #fff;
-    font: 620 16px/1 var(--font-gsf), system-ui, sans-serif; font-variation-settings: 'ROND' 50;
   }
 
   /* ---------------------------------------------------------------- 2 you talk to it */
@@ -132,7 +120,7 @@
   .vh .vs-library .cta-row { flex-direction: column; gap: 14px; }
   .vh .vs-library .plate { zoom: .8; }
 
-  /* ---------------------------------------------------------------- 5 the dark turn: the connectors on a chain, then the plans stacked */
+  /* ---------------------------------------------------------------- 5 the dark turn: the connectors on two chains, then the plans stacked */
   .vh .vs-apps { padding: 72px 0 0; }
   .vh .band { width: 100%; }
   .vh .band-in, .vh .band-out { height: 170px; }
@@ -146,21 +134,16 @@
   .vh .status { margin-top: 12px; white-space: normal; }
   .vh .apps-head > .status:first-of-type { margin-top: 22px; }
   .vh .apps-chain { display: none; }
-  .vh .ph-chain { position: relative; width: 100%; margin-top: 18px; }
-  .vh .ph-chain-rail {
-    position: relative; display: flex; align-items: flex-start; gap: 4px; padding: 8px var(--pad) 12px; overflow-x: auto; overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity; scrollbar-width: none;
-  }
-  .vh .ph-chain-rail::-webkit-scrollbar { display: none; }
+  /* Live now on the first chain, Coming soon on the second: five charms across the window at most, none cut off */
+  .vh .ph-chain { position: relative; display: flex; flex-direction: column; gap: 4px; width: 100%; margin-top: 18px; }
+  .vh .ph-chain-rail { position: relative; display: flex; align-items: flex-start; justify-content: center; gap: 2px; padding: 8px var(--pad) 10px; }
   .vh .ph-chain-line {
-    position: absolute; left: 0; top: 12px; width: 100%; min-width: 100%; height: 4px; pointer-events: none;
+    position: absolute; left: 0; top: 12px; width: 100%; height: 4px; pointer-events: none;
     background: radial-gradient(circle, #C9CCD3 1.4px, transparent 1.7px) 0 0 / 6px 4px repeat-x;
   }
-  .vh .ph-chain-rail::after { content: ''; flex: none; width: 1px; }
-  .vh .ph-hang { display: flex; flex: none; flex-direction: column; align-items: center; transform-origin: 50% 0; scroll-snap-align: center; }
+  .vh .ph-hang { display: flex; flex: 0 0 min(calc((100% - 8px) / 5), 104px); flex-direction: column; align-items: center; transform-origin: 50% 0; }
   .vh .ph-hang::before { content: ''; width: 2px; height: 18px; background: radial-gradient(circle, #C9CCD3 1px, transparent 1.3px) 0 0 / 2px 4px repeat-y; }
-  .vh .ph-hang > img { margin: -6px -10px 0; max-width: none; }
-  .vh .ph-hang.first-soon { margin-left: 18px; }
+  .vh .ph-hang > img { width: calc(100% + 16px); max-width: none; height: auto; margin: -6px -8px 0; }
 
   .vh .pricing-ground { width: 100%; height: auto; padding: 44px var(--pad) 64px; box-sizing: border-box; }
   .vh .bleed-mist { height: 100%; background: var(--bg) center top / 1440px 1316px repeat, #141518; }
@@ -225,7 +208,7 @@
   .vh .vs-reviews > .cta { margin-top: 22px; }
   .vh .vs-reviews .plate { zoom: .8; }
 
-  /* ---------------------------------------------------------------- 8 questions: the window first, the questions under it as replies */
+  /* ---------------------------------------------------------------- 8 questions: the answer, then the questions as one row you swipe */
   .vh .vs-questions { padding-top: 88px; padding-bottom: 24px; }
   .vh .qa { flex-direction: column; align-items: stretch; width: 100%; }
   .vh .qa-left { display: contents; }
@@ -233,6 +216,16 @@
   .vh .qa-left > p { order: 1; margin-top: 8px; color: #141518; }
   .vh .qa-window { order: 2; width: 100%; margin-top: 22px; padding-bottom: 7px; border-radius: 28px; }
   .vh .qa-chips { order: 3; flex-direction: row; flex-wrap: wrap; gap: 10px 8px; margin-top: 18px; }
+  /* once the questions are buttons (QuestionsChat): the window holds the longest answer, and the row sits right under it,
+     so the questions and the answer share the screen (Caleb, 2026-12-11) */
+  .vh .qa.enhanced .qa-chips {
+    flex-wrap: nowrap; margin: 14px calc(-1 * var(--pad)) 0; padding: 2px var(--pad) 8px; overflow-x: auto; overflow-y: hidden;
+    overscroll-behavior-x: contain; scroll-padding: 0 var(--pad); scroll-snap-type: x proximity; scrollbar-width: none;
+  }
+  .vh .qa.enhanced .qa-chips::-webkit-scrollbar { display: none; }
+  .vh .qa.enhanced .qa-chip { flex: none; scroll-snap-align: start; }
+  .vh .qa.enhanced .qa-chip-face { white-space: nowrap; }
+  .vh .qa.enhanced .qa-clip { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 36px); mask-image: linear-gradient(180deg, transparent 0, #000 36px); }
   .vh .qa-chip-face { height: auto; min-height: 46px; padding: 0 16px; }
   .vh .qa-chip-face .b24 { font-size: 17px; }
   .vh .qa-inline { max-width: none; padding: 10px 16px 14px; }
@@ -277,26 +270,10 @@
   .vh .foot-list .lnk { display: flex; align-items: center; min-height: 48px; font-size: 16px; line-height: 1.25; }
   .vh .the-name { width: 100%; height: auto; margin-top: 36px; }
   .vh .wordmark { width: 100%; height: auto; }
-  .vh .foot-row { flex-direction: column; align-items: flex-start; width: 100%; margin-top: 18px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .vh .foot-row { flex-direction: column; align-items: flex-start; width: 100%; margin-top: 18px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
   .vh .foot-row > .sans { padding: 6px 0 2px; font-size: 15px; }
   .vh .foot-inline { flex-wrap: wrap; gap: 0 24px; }
   .vh .foot-inline .lnk { display: flex; align-items: center; min-height: 48px; font-size: 15px; }
-
-  /* the chat bar */
-  .vh .ph-bar {
-    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; display: flex; align-items: center;
-    gap: 8px; max-width: 616px; height: 60px; margin: 0 auto; padding: 0 6px 0 12px; box-sizing: border-box; border-radius: 999px; cursor: text;
-    background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    box-shadow: 0 0 0 1.5px var(--line), 0 14px 36px rgba(20, 21, 24, .14);
-    transform: translateY(140%); visibility: hidden; transition: transform .6s var(--spring), visibility 0s .6s;
-  }
-  .vh .ph-bar.show { transform: none; visibility: visible; transition: transform .6s var(--spring); }
-  /* Favente's floating recruit button (layout.tsx; the homepage has no #favente-recruit) yields while the bar shows */
-  body:has(.vh .ph-bar.show) > favente-embed { visibility: hidden; opacity: 0; pointer-events: none; }
-  .vh .ph-bar-field { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; }
-  .vh .ph-bar-tile { width: 28px; height: 28px; flex: none; }
-  .vh .ph-bar-text { overflow: hidden; color: #7A808C; font: 400 16px/1.2 var(--font-funnel-sans), system-ui, sans-serif; white-space: nowrap; text-overflow: ellipsis; }
-  .vh .ph-bar .plate { zoom: .6667; }
 
   /* motion (PhoneMotion): rises on a spring, a charm's own move when it lands; nothing under motion-still */
   :root.motion-live .vh .ph-r { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .45s ease-out, transform .9s var(--soft); }
@@ -309,7 +286,7 @@
   :root.motion-live .vh .ph-act > img[data-charm="plane"] { animation: ph-fly .9s var(--spring) 1; }
   :root.motion-live .vh .ph-act > img[data-charm="bubble"] { animation: ph-jelly .9s ease-out 1; }
   :root.motion-live .vh .ph-act > img[data-charm="tile"] { animation: ph-shine 1s ease-in-out 1; }
-  :root.motion-still .vh .ph-bar, :root.motion-still .vh .ph-dots > i { transition: none; }
+  :root.motion-still .vh .ph-dots > i { transition: none; }
 }
 
 @keyframes ph-hop { 30% { translate: 0 -10px; } }
@@ -325,14 +302,11 @@
   .vh { --pad: max(40px, calc((var(--vw, 100vw) - 680px) / 2)); }
   .vh .vs-hero { padding-top: 104px; }
   .vh .s96 { font-size: 72px; }
-  .vh .hero-h1 { max-width: 500px; }
   .vh .hero-copy > .sans { font-size: 20px; }
-  .vh .ph-keys { top: 70px; right: max(28px, calc((var(--vw, 100vw) - 760px) / 2)); width: 180px; height: 277px; }
   .vh .ph-corner { transform: none; }
   .vh .hero-copy > .cta-row > .plate { zoom: .8; }
   .vh .s60 { font-size: 44px; }
   .vh .talk-head .s60, .vh .qa-left > h2, .vh .the-call > h2, .vh .pricing-head > h2 { font-size: 48px; }
-  .vh .ph-preview { width: 280px; }
   .vh .lib-card { height: 400px; }
   .vh .lib-card .card-pic, .vh .lib-card .live-card { width: 706px; height: 400px; }
   .vh .pricing { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
