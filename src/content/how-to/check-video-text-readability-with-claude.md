@@ -64,6 +64,10 @@ No. It is a practical review pass that still needs human checking.
 
 The [official MCP docs](https://www.usevyra.com/docs/mcp) support the inspection and editing operations named above. [Caleb’s headless MCP post](https://www.usevyra.com/blog/vyra-mcp-v2) documents project access without an open browser. Checked November 15, 2026. The example brief and review method are practical suggestions for your own material, not reported product-test results.
 
+## Work on one part of the edit
+
+- [How to make a text label appear when an action happens with Claude](/how-to/time-a-video-label-to-an-action-with-claude)
+
 ## Related
 
 - /how-to/review-ai-video-edit-with-claude

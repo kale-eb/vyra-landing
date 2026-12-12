@@ -64,6 +64,10 @@ Review the coverage first. A short missing shot may matter more than starting th
 
 The [Vyra MCP docs](https://www.usevyra.com/docs/mcp) support the inspection and editing operations described here. [Caleb’s MCP v2 post](https://www.usevyra.com/blog/vyra-mcp-v2) supports the headless project workflow. Checked November 14, 2026. The example brief is a suggested workflow, not a measured test result.
 
+## Work on one part of the edit
+
+- [How to check a video against a required shot list with Claude](/how-to/check-required-shots-with-claude)
+
 ## Related
 
 - /how-to/find-b-roll-in-your-footage-with-claude

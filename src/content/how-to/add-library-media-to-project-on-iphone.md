@@ -47,6 +47,11 @@ Use the original when you need control over the shot and audio. An export may al
 
 Checked November 19, 2026. Vyra’s in-app help sections “Library on iPhone” support the controls and behavior described here. The [App Store listing and version history](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) identify the native app and its editing and export features. The example brief is a suggestion for your material. The related creator reel illustrates an existing edit.
 
+## Work on one part of the edit
+
+- [How to find camera-roll clips by describing them on iPhone](/how-to/find-camera-roll-clips-by-description-on-iphone)
+- [How to organize video clips with tags in Vyra on iPhone](/how-to/organize-library-clips-with-tags-on-iphone)
+
 ## Related
 
 - /ai-video-editor-app

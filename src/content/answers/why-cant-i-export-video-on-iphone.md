@@ -1,7 +1,7 @@
 ---
 title: "Why can't I export my video on iPhone?"
 description: "Separate an unfinished export from a video that finished but did not save to Photos. Check the project, available storage and any permission request."
-updated: '2026-11-26'
+updated: '2026-12-12'
 category: answers
 platform: iphone
 support: true
@@ -43,6 +43,9 @@ Saving and posting are separate actions. For the ordinary steps, see [saving a V
 
 ## FAQ
 
+**What if export reports too many motion graphics?**
+The current iPhone help limits native export preparation to 32 motion graphics. Use Export on our servers or ask chat to export while preserving the edit. Lowering resolution does not reduce the count.
+
 **Is there a server option if an iPhone export fails?**
 Vyra’s current Exporting on iPhone help says a failed iPhone export can offer Export on our servers or Try iPhone again. Use the option actually shown for your project, then check the completed result before saving or sharing it.
 
@@ -63,7 +66,12 @@ Include your iPhone model, iOS and Vyra versions, approximate time, visible erro
 
 ## Sources
 
-The [App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes saving and sharing finished videos. [Vyra support](/app-support) lists the details useful when requesting help. Checked November 26, 2026. The current in-app Exporting on iPhone help documents the failed-export options.
+The [App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes saving and sharing finished videos. [Vyra support](/app-support) lists the details useful when requesting help. Checked December 12, 2026. The current in-app Exporting on iPhone help documents the failed-export options.
+
+## Work on one part of the edit
+
+- [Why does my iPhone export say there are too many motion graphics?](/answers/iphone-export-too-many-motion-graphics)
+- [Can I export an iPhone video with motion graphics longer than three hours?](/answers/iphone-export-motion-graphics-over-three-hours)
 
 ## Related
 

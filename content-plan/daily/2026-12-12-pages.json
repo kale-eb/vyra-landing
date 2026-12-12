@@ -1,0 +1,282 @@
+[
+  {
+    "url": "/answers/iphone-export-too-many-motion-graphics",
+    "file": "src/content/answers/iphone-export-too-many-motion-graphics.md",
+    "parent": "/answers/why-cant-i-export-video-on-iphone",
+    "platform": "iphone",
+    "support": true,
+    "questions": [
+      "Will switching to 720p fix the 32-graphic limit?",
+      "Do I need to remove captions from my edit?"
+    ],
+    "job": "Why does my iPhone export say there are too many motion graphics?",
+    "evidence": "native",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/answers/iphone-export-motion-graphics-over-three-hours",
+    "file": "src/content/answers/iphone-export-motion-graphics-over-three-hours.md",
+    "parent": "/answers/why-cant-i-export-video-on-iphone",
+    "platform": "iphone",
+    "support": true,
+    "questions": [
+      "Does this mean every long video must be cut into parts?",
+      "Is this the same as the 32-motion-graphic warning?"
+    ],
+    "job": "Can I export an iPhone video with motion graphics longer than three hours?",
+    "evidence": "native",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/answers/why-is-4k-export-unavailable-on-iphone",
+    "file": "src/content/answers/why-is-4k-export-unavailable-on-iphone.md",
+    "parent": "/answers/why-does-my-exported-video-look-blurry",
+    "platform": "iphone",
+    "support": true,
+    "questions": [
+      "Does a paid plan automatically make every project 4K?",
+      "What can a free iPhone account export?"
+    ],
+    "job": "Why is 4K export unavailable for my iPhone video?",
+    "evidence": "native",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/answers/change-export-frame-rate-on-iphone",
+    "file": "src/content/answers/change-export-frame-rate-on-iphone.md",
+    "parent": "/how-to/make-vertical-and-landscape-video-versions-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Is there a separate FPS setting in Export?",
+      "Will changing FPS move every caption?"
+    ],
+    "job": "How do I change a Vyra video’s export frame rate on iPhone?",
+    "evidence": "native",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/answers/does-vyra-export-originals-or-proxies",
+    "file": "src/content/answers/does-vyra-export-originals-or-proxies.md",
+    "parent": "/answers/why-does-my-exported-video-look-blurry",
+    "platform": "iphone",
+    "support": true,
+    "questions": [
+      "Should I switch proxies off to get the original in an export?",
+      "Why might the exported file still look soft?"
+    ],
+    "job": "Does Vyra export original footage or editing proxies?",
+    "evidence": "native",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/answers/keep-vyra-open-during-iphone-export",
+    "file": "src/content/answers/keep-vyra-open-during-iphone-export.md",
+    "parent": "/answers/can-vyra-edit-in-background-on-iphone",
+    "platform": "iphone",
+    "support": true,
+    "questions": [
+      "Does background AI editing mean every phone export runs in the background?",
+      "Can I switch routes by closing the app?"
+    ],
+    "job": "Do I need to keep Vyra open while exporting on iPhone?",
+    "evidence": "native",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/add-echo-to-video-audio-on-iphone",
+    "file": "src/content/how-to/add-echo-to-video-audio-on-iphone.md",
+    "parent": "/how-to/record-clean-audio",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Can Echo remove room echo?",
+      "Should I apply this to every audio track?"
+    ],
+    "job": "How to add an echo to a video sound on iPhone",
+    "evidence": "audio",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/even-out-speech-volume-on-iphone",
+    "file": "src/content/how-to/even-out-speech-volume-on-iphone.md",
+    "parent": "/how-to/record-clean-audio",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Does Compressor automatically repair distorted speech?",
+      "Should I apply this to every audio track?"
+    ],
+    "job": "How to reduce uneven speech volume in an iPhone edit",
+    "evidence": "audio",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/adjust-voice-tone-with-eq-on-iphone",
+    "file": "src/content/how-to/adjust-voice-tone-with-eq-on-iphone.md",
+    "parent": "/how-to/record-clean-audio",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Can EQ isolate my voice from every background sound?",
+      "Should I apply this to every audio track?"
+    ],
+    "job": "How to adjust a recorded voice with EQ on iPhone",
+    "evidence": "audio",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/reduce-high-frequency-hiss-in-video-on-iphone",
+    "file": "src/content/how-to/reduce-high-frequency-hiss-in-video-on-iphone.md",
+    "parent": "/how-to/record-clean-audio",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Does a high cut guarantee a noise-free recording?",
+      "Should I apply this to every audio track?"
+    ],
+    "job": "How to reduce distracting high-frequency hiss in an iPhone video",
+    "evidence": "audio",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/find-timeline-gaps-with-claude",
+    "file": "src/content/how-to/find-timeline-gaps-with-claude.md",
+    "parent": "/how-to/review-ai-video-edit-with-claude",
+    "platform": "mcp",
+    "support": false,
+    "questions": [
+      "Does continuous timeline coverage prove there are no black frames?",
+      "Can another visual track fill a suspected gap?"
+    ],
+    "job": "How to find gaps in a video timeline with Claude",
+    "evidence": "mcp",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/check-required-shots-with-claude",
+    "file": "src/content/how-to/check-required-shots-with-claude.md",
+    "parent": "/how-to/make-shot-list-from-footage-with-claude",
+    "platform": "mcp",
+    "support": false,
+    "questions": [
+      "Will the agent know which shots my client requires?",
+      "Is every unused upload a missing shot?"
+    ],
+    "job": "How to check a video against a required shot list with Claude",
+    "evidence": "mcp",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/restore-an-edit-version-with-claude",
+    "file": "src/content/how-to/restore-an-edit-version-with-claude.md",
+    "parent": "/how-to/review-ai-video-edit-with-claude",
+    "platform": "mcp",
+    "support": false,
+    "questions": [
+      "Can Claude restore a version that was never saved?",
+      "Will restoring yesterday’s edit preserve captions added today?"
+    ],
+    "job": "How to return to an earlier video edit with Claude",
+    "evidence": "mcp",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/make-landscape-variation-with-claude",
+    "file": "src/content/how-to/make-landscape-variation-with-claude.md",
+    "parent": "/how-to/make-vertical-and-landscape-video-versions-on-iphone",
+    "platform": "mcp",
+    "support": false,
+    "questions": [
+      "Will a canvas resize automatically compose every shot correctly?",
+      "Can I review the vertical original after making the landscape version?"
+    ],
+    "job": "How to make a landscape version of a vertical edit with Claude",
+    "evidence": "mcp",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/check-source-trims-with-claude",
+    "file": "src/content/how-to/check-source-trims-with-claude.md",
+    "parent": "/how-to/review-ai-video-edit-with-claude",
+    "platform": "mcp",
+    "support": false,
+    "questions": [
+      "Is slipping a clip the same as moving it later?",
+      "What should I check after changing a source selection?"
+    ],
+    "job": "How to check whether a video cut uses the right source moment with Claude",
+    "evidence": "mcp",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/check-export-job-status-with-claude",
+    "file": "src/content/how-to/check-export-job-status-with-claude.md",
+    "parent": "/mcp",
+    "platform": "mcp",
+    "support": false,
+    "questions": [
+      "Should I send another export request if I do not yet have a file?",
+      "Does a completed job remove the need to watch the file?"
+    ],
+    "job": "How to check whether a Claude video export actually finished",
+    "evidence": "mcp",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/separate-speaker-captions-with-claude",
+    "file": "src/content/how-to/separate-speaker-captions-with-claude.md",
+    "parent": "/features/ai-captions",
+    "platform": "mcp",
+    "support": false,
+    "questions": [
+      "Does split by speaker identify everyone by their real name?",
+      "What happens when two people speak at once?"
+    ],
+    "job": "How to separate captions by speaker with Claude",
+    "evidence": "mcp",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/time-a-video-label-to-an-action-with-claude",
+    "file": "src/content/how-to/time-a-video-label-to-an-action-with-claude.md",
+    "parent": "/how-to/check-video-text-readability-with-claude",
+    "platform": "mcp",
+    "support": false,
+    "questions": [
+      "Should the label stay on screen for the whole source clip?",
+      "How can I check the label’s first and last frame?"
+    ],
+    "job": "How to make a text label appear when an action happens with Claude",
+    "evidence": "mcp",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/find-camera-roll-clips-by-description-on-iphone",
+    "file": "src/content/how-to/find-camera-roll-clips-by-description-on-iphone.md",
+    "parent": "/how-to/add-library-media-to-project-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Does allowing camera-roll search upload every clip?",
+      "Will a description always find the exact recording?"
+    ],
+    "job": "How to find camera-roll clips by describing them on iPhone",
+    "evidence": "release",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  },
+  {
+    "url": "/how-to/organize-library-clips-with-tags-on-iphone",
+    "file": "src/content/how-to/organize-library-clips-with-tags-on-iphone.md",
+    "parent": "/how-to/add-library-media-to-project-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Should I use a different tag for every project?",
+      "Does sorting mean deleting clips that do not fit?"
+    ],
+    "job": "How to organize video clips with tags in Vyra on iPhone",
+    "evidence": "release",
+    "demand": "Hypothesis supported by a verified capability and a distinct editing decision; no search volume or completed product test claimed."
+  }
+]
