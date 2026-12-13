@@ -1,3 +1,4 @@
+import SitePlate from "@/components/SitePlate";
 import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -190,12 +191,7 @@ export default function AboutPage() {
         </section>
 
         <div className="mt-12 text-center">
-          <a
-            href="https://app.usevyra.com/signup"
-            className="inline-block rounded-full bg-[var(--foreground)] px-6 py-3 text-[14px] font-semibold text-white"
-          >
-            Try it on your footage
-          </a>
+          <SitePlate label="Try it on your footage" size="long" placement="footer" />
         </div>
       </SitePage>
     </>

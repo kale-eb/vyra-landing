@@ -2,8 +2,7 @@ import SitePage from "@/components/SitePage";
 import Link from "next/link";
 import Markdown from "./Markdown";
 import DirectoryNav from "./DirectoryNav";
-import IosAppButton from "@/components/IosAppButton";
-import WebSignupButton from "@/components/WebSignupButton";
+import SitePlate from "@/components/SitePlate";
 import ReelStrip from "./ReelStrip";
 import NewsletterCards from "./NewsletterCards";
 import MobileFaq from "./MobileFaq";
@@ -207,8 +206,18 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
       {jsonLd.map((obj, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
       ))}
-      <SitePage sourcePage={entry.url} className="entry"
-        trail={<DirectoryNav crumbs={crumbs} sourcePage={entry.url} iphone={isIphonePage} support={isSupportPage} cta={isApiPage ? { href: "/docs/api", label: "Read API docs" } : undefined} />}
+      <SitePage
+        sourcePage={entry.url}
+        className="entry"
+        trail={
+          <DirectoryNav
+            crumbs={crumbs}
+            sourcePage={entry.url}
+            iphone={isIphonePage}
+            support={isSupportPage}
+            cta={isApiPage ? { href: "/docs/api", label: "Read API docs" } : undefined}
+          />
+        }
       >
         <article>
           <header className="mb-10">
@@ -231,7 +240,11 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
               </p>
             ) : (
               <div className="mt-5">
-                {isIphonePage ? <IosAppButton sourcePage={entry.url} placement="header" /> : <WebSignupButton sourcePage={entry.url} placement="header" />}
+                {isIphonePage ? (
+                  <SitePlate label="Download Vyra on iOS" size="pearl" action={{ kind: "ios" }} />
+                ) : (
+                  <SitePlate label="Start editing on web" />
+                )}
                 <p className="mt-2 text-[13px] text-[var(--foreground-muted)]">
                   {isIphonePage ? "100 free credits for new accounts. Free exports are 720p with a watermark." : "Three-day web trial, then a paid plan. Bring your own footage."}
                 </p>
@@ -375,13 +388,13 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
           </p>
           {isIphonePage ? (
             <>
-              <IosAppButton sourcePage={entry.url} placement="footer" />
+              <SitePlate label="Download Vyra on iOS" size="pearl" action={{ kind: "ios" }} placement="footer" />
               <p className="mt-4 text-[13px] text-[var(--foreground-muted)]">
                 Editing on a computer? <Link href="/ai-video-editor-online" className="underline underline-offset-2">Try the web editor</Link> with a 3-day free trial.
               </p>
             </>
           ) : (
-            <WebSignupButton sourcePage={entry.url} placement="footer">Start editing with Vyra</WebSignupButton>
+            <SitePlate label="Start editing with Vyra" size="long" placement="footer" />
           )}
         </div>}
       </SitePage>

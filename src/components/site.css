@@ -80,3 +80,31 @@
 .missing > main { align-items: center; }
 .web-page > main { width: 100%; padding: 0; }
 .web-page .site-trail { justify-content: center; margin-bottom: 0; }
+
+/* Outside the board, keep the same type axes and the original pressed face. */
+.site-page main .plate {
+  display: inline-flex;
+  vertical-align: middle;
+  max-width: 100%;
+  zoom: .7;
+  text-decoration: none;
+}
+.site-page main .plate-face, .site-page main .plate-label { max-width: 100%; }
+.site-page main .plate .plate-pic { object-fit: fill; }
+.site-page main .plate .gap-h { display: block; width: var(--g); }
+.site-page main .plate .gsf, .site-page main button:not(:has(h3)) {
+  font-family: var(--font-gsf), system-ui, sans-serif;
+  font-weight: 620;
+  letter-spacing: -.005em;
+  font-variation-settings: "ROND" 50;
+}
+.site-page main .plate .gsf { white-space: nowrap; line-height: 1.5; }
+.site-page main .plate .g26 { font-size: 25px; }
+.site-page main .plate .g20 { font-size: 20px; }
+@media (max-width: 639.98px) {
+  .site-page main .plate { zoom: .64; }
+}
+@media (max-width: 359.98px) {
+  .site-page main .plate .g26 { font-size: 23px; }
+  .site-page main .plate-label.has-icon { padding-inline: 14px; }
+}

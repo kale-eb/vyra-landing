@@ -1,3 +1,4 @@
+import SitePlate from "@/components/SitePlate";
 import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
@@ -86,19 +87,9 @@ export default async function CodePage({ params }: Props) {
               {code ? `${code} has ended or was mistyped.` : "That link doesn't hold a Vyra code."} You can still try Vyra
               without one.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={appStoreUrl()}
-                className="inline-flex h-[52px] items-center justify-center rounded-full bg-[var(--foreground)] px-7 text-[15px] font-semibold text-white"
-              >
-                Get the iPhone app
-              </a>
-              <a
-                href={WEB_SIGNUP_URL}
-                className="inline-flex h-[52px] items-center justify-center rounded-full border border-black/15 bg-white px-7 text-[15px] font-semibold text-[var(--foreground)]"
-              >
-                Use Vyra on the web
-              </a>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <SitePlate label="Get the iPhone app" action={{ kind: "link", href: appStoreUrl() }} />
+              <SitePlate label="Use Vyra on the web" size="pearl" action={{ kind: "link", href: WEB_SIGNUP_URL }} />
             </div>
           </>
         )}
