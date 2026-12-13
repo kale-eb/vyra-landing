@@ -6,10 +6,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
   return (
     <details name="home-faq" className="group rounded-2xl border border-[var(--surface-border)] bg-white transition-colors duration-200 hover:border-[var(--surface-border-hover)]">
       <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-6 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 sm:px-7 [&::-webkit-details-marker]:hidden">
-        <h3
-          className="text-[16px] font-bold text-[var(--foreground)]"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
+        <h3 className="text-[16px] font-bold text-[var(--foreground)]">
           {question}
         </h3>
         <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center text-[var(--foreground-subtle)] transition-transform duration-200 group-open:rotate-45">
@@ -36,10 +33,7 @@ export default function FAQ() {
             blur={8}
             className="lg:col-span-4"
           >
-            <h2
-              className="text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-            >
+            <h2 className="text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
               Frequently asked questions
             </h2>
           </Reveal>

@@ -101,7 +101,6 @@ export default function Testimonials({ showMobileDownload = true }: { showMobile
           <h2
             id="testimonials-title"
             className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
           >
             What creators say about Vyra
           </h2>

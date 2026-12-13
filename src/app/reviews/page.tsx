@@ -65,10 +65,7 @@ export default function ReviewsPage() {
       <DirectoryNav crumbs={[{ label: "Reviews", href: "/reviews" }]} />
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
         <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">Reviews</p>
-        <h1
-          className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
+        <h1 className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           What creators say about Vyra
         </h1>
         <p className="mb-10 text-[17px] leading-relaxed text-[var(--foreground-muted)]">{DESCRIPTION}</p>

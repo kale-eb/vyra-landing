@@ -66,10 +66,7 @@ export default function PricingPage() {
       ))}
       <DirectoryNav crumbs={[{ label: "Pricing", href: "/pricing" }]} />
       <main className="mx-auto max-w-5xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
+        <h1 className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           Pricing
         </h1>
         <p className="mb-12 max-w-2xl text-[17px] leading-relaxed text-[var(--foreground-muted)]">

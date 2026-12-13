@@ -33,10 +33,7 @@ export default function AuthorPage() {
       <DirectoryNav crumbs={[{ label: "Author", href: "/author/sulan" }]} />
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
         <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">Author</p>
-        <h1
-          className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
+        <h1 className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           Sulan Zhang
         </h1>
         <p className="text-[17px] leading-relaxed text-[var(--foreground-muted)]">{DESCRIPTION}</p>

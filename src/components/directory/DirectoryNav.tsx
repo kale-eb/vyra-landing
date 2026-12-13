@@ -9,7 +9,7 @@ export default function DirectoryNav({ crumbs, support = false, cta, iphone = fa
   return (
     <nav aria-label="Page navigation" className="fixed top-0 right-0 left-0 z-50 border-b border-[var(--surface-border)] bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] backdrop-blur-2xl backdrop-saturate-150">
       <div className="mx-auto flex h-[72px] max-w-6xl items-center gap-3 px-4 sm:px-6">
-        <Link href="/" className="shrink-0 text-[22px] font-extrabold tracking-tight text-[var(--foreground)]" style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}>
+        <Link href="/" className="shrink-0 text-[22px] font-extrabold tracking-tight text-[var(--foreground)]">
           Vyra
         </Link>
         <div className="flex min-w-0 flex-1 items-center gap-3 overflow-x-auto whitespace-nowrap" aria-label="Breadcrumbs">

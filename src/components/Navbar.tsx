@@ -59,7 +59,6 @@ export default function Navbar() {
           >
             <span
               className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)] transition-colors duration-200"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
             >
               Vyra
             </span>
@@ -159,7 +158,6 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: i * 0.08 }}
                     className="text-3xl font-bold tracking-tight text-[var(--foreground)] transition-colors hover:text-[var(--brand-blue)]"
-                    style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
                   >
                     {link.label}
                   </motion.a>
@@ -174,7 +172,6 @@ export default function Navbar() {
                       href={link.href}
                       onClick={() => setMobileOpen(false)}
                       className="text-3xl font-bold tracking-tight text-[var(--foreground)] transition-colors hover:text-[var(--brand-blue)]"
-                      style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
                     >
                       {link.label}
                     </Link>

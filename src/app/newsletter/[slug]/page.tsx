@@ -76,7 +76,7 @@ export default async function NewsletterPost({ params }: Params) {
             <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">
               Viral by Vyra · Issue {p.issue}
             </p>
-            <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl" style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}>
+            <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
               {p.title}
             </h1>
             <p className="text-[17px] leading-relaxed text-[var(--foreground-muted)]">{p.subtitle}</p>

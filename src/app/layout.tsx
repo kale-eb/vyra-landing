@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { HOME_FONTS } from "@/components/home/home-fonts";
 import { Analytics } from "@vercel/analytics/next";
 import { Suspense } from "react";
 import { PostHogInit } from "./posthog";
@@ -8,20 +8,6 @@ import MetaPixel from "@/components/MetaPixel";
 import UtmCarry from "@/components/UtmCarry";
 import { SHARE_IMAGE, SHARE_IMAGE_TWITTER } from "@/lib/share-image";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.usevyra.com"),
@@ -93,14 +79,6 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
-        {/* Cabinet Grotesk is self-hosted; @font-face lives in globals.css */}
-        <link
-          rel="preload"
-          as="font"
-          type="font/woff2"
-          href="/fonts/CabinetGrotesk-Variable.woff2"
-          crossOrigin="anonymous"
-        />
         {/* Organization + WebSite JSON-LD */}
         <script
           type="application/ld+json"
@@ -222,7 +200,7 @@ export default function RootLayout({
           data-font="inherit"
         />
       </head>
-      <body className={`${inter.variable} ${instrumentSerif.variable} antialiased`}>
+      <body className={`${HOME_FONTS} antialiased`}>
         {children}
         <Analytics />
         <PostHogInit />

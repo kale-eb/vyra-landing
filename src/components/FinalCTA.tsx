@@ -20,7 +20,6 @@ export default function FinalCTA({ showMobileDownload = true }: { showMobileDown
         <Reveal y={24} duration={0.7} className="mb-6">
           <span
             className="block text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-[var(--foreground)]"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
           >
             Your next video is
           </span>

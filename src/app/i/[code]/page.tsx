@@ -13,8 +13,6 @@ export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ code: string }> };
 
-const display = { fontFamily: "'Cabinet Grotesk', sans-serif" };
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const link = await resolveCodeLink((await params).code);
   const title = link ? `${codeOffer(link).headline} | Vyra` : "Vyra code";
@@ -57,7 +55,7 @@ export default async function CodePage({ params }: Props) {
     <>
       <nav className="fixed top-0 right-0 left-0 z-50 border-b border-[var(--surface-border)] bg-white/80 backdrop-blur-2xl backdrop-saturate-150">
         <div className="mx-auto flex h-[64px] max-w-6xl items-center px-6">
-          <Link href="/" className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]" style={display}>
+          <Link href="/" className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]">
             Vyra
           </Link>
         </div>
@@ -66,7 +64,7 @@ export default async function CodePage({ params }: Props) {
       <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center px-5 pt-24 pb-16">
         {link && offer ? (
           <>
-            <h1 className="text-[34px] leading-[1.08] font-bold tracking-tight text-[var(--foreground)] sm:text-5xl" style={display}>
+            <h1 className="text-[34px] leading-[1.08] font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
               {offer.headline}
             </h1>
             <p className="mt-4 text-[16px] leading-[1.6] text-[var(--foreground-muted)]">{offer.detail}</p>
@@ -88,7 +86,7 @@ export default async function CodePage({ params }: Props) {
           </>
         ) : (
           <>
-            <h1 className="text-[34px] leading-[1.08] font-bold tracking-tight text-[var(--foreground)] sm:text-5xl" style={display}>
+            <h1 className="text-[34px] leading-[1.08] font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
               This code isn&apos;t active
             </h1>
             <p className="mt-4 text-[16px] leading-[1.6] text-[var(--foreground-muted)]">

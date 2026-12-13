@@ -103,10 +103,7 @@ export default function AboutPage() {
       <DirectoryNav crumbs={[{ label: "About", href: "/about" }]} />
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
         <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">About</p>
-        <h1
-          className="mb-6 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
+        <h1 className="mb-6 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           We built Vyra because we were tired of editing at 3 a.m.
         </h1>
         <p className="text-[17px] leading-relaxed text-[var(--foreground-muted)]">{DESCRIPTION}</p>

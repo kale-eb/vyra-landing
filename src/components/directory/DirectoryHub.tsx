@@ -51,10 +51,7 @@ export default function DirectoryHub({ section, entries }: { section: SectionKey
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <DirectoryNav crumbs={[{ label: meta.label, href: `/${section}` }]} />
       <main className="mx-auto max-w-5xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
+        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           {meta.title}
         </h1>
         <p className="mb-4 max-w-2xl text-[16px] leading-relaxed text-[var(--foreground-muted)]">{meta.description}</p>

@@ -20,7 +20,6 @@ export default function DeleteAccountPage() {
           <Link
             href="/"
             className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
           >
             Vyra
           </Link>
@@ -28,10 +27,7 @@ export default function DeleteAccountPage() {
       </nav>
 
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
+        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           Delete your Vyra account
         </h1>
         <p className="mb-12 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">

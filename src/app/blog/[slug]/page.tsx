@@ -171,10 +171,7 @@ function EditorArticle({ post }: { post: Extract<BlogPost, { source: "editor" }>
           <span className="mx-1.5 text-[var(--foreground-subtle)]">·</span>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
         </p>
-        <h1
-          className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
+        <h1 className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           {post.title}
         </h1>
         <p className="text-[17px] leading-relaxed text-[var(--foreground-muted)]">{post.description}</p>
@@ -203,10 +200,7 @@ function StructuredArticle({ post: { post } }: { post: Extract<BlogPost, { sourc
         <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">
           {post.kicker}
         </p>
-        <h1
-          className="mb-6 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
+        <h1 className="mb-6 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           {post.title}
         </h1>
         <div className="space-y-4 text-[16px] leading-relaxed text-[var(--foreground-muted)]">
@@ -450,7 +444,6 @@ function SectionRenderer({ section }: { section: Section }) {
               </div>
               <div
                 className="text-[20px] font-extrabold tracking-tight"
-                style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
               >
                 {section.target}
               </div>
@@ -505,7 +498,6 @@ function SectionRenderer({ section }: { section: Section }) {
                     ? "text-[var(--foreground)]"
                     : "text-[var(--foreground)]"
                 }`}
-                style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
               >
                 {col.price}
                 <span className="text-[14px] font-medium text-[var(--foreground-subtle)]">

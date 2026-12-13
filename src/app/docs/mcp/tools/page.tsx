@@ -23,7 +23,6 @@ export default function McpToolsPage() {
           <Link
             href="/"
             className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
           >
             Vyra
           </Link>
@@ -45,10 +44,7 @@ export default function McpToolsPage() {
       </nav>
 
       <main className="mx-auto max-w-4xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
+        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           MCP Tools
         </h1>
         <div className="mb-12 space-y-3 text-[15px] leading-relaxed text-[var(--foreground-muted)]">

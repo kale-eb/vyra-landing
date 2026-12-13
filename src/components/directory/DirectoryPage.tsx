@@ -212,10 +212,7 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
         <article>
           <header className="mb-10">
             <Meta entry={entry} />
-            <h1
-              className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-            >
+            <h1 className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
               {entry.title}
             </h1>
             <div data-opening-answer><Markdown source={intro} /></div>

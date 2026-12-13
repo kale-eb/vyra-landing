@@ -16,10 +16,7 @@ export default function Pricing() {
     <section id="pricing" className="relative scroll-mt-20 px-6 py-20 md:py-28">
       <div className="relative mx-auto max-w-6xl">
         <Reveal y={24} blur={8} className="mb-12 text-center">
-          <h2
-            className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-          >
+          <h2 className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
             Simple <span className="serif-italic font-normal">pricing</span>
           </h2>
           <p className="mx-auto max-w-lg text-[16px] leading-relaxed text-[var(--foreground-muted)] md:text-[17px]">

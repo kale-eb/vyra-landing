@@ -73,10 +73,7 @@ export default function MadeWithVyra({
           blur={8}
           className="mb-12 text-center md:mb-16"
         >
-          <h2
-            className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-          >
+          <h2 className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
             Made with Vyra
           </h2>
           <p className="mx-auto max-w-md text-[16px] leading-relaxed text-[var(--foreground-muted)] md:text-[17px]">

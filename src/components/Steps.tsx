@@ -226,13 +226,11 @@ export default function Steps() {
               <div className="relative flex items-baseline gap-2.5 pb-3 md:pb-4">
                 <span
                   className="text-4xl font-medium tracking-tight text-[var(--foreground)]/[0.16] sm:text-5xl md:text-6xl"
-                  style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
                 >
                   {step.num}
                 </span>
                 <span
                   className="text-4xl font-medium tracking-tight text-[var(--foreground)] sm:text-5xl md:text-6xl"
-                  style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
                 >
                   {step.title}
                 </span>
@@ -243,7 +241,6 @@ export default function Steps() {
               <div className="relative pt-4 md:pt-5">
                 <p
                   className="text-[18px] font-semibold text-[var(--foreground)] md:text-[19px]"
-                  style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
                 >
                   {step.captionTitle}
                 </p>

@@ -18,7 +18,6 @@ export default function TermsPage() {
           <Link
             href="/"
             className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
           >
             Vyra
           </Link>
@@ -26,10 +25,7 @@ export default function TermsPage() {
       </nav>
 
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-2 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
+        <h1 className="mb-2 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           Terms of Service
         </h1>
         <p className="mb-12 text-[15px] text-[var(--foreground-subtle)]">

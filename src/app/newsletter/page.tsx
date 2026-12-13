@@ -33,7 +33,7 @@ export default function NewsletterIndex() {
       <DirectoryNav crumbs={[{ label: "Newsletter archive", href: "/newsletter" }]} />
       <main className="mx-auto max-w-5xl px-6 pt-32 pb-24">
         <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">Viral by Vyra</p>
-        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl" style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}>
+        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           {TITLE}
         </h1>
         <p className="mb-4 max-w-2xl text-[16px] leading-relaxed text-[var(--foreground-muted)]">{DESCRIPTION}</p>

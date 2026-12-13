@@ -51,7 +51,7 @@ export default function GlossaryPage() {
       ))}
       <DirectoryNav crumbs={[{ label: "Glossary", href: "/glossary" }]} />
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl" style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}>
+        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           {meta.title}
         </h1>
         <p className="mb-6 text-[16px] leading-relaxed text-[var(--foreground-muted)]">{meta.description}</p>

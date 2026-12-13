@@ -11,7 +11,6 @@ export default function Footer() {
             <Link
               href="/"
               className="mb-5 inline-block text-[22px] font-extrabold tracking-tight text-[var(--foreground)]"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
             >
               Vyra
             </Link>
@@ -78,10 +77,7 @@ export default function Footer() {
 
           {/* Link columns */}
           <div className="lg:col-span-2">
-            <h4
-              className="mb-4 text-[13px] font-bold uppercase tracking-wider text-[var(--foreground)]"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-            >
+            <h4 className="mb-4 text-[13px] font-bold uppercase tracking-wider text-[var(--foreground)]">
               Product
             </h4>
             <ul className="flex flex-col gap-3">
@@ -99,10 +95,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h4
-              className="mb-4 text-[13px] font-bold uppercase tracking-wider text-[var(--foreground)]"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-            >
+            <h4 className="mb-4 text-[13px] font-bold uppercase tracking-wider text-[var(--foreground)]">
               Resources
             </h4>
             <ul className="flex flex-col gap-3">
@@ -120,10 +113,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h4
-              className="mb-4 text-[13px] font-bold uppercase tracking-wider text-[var(--foreground)]"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-            >
+            <h4 className="mb-4 text-[13px] font-bold uppercase tracking-wider text-[var(--foreground)]">
               Directory
             </h4>
             <ul className="flex flex-col gap-3">
@@ -141,10 +131,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h4
-              className="mb-4 text-[13px] font-bold uppercase tracking-wider text-[var(--foreground)]"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-            >
+            <h4 className="mb-4 text-[13px] font-bold uppercase tracking-wider text-[var(--foreground)]">
               Video ideas
             </h4>
             <ul className="flex flex-col gap-3">
@@ -162,10 +149,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h4
-              className="mb-4 text-[13px] font-bold uppercase tracking-wider text-[var(--foreground)]"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-            >
+            <h4 className="mb-4 text-[13px] font-bold uppercase tracking-wider text-[var(--foreground)]">
               Account
             </h4>
             <ul className="flex flex-col gap-3">

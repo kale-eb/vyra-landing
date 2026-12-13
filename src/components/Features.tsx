@@ -410,10 +410,7 @@ export default function Features() {
           blur={8}
           className="mb-12 text-center md:mb-0"
         >
-          <h2
-            className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-          >
+          <h2 className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
             What your AI <span className="serif-italic font-normal">can do</span>
           </h2>
           <p className="mx-auto max-w-lg text-[16px] leading-relaxed text-[var(--foreground-muted)] md:text-[17px]">
@@ -435,7 +432,6 @@ export default function Features() {
                         ? "text-[var(--foreground)]"
                         : "text-[var(--foreground)]/[0.22]"
                     }`}
-                    style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
                   >
                     <span className="mr-3 text-[14px] font-medium tabular-nums align-middle opacity-40">0{i + 1}</span>
                     {f.title}
@@ -489,10 +485,7 @@ export default function Features() {
         <div className="flex flex-col gap-12 md:hidden">
           {FEATURES.map((feature) => (
             <div key={feature.id}>
-              <h3
-                className="text-2xl font-bold tracking-tight text-[var(--foreground)]"
-                style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-              >
+              <h3 className="text-2xl font-bold tracking-tight text-[var(--foreground)]">
                 {feature.title}
               </h3>
               <p className="mt-2 text-[15px] leading-relaxed text-[var(--foreground-muted)]">

@@ -80,7 +80,6 @@ export default function ApiDocsPage() {
           <Link
             href="/"
             className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
           >
             Vyra
           </Link>
@@ -95,10 +94,7 @@ export default function ApiDocsPage() {
       </nav>
 
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
+        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           Vyra API
         </h1>
         <p className="mb-4 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
