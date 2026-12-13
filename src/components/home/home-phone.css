@@ -204,6 +204,10 @@
   }
   .vh .ph-hang > img { position: relative; height: auto; }
 
+  /* no pricing in the phone layout (Sulan, 2026-12-12: "can we lowk hide pricing on mobile?"): the dark turn ends after the
+     two chains, and the phone's menu has no Pricing (NavPill.tsx). The plans stay in the markup for the desktop layout and
+     for search; the rules below are kept for when mobile pricing comes. */
+  .vh .pricing-ground { display: none; }
   .vh .pricing-ground { width: 100%; height: auto; padding: 56px var(--pad) 48px; box-sizing: border-box; }
   .vh .bleed-mist { height: 100%; background: var(--bg) center / 1440px 1316px no-repeat, #141518; }
   .vh .plans-on-mist, .vh .pricing { width: 100%; }
