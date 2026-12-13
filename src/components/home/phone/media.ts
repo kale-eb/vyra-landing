@@ -12,7 +12,7 @@ export const PHONE_MEDIA = {
  * board's chain (apps/candy/<name>-00.webp), centred on the point the board's rig hangs it from (motion/data.ts hang).
  * w, h: the picture; eye: how far down it the eyelet's top is (Gmail's and Dropbox's sit low, between their shapes).
  * The Photos app's charm leads the live chain (Sulan, 2026-12-12: "OMG we should make a PHOTO LIBRARY CHARM!!"): cut the same
- * way from its own render at the nine's scale (design-experiments/2026-12-mobile/final2, tools/chain10_cut.py).
+ * way from its own render at the nine's scale (the lab's 2026-12-mobile/final2, tools/chain10_cut.py).
  */
 export const PHONE_APPS = [
   { name: "photos", label: "Your photo library", w: 246, h: 270, eye: 5, live: true },

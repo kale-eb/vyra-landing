@@ -1,6 +1,6 @@
 // The final's motion data (finalAc.html #live-data in the lab, c7398ed3): each candy charm's 24-frame turntable, laid so frame
 // 0 sits on its still, and the connectors chain cut into layers (blender/apps_layers.py, tools/apps_cut.py; ten charms since Dec 12, the Photos
-// app's added: design-experiments/2026-12-mobile/final2, blender/layers10.py and tools/chain10_cut.py), in the pixels of the
+// app's added: the lab's 2026-12-mobile/final2, blender/layers10.py and tools/chain10_cut.py), in the pixels of the
 // 2880 x 648 still. Paths are under the homepage's media prefix (lib/home-media.ts).
 
 export type Box = readonly [number, number, number, number];
