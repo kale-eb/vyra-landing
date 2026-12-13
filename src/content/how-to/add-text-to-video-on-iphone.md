@@ -53,6 +53,10 @@ Text can be a title or a label you write. Automatic captions are generated from 
 
 The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes the native editing and export features. [Caleb's mobile post](/blog/vyra-mobile) explains the background and reference workflows. Checked November 9, 2026.
 
+## More specific editing jobs
+
+- [How to put video text behind a person on iPhone](/how-to/put-text-behind-person-on-iphone)
+
 ## Related
 
 - /how-to/animate-video-text-entrance-on-iphone

@@ -1,7 +1,7 @@
 ---
 title: "How to crop a video on iPhone"
 description: "To crop a clip in Vyra on iPhone, select it and choose Crop."
-updated: '2026-11-19'
+updated: '2026-12-13'
 category: how-to
 platform: iphone
 level: beginner
@@ -37,6 +37,9 @@ Keep your source footage while checking the edit. New iPhone accounts receive 10
 
 ## FAQ
 
+**Is cropping the same as tracking an object?**
+Crop adds a rectangle mask. A tracked object selection follows a different workflow through Smart mask and Track object. Check the result through movement rather than expecting a fixed crop to trace the subject.
+
 **Will cropping change the video length?**
 Cropping changes the visible area. Check the timeline separately if you also need a shorter clip.
 
@@ -45,7 +48,12 @@ This guide covers a fixed crop. Review the entire shot and adjust the framing wh
 
 ## Sources
 
-Checked November 19, 2026. Vyra’s in-app help sections “Masks and Editing tools on iPhone” support the controls and behavior described here. The [App Store listing and version history](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) identify the native app and its editing and export features. The example brief is a suggestion for your material. The related creator reel illustrates an existing edit.
+Checked December 13, 2026. Vyra’s in-app help sections “Masks and Editing tools on iPhone” support the controls and behavior described here. The [App Store listing and version history](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) identify the native app and its editing and export features. The example brief is a suggestion for your material. The related creator reel illustrates an existing edit.
+
+## More specific editing jobs
+
+- [How to track a video object with a mask on iPhone](/how-to/track-object-in-video-on-iphone)
+- [Should I crop a video or remove its background on iPhone?](/answers/crop-mask-or-background-removal-on-iphone)
 
 ## Related
 

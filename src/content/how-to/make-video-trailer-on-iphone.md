@@ -65,6 +65,10 @@ Choose according to its purpose. Keep the ending out when it would remove the ma
 
 The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing operations and saving the result to Photos. Checked November 13, 2026. The sample brief is a starting point for your own footage.
 
+## More specific editing jobs
+
+- [Prompt for a teaser that keeps the final reveal hidden](/prompts/teaser-without-spoiling-final-reveal)
+
 ## Related
 
 - /how-to/make-event-highlight-video-on-iphone

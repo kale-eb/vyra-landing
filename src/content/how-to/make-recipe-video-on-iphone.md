@@ -65,6 +65,10 @@ Use visible actions and short labels, then watch muted to find missing instructi
 
 The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing operations and saving the result to Photos. Checked November 13, 2026. The sample brief is a starting point for your own footage.
 
+## More specific editing jobs
+
+- [Prompt for keeping a recipe video in the right order](/prompts/keep-recipe-video-steps-in-order)
+
 ## Related
 
 - /how-to/add-step-labels-to-video-on-iphone
