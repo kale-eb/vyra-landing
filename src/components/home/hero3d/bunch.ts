@@ -42,7 +42,7 @@ type Charm = {
   name: string; i: number; g: THREE.Group; cs: number; a: number; L: number; th0: number; zc: number; turn: number; m: CharmInfo;
   th: number; om: number; psi: number; psiV: number; tw: number; twV: number; damp: number; grabbed: boolean; n: number;
   Px: number; Py: number; vx: number; vy: number; has: boolean; Hx: number; Hy: number; cx: number; cy: number; rc: number;
-  push: number; rock: number; r0x: number; r0y: number;
+  push: number; rock: number; r0x: number; r0y: number; xr: number; hb: number; dz: number;
 };
 
 export type BunchOptions = { look: Look; base: string; charmCm?: number; sizes?: Partial<Record<string, number>> };
@@ -132,6 +132,8 @@ export async function makeBunch(scene: THREE.Scene, dist: number, beads: Beads, 
       // where the middle of its body rests, from the ring's centre
       r0x: c.at[0] + Math.sin(LEAN * th0) * m.height * cs * 0.55,
       r0y: c.at[1] - Math.cos(LEAN * th0) * m.height * cs * 0.55,
+      // how far its body reaches beside its chain however it turns, how long it hangs and how far it comes forward (cm)
+      xr: Math.hypot(Math.max(Math.abs(m.left), Math.abs(m.right)), m.depth / 2) * cs, hb: m.height * cs, dz: (m.depth / 2) * cs,
     };
   });
   // a bunch overlaps: two charms only push each other when they come closer than they hang at rest
@@ -144,6 +146,7 @@ export async function makeBunch(scene: THREE.Scene, dist: number, beads: Beads, 
   let k = 0.4, fresh = true, ex = 0, ey = 0, Ex = 0, Ey = 0, cxr = 0, cyr = 0;
   let grabbed: Charm | null = null;
   const wall = { ax: 0, ay: 0, dx: 0, dy: -1, nx: 1, ny: 0, len: 15 };
+  let edge = Infinity; // world units on the plane z = 0: no charm is drawn right of it (setEdge)
 
   function sub(h: number, u: number, env: BunchEnv) {
     ex = lerp(ePrev.x, eNow.x, u) / k;
@@ -209,6 +212,7 @@ export async function makeBunch(scene: THREE.Scene, dist: number, beads: Beads, 
       const d = Math.hypot(pcx - cxr, pcy - cyr), w = clamp(1 - (d - RR) / GUST_R, 0, 1);
       if (w > 0) ring.om += ((pvx * Math.cos(ring.phi) + pvy * Math.sin(ring.phi)) / LS) * GUST * 0.5 * w * h;
     }
+    const zR = eNow.z + 1.5 * k;
     for (const c of charms) {
       const ang = c.a + (ring.phi - PHI0) * 0.8;
       const Px = cxr + RR * Math.sin(ang), Py = cyr - RR * Math.cos(ang);
@@ -265,6 +269,16 @@ export async function makeBunch(scene: THREE.Scene, dist: number, beads: Beads, 
       } else if (c.th < -1.2) {
         c.th = -1.2;
         c.om *= -0.3;
+      }
+      // nor past the edge: the swing that keeps its body's right side on it, as the lens sees it at the body's depth
+      if (edge < Infinity) {
+        const z = zR + (c.zc + c.dz) * k;
+        const room = (edge * (dist - z)) / dist / k - c.xr * Math.abs(Math.cos(c.psi)) - Math.max(0, c.hb * Math.sin(c.psi));
+        const s = (room - Px) / c.L;
+        if (Math.sin(c.th) > s) {
+          c.th = Math.max(-1.2, Math.asin(Math.max(-1, s)));
+          if (c.om > 0) c.om *= -0.3;
+        }
       }
       // the body hangs from its own ring: it lags, wobbles and twists (what pushes the body itself does not make it lag)
       c.psiV += (-WB * WB * (c.psi - LEAN * c.th) - 2 * ZB * WB * c.psiV + c.rock) * h - 0.45 * (c.om - om0 - touch * h);
@@ -381,6 +395,10 @@ export async function makeBunch(scene: THREE.Scene, dist: number, beads: Beads, 
         c.tw = c.turn;
         c.twV = 0;
       }
+    },
+    /** The right edge no charm swings past (world units on the plane z = 0): the canvas's, or the window's where it ends sooner. */
+    setEdge(x: number) {
+      edge = x;
     },
     setCase(hex: string) {
       theCase.color.set(hex);
