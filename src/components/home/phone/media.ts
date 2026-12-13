@@ -8,11 +8,14 @@ export const PHONE_MEDIA = {
 } as const;
 
 /**
- * The nine connectors as separate hanging charms, in the chains' order: each cut whole, eyelet and all, from its frame of the
+ * The ten connectors as separate hanging charms, in the chains' order: each cut whole, eyelet and all, from its frame of the
  * board's chain (apps/candy/<name>-00.webp), centred on the point the board's rig hangs it from (motion/data.ts hang).
  * w, h: the picture; eye: how far down it the eyelet's top is (Gmail's and Dropbox's sit low, between their shapes).
+ * The Photos app's charm leads the live chain (Sulan, 2026-12-12: "OMG we should make a PHOTO LIBRARY CHARM!!"): cut the same
+ * way from its own render at the nine's scale (the lab's 2026-12-mobile/final2, tools/chain10_cut.py).
  */
 export const PHONE_APPS = [
+  { name: "photos", label: "Your photo library", w: 246, h: 270, eye: 5, live: true },
   { name: "instagram", label: "Instagram", w: 247, h: 270, eye: 5, live: true },
   { name: "youtube", label: "YouTube", w: 293, h: 224, eye: 5, live: true },
   { name: "drive", label: "Google Drive", w: 293, h: 274, eye: 5, live: true },

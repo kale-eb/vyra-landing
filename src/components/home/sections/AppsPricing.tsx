@@ -62,7 +62,7 @@ export default function AppsPricing() {
   return (
     <section className="vs vs-apps" data-layer="5 Your apps and pricing">
       <div className="band band-in" aria-hidden="true" data-layer="Dither fade in">
-        <div className="bleed" style={{ "--bg": homeDither("dz-in-300") } as React.CSSProperties} />
+        <div className="bleed" style={{ "--bg": homeDither("dz-in-300"), "--bg-ph": homeDither("dz-in-150") } as React.CSSProperties} />
       </div>
       <div className="dark" data-layer="Dark ground">
         <div className="bleed bleed-dark" aria-hidden="true" />
@@ -84,12 +84,12 @@ export default function AppsPricing() {
           </div>
           <Gap h={32} />
           <HomeImg
-            k="cd-chain-level-dk"
+            k="cd-chain-photos-dk"
             w={1440}
-            h={338}
+            h={324}
             className="apps-chain"
-            alt="Instagram, YouTube, Google Drive, Dropbox, Notion, TikTok, Facebook, Gmail and Shopify as candy charms on one chain"
-            layer="The nine apps on one chain"
+            alt="TikTok, Facebook, Google Drive, YouTube, your photo library, Instagram, Gmail, Notion, Dropbox and Shopify as candy charms on one chain"
+            layer="The ten apps on one chain"
           />
           <AppChain />
         </div>
@@ -134,7 +134,7 @@ export default function AppsPricing() {
         </div>
       </div>
       <div className="band band-out" aria-hidden="true" data-layer="Dither fade out">
-        <div className="bleed" style={{ "--bg": homeDither("dz-out-300") } as React.CSSProperties} />
+        <div className="bleed" style={{ "--bg": homeDither("dz-out-300"), "--bg-ph": homeDither("dz-out-150") } as React.CSSProperties} />
       </div>
     </section>
   );

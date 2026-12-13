@@ -10,7 +10,7 @@ const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
  * The chain's still: its live layers are taken at whichever of its two sizes the screen picked (motion/apps.ts), and the 4x
  * one is for where 2x falls short only, so its sizes ask for exactly what is drawn.
  */
-const EXACT: HomeImageKey = "cd-chain-level-dk";
+const EXACT: HomeImageKey = "cd-chain-photos-dk";
 
 /**
  * A picture of the homepage at its size on the 1440 board, from its set (lib/home-media HOME_IMAGES): the screen picks the

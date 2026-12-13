@@ -53,7 +53,12 @@ export default function NavPill({ home = false }: { home?: boolean }) {
             Log in
           </a>
           <Plate label="Get started" plate="pl-get-started-blue-h40" w={147} h={40} tone="blue" action={{ kind: "web" }} placement="navigation" />
-          <PhoneMenu links={LINKS.map((l) => ({ label: l.label, href: home && l.href.startsWith("/#") ? l.href.slice(1) : l.href }))} login="https://app.usevyra.com/login" />
+          {/* the phone layout hides the plans (home-phone.css), so its menu has no Pricing (Sulan, 2026-12-12: "can we lowk
+              hide pricing on mobile?") */}
+          <PhoneMenu
+            links={LINKS.filter((l) => l.href !== "/#pricing").map((l) => ({ label: l.label, href: home && l.href.startsWith("/#") ? l.href.slice(1) : l.href }))}
+            login="https://app.usevyra.com/login"
+          />
         </div>
       </div>
     </header>

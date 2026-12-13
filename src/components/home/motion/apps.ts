@@ -88,7 +88,7 @@ export function mountApps(m: Engine, apps: HTMLElement) {
   const Y = (v: number) => oy + v * sc + PADT;
   let swapped = false;
   // The still comes at 2x and at 4x of the board (lib/home-media). The layers are taken at the size the screen took the still
-  // at (apps/candy/ or apps/candy-x4/, the same cuts at twice the pixels), so they still lie on it pixel for pixel: the still
+  // at (apps/candy10/ or apps/candy10-x4/, the same cuts at twice the pixels), so they still lie on it pixel for pixel: the still
   // loads now rather than near the section, and the layers once it has picked. Every position here stays in the 2x still's
   // px; K turns one into the 4x pictures' own.
   let K = 1;
@@ -103,7 +103,7 @@ export function mountApps(m: Engine, apps: HTMLElement) {
   ).then(() => {
     K = /-w5760\.webp$/.test(still.currentSrc) ? 2 : 1;
   });
-  const file = (src: string) => homeMedia(K === 2 ? src.replace(/^apps\/candy\//, "apps/candy-x4/") : src);
+  const file = (src: string) => homeMedia(K === 2 ? src.replace(/^(apps\/[^/]+)\//, "$1-x4/") : src);
 
   if (getComputedStyle(apps).position === "static") apps.style.position = "relative";
   const stage = D.createElement("div");

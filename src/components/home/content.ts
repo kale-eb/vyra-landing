@@ -198,6 +198,13 @@ export const TINTS: Record<Tint, { base: string; top: string; line: string; foll
   orange: { base: "#F3A57C", top: "#FFF0E7", line: "#F8CEB7", follow: "#F8C9B0" },
 };
 
+/**
+ * The phone's reviews, in order: the best five, stacked (Sulan, 2026-12-12: "can we just feature the top / best four to five
+ * reviews? having a side scroll feels a bit unintuitive on mobile"). The biggest audience, the clearest result, the funniest
+ * line, the press, the five-years poster. The board keeps all nine.
+ */
+export const PHONE_REVIEWS = ["Joshua", "Aly", "Lauren", "Tamilore Oladipo", "Claire"] as const;
+
 export const REVIEW_FACES = ["av-joshua", "av-lauren", "av-aly", "av-mel", "av-claire"] as const;
 export const HERO_FACES = ["av-joshua", "av-lauren", "av-aly", "av-claire", "av-tamilore"] as const;
 

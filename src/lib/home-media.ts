@@ -8,9 +8,17 @@ export const DEFAULT_HOME_MEDIA_BASE = "https://pub-afda0198369e4e9d96b647ae8d8f
 
 export const HOME_MEDIA_BASE = (process.env.NEXT_PUBLIC_HOME_MEDIA_BASE || DEFAULT_HOME_MEDIA_BASE).replace(/\/+$/, "");
 
+/**
+ * Files made after the last upload (Sulan, 2026-12-12: the Photos app's charm on the connectors chain, the board's and the
+ * phone's), served from this checkout's public/home-media/ under the same paths until they go up to the bucket; then this
+ * list goes.
+ */
+const NOT_UPLOADED = [/^apps\/candy10(-x4)?\//, /^assets\/sets\/cd-chain-photos-dk-/, /^assets\/sets\/dz-(in|out)-150-/, /^phone\/apps-r2\/photos\.webp$/, /^phone\/sets\/app-photos-/];
+
 /** A file under the homepage's media prefix, by its path there. */
 export function homeMedia(path: string): string {
-  return `${HOME_MEDIA_BASE}/${path.replace(/^\/+/, "")}`;
+  const p = path.replace(/^\/+/, "");
+  return NOT_UPLOADED.some((r) => r.test(p)) ? `/home-media/${p}` : `${HOME_MEDIA_BASE}/${p}`;
 }
 
 /**
@@ -40,7 +48,7 @@ export const HOME_IMAGES = {
   "card-r4-light-dither-learn": [1200, 2400, 3600, 4800],
   "card-r4-light-dither-post": [736, 1472, 2208, 2944],
   "card-r4-light-dither-worked": [736, 1472, 2208, 2944],
-  "cd-chain-level-dk": [2880, 5760],
+  "cd-chain-photos-dk": [2880, 5760],
   "ck-blue": [22, 44, 66, 88],
   "ck-green": [22, 44, 66, 88],
   "ck-purple": [22, 44, 66, 88],
@@ -48,6 +56,8 @@ export const HOME_IMAGES = {
   "dz-dark-mist-r8": [1440, 2880, 4320, 5760],
   "dz-in-300": [1440, 2880, 4320, 5760],
   "dz-out-300": [1440, 2880, 4320, 5760],
+  "dz-in-150": [1440, 2880, 4320, 5760],
+  "dz-out-150": [1440, 2880, 4320, 5760],
   "hero-keys-candy": [618, 1236, 1669],
   "hero-phone-candy": [618, 1236, 1669],
   "icon-tile": [32, 64, 96, 128],
@@ -100,8 +110,8 @@ export function homePlate(key: HomePlateKey, pressed = false) {
 export const HOME_MEDIA_SETS = {
   /** 24-frame turntables of each candy charm: `${name}_${00..23}.webp` */
   turn: "turn/candy/",
-  /** the connectors chain in layers (apps.ts) */
-  apps: "apps/candy/",
+  /** the connectors chain in layers (apps.ts): ten charms since Dec 12, the Photos app's added */
+  apps: "apps/candy10/",
   /** the live edit card's clips, cuts and reel */
   editCard: "cards/media/edit/",
   /** the live library card's covers */
@@ -126,8 +136,8 @@ export function homeBackdrop(set: readonly number[], folder: string, key: string
   return `image-set(${set.map((w) => `url(${setFile(folder, key, w)}) ${w / set[0]}x`).join(", ")})`;
 }
 
-/** A board dither (dz-in-300, dz-out-300, dz-dark-mist-r8) as a CSS background. */
-export const homeDither = (key: "dz-in-300" | "dz-out-300" | "dz-dark-mist-r8") => homeBackdrop(HOME_IMAGES[key], "assets/sets", key);
+/** A board dither (dz-in-300, dz-out-300, dz-dark-mist-r8; the phone's shorter turns dz-in-150, dz-out-150) as a CSS background. */
+export const homeDither = (key: "dz-in-300" | "dz-out-300" | "dz-in-150" | "dz-out-150" | "dz-dark-mist-r8") => homeBackdrop(HOME_IMAGES[key], "assets/sets", key);
 
 /**
  * How wide a picture of w board px is drawn from 1000 px up: the board's zoom (--vh-zoom, the root layout's boot script) is 1

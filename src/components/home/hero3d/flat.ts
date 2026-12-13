@@ -1,6 +1,8 @@
 // The still phone's screen for a page without WebGL (or when the 3D hero does not load): the same conversation as the 3D
 // phone's (talk.ts over screen.ts, no three.js) on a canvas put in perspective onto the still's screen with matrix3d, under
-// the keychain picture. In the phone layout (phone: true) nothing is caught and the page's scroll plays it (talk.scrub).
+// the keychain picture. In the phone layout (phone: true) nothing is caught and the page's scroll plays it (talk.scrub); with
+// keys (the phone layout's hero with the keychain, Dec 12) it is the board's still at the window's width and the conversation
+// scrolls by itself in a thumb's flicks (talk.sweep).
 import { makeScreen, screenDir, type Screen } from "./screen";
 import { makeTalk, pinShare, STILL_BANDS } from "./talk";
 import { listeners } from "./events";
@@ -36,12 +38,15 @@ export async function mountFlat({
   base,
   signal,
   phone = false,
+  keys = false,
 }: {
   art: HTMLElement;
   base: string;
   signal?: AbortSignal;
   phone?: boolean;
+  keys?: boolean;
 }): Promise<FlatHandle | null> {
+  const lone = phone && !keys;
   const still = art.querySelector(".kc-phone");
   if (!still) return null;
   let screen: Screen;
@@ -58,7 +63,7 @@ export async function mountFlat({
   const { width: SW, height: SH } = screen.meta, cv = screen.canvas;
   cv.className = "hero-flat-screen";
   cv.setAttribute("aria-hidden", "true");
-  const quad = phone ? PHONE_QUAD : QUAD, boxW = phone ? PHONE_BOX[0] : ART_W;
+  const quad = lone ? PHONE_QUAD : QUAD, boxW = lone ? PHONE_BOX[0] : ART_W;
   const toQuad = matrix3d(quad, SW, SH);
   // the art box at its own width (the phone layout's) scales the quad with it
   const fit = () => (cv.style.transform = `scale(${(art.offsetWidth || boxW) / boxW}) ${toQuad}`);
@@ -71,6 +76,7 @@ export async function mountFlat({
     const r = art.getBoundingClientRect(), z = r.width / boxW;
     return quad.map(([x, y]) => [r.left + x * z, r.top + y * z] as Point);
   });
+  if (keys) talk.sweep(true);
   let shown = false, seen = true, raf = 0, last = 0;
   const { on, off } = listeners();
   if (!phone) talk.attach(on, { enabled: () => shown && seen });
@@ -86,7 +92,7 @@ export async function mountFlat({
       screen.hold();
       return;
     }
-    if (phone) talk.scrub(pinShare(art));
+    if (lone) talk.scrub(pinShare(art));
     talk.step(dt, true);
   };
 
