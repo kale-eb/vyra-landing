@@ -13,7 +13,7 @@ export const HOME_MEDIA_BASE = (process.env.NEXT_PUBLIC_HOME_MEDIA_BASE || DEFAU
  * phone's), served from this checkout's public/home-media/ under the same paths until they go up to the bucket; then this
  * list goes.
  */
-const NOT_UPLOADED = [/^apps\/candy10(-x4)?\//, /^assets\/sets\/cd-chain-photos-dk-/, /^phone\/apps-r2\/photos\.webp$/, /^phone\/sets\/app-photos-/];
+const NOT_UPLOADED = [/^apps\/candy10(-x4)?\//, /^assets\/sets\/cd-chain-photos-dk-/, /^assets\/sets\/dz-(in|out)-150-/, /^phone\/apps-r2\/photos\.webp$/, /^phone\/sets\/app-photos-/];
 
 /** A file under the homepage's media prefix, by its path there. */
 export function homeMedia(path: string): string {
@@ -56,6 +56,8 @@ export const HOME_IMAGES = {
   "dz-dark-mist-r8": [1440, 2880, 4320, 5760],
   "dz-in-300": [1440, 2880, 4320, 5760],
   "dz-out-300": [1440, 2880, 4320, 5760],
+  "dz-in-150": [1440, 2880, 4320, 5760],
+  "dz-out-150": [1440, 2880, 4320, 5760],
   "hero-keys-candy": [618, 1236, 1669],
   "hero-phone-candy": [618, 1236, 1669],
   "icon-tile": [32, 64, 96, 128],
@@ -134,8 +136,8 @@ export function homeBackdrop(set: readonly number[], folder: string, key: string
   return `image-set(${set.map((w) => `url(${setFile(folder, key, w)}) ${w / set[0]}x`).join(", ")})`;
 }
 
-/** A board dither (dz-in-300, dz-out-300, dz-dark-mist-r8) as a CSS background. */
-export const homeDither = (key: "dz-in-300" | "dz-out-300" | "dz-dark-mist-r8") => homeBackdrop(HOME_IMAGES[key], "assets/sets", key);
+/** A board dither (dz-in-300, dz-out-300, dz-dark-mist-r8; the phone's shorter turns dz-in-150, dz-out-150) as a CSS background. */
+export const homeDither = (key: "dz-in-300" | "dz-out-300" | "dz-in-150" | "dz-out-150" | "dz-dark-mist-r8") => homeBackdrop(HOME_IMAGES[key], "assets/sets", key);
 
 /**
  * How wide a picture of w board px is drawn from 1000 px up: the board's zoom (--vh-zoom, the root layout's boot script) is 1

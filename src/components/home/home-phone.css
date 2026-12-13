@@ -170,14 +170,17 @@
   .vh .vs-library .cta-row { gap: 10px; }
   .vh .vs-library .plate { zoom: .66; }
 
-  /* ---------------------------------------------------------------- 5 the dark turn. The board's fades whole (300 px), so the
-     dots come in and go out gradually ("make it a soft transition and fade in of the dither darkness pattern gradual not
-     harsh"); the connectors on two chains that dip like the board's; the plans stacked on the board's dark mist, drawn once
-     in the middle of the plans, so it starts and ends on plain dark while its own dots fade in and out. */
-  .vh .vs-apps { padding: 72px 0 0; }
+  /* ---------------------------------------------------------------- 5 the dark turn. Each fade is the board's ramp drawn over
+     150 px (dz-in-150 / dz-out-150: the same 4 px cells and 25 tones as the board's 300 px fades), so the dots still come in
+     and go out gradually ("make it a soft transition and fade in of the dither darkness pattern gradual not harsh") without
+     the turn taking half a screen (Sulan, 2026-12-12: the gap between "It learns your style" and "Connect your socials" is
+     "toooo wide"); the connectors on two chains that dip like the board's; the plans stacked on the board's dark mist, drawn
+     once in the middle of the plans, so it starts and ends on plain dark while its own dots fade in and out. */
+  .vh .vs-apps { padding: 24px 0 0; }
   .vh .band { width: 100%; }
-  .vh .band-in > .bleed { background-position: center bottom; background-size: 1440px 300px; }
-  .vh .band-out > .bleed { background-position: center top; background-size: 1440px 300px; }
+  .vh .band-in, .vh .band-out { height: 150px; }
+  .vh .band-in > .bleed { background-image: var(--bg-ph, var(--bg)); background-position: center bottom; background-size: 1440px 150px; }
+  .vh .band-out > .bleed { background-image: var(--bg-ph, var(--bg)); background-position: center top; background-size: 1440px 150px; }
   .vh .dark { width: 100%; height: auto; padding: 8px 0 24px; box-sizing: border-box; }
   .vh .apps { width: 100%; }
   .vh .apps-head { width: 100%; padding: 0 var(--pad); box-sizing: border-box; text-align: center; }
@@ -201,7 +204,7 @@
   }
   .vh .ph-hang > img { position: relative; height: auto; }
 
-  .vh .pricing-ground { width: 100%; height: auto; padding: 56px var(--pad) 72px; box-sizing: border-box; }
+  .vh .pricing-ground { width: 100%; height: auto; padding: 56px var(--pad) 48px; box-sizing: border-box; }
   .vh .bleed-mist { height: 100%; background: var(--bg) center / 1440px 1316px no-repeat, #141518; }
   .vh .plans-on-mist, .vh .pricing { width: 100%; }
   .vh .pricing { align-items: stretch; gap: 14px; }
@@ -229,7 +232,7 @@
   /* ---------------------------------------------------------------- 6 reviews: the five best, stacked (Sulan, 2026-12-12:
      "can we just feature the top / best four to five reviews? having a side scroll feels a bit unintuitive on mobile"; the
      five are content.ts PHONE_REVIEWS, marked data-ph with their place as --ph) */
-  .vh .vs-reviews { padding-top: 48px; padding-bottom: 0; }
+  .vh .vs-reviews { padding-top: 24px; padding-bottom: 0; }
   .vh .rv-wall { width: 100%; }
   .vh .rv-top { text-align: center; }
   .vh .rv-top > h2 { font-size: 36px; }
@@ -401,4 +404,13 @@
   .vh .dock-slot { height: 84px; }
   .vh .dock-slot .charm-pic { zoom: .7; }
   .vh .foot-list { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* No page scrollbar in the phone layout where the browser draws one beside the page (a window with a mouse or trackpad, as in
+   the hub's phone frame): the site's 5 px bar (globals.css) keeps a 5 px gutter, and its see-through track showed the white
+   canvas beside the dark sections (Sulan, 2026-12-12: "a weird white gap on the right ... strange white slit"). Phones draw
+   their scroll indicator over the page and keep it. */
+@media (max-width: 999.98px) and (hover: hover) and (pointer: fine) {
+  html:has(.vh) { scrollbar-width: none; }
+  html:has(.vh)::-webkit-scrollbar { display: none; }
 }
