@@ -97,10 +97,10 @@ export default function CodeActions({ device, code, kind, web, appStoreUrl, webU
 
   return (
     <div className="mt-8" data-device={device}>
-      <div className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--surface-border)] bg-white py-3 pr-3 pl-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--surface-border)] bg-white py-3 pr-3 pl-5">
         <div className="min-w-0">
           <p className="text-[14px] text-[var(--foreground-muted)]">Your code</p>
-          <p ref={codeText} data-testid="code-value" className="truncate font-mono select-all text-[24px] font-bold tracking-[0.06em] text-[var(--foreground)]">
+          <p ref={codeText} data-testid="code-value" className={`font-mono select-all font-bold tracking-[0.06em] text-[var(--foreground)] ${code.length > 12 ? "text-[16px] sm:text-[20px]" : "text-[24px]"}`}>
             {code}
           </p>
         </div>
@@ -109,7 +109,7 @@ export default function CodeActions({ device, code, kind, web, appStoreUrl, webU
           onClick={copyCode}
           data-testid="code-copy"
           aria-live="polite"
-          className="h-[44px] shrink-0 rounded-full border border-black/15 px-5 text-[15px] font-semibold text-[var(--foreground)] transition-colors hover:border-black/30 focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="ml-auto h-[44px] shrink-0 rounded-full border border-black/15 px-5 text-[15px] font-semibold text-[var(--foreground)] transition-colors hover:border-black/30 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           {copied ? "Copied" : "Copy"}
         </button>
