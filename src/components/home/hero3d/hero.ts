@@ -8,7 +8,8 @@
 // the page's scroll plays the conversation (talk.scrub, pinShare), clipped between the app's header and message bar.
 // With keys (the phone layout's hero from Dec 12, Sulan's option 2) the phone keeps the board's lean and its keychain, in the
 // board's art box drawn at the window's width (shot.ts KEYS_BOX), and its screen scrolls by itself in a thumb's flicks
-// (talk.sweep); nothing is caught there either, and the page's scroll only gives the bunch a little shake.
+// (talk.sweep); nothing is caught there either: the page's scroll tips the phone on a spring and the keychain swings off its
+// eyelet (TIP).
 //
 // The scene is laid out in the section's own px (1440 wide), so the board's CSS zoom only changes how many pixels the
 // canvas draws. It is drawn through the stills' own camera so it lands on them: the lab's blender/hero.py (phone2.camera)
@@ -49,6 +50,14 @@ const BOARD_X0 = 560, BOARD_REACH = 260, EDGE = 12;
  * the still's layers are hidden and the keychain is given a light push, so the picture reads as coming alive in place.
  */
 const FADE = 0.35, NUDGE = 0.4;
+/**
+ * With keys nothing points at the phone, so the page's scroll moves it instead (Sulan, 2026-12-13: "animate it so that the
+ * keychain with the charms animates when we scroll on phone"): the phone tips on a spring the way the page goes, up to TIP
+ * degrees from TIP_V section px/s (a gentle scroll already shows: the tip grows as the speed's square root), and floats a
+ * little behind it (LAG px at that speed); the eyelet moves with it and the keychain swings off it, then settles when the
+ * page stops.
+ */
+const TIP = 7, TIP_V = 2600, TIP_K = 64, TIP_C = 6.5, LAG = 14;
 
 export type HeroOptions = {
   /** The hero section (1440 wide in its own px). */
@@ -238,6 +247,8 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
     // ---- state ----------------------------------------------------------------------------------------------------------
     const env = { time: 0, px: 0, py: 0, pvx: 0, pvy: 0, mx: -999, my: -999, tx: 0, ty: 0, scrollV: 0 };
     const par = { x: 0, y: 0 };
+    // keys: how far the scroll has tipped the phone (degrees) and how fast it is tipping
+    const tip = { a: 0, v: 0 };
     const wv = new THREE.Vector3();
     const html = document.documentElement;
     const dpr = () => Math.min(3, window.devicePixelRatio || 1);
@@ -302,14 +313,20 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       const away = env.mx < -900;
       par.x = damp(par.x, away ? 0 : clamp((env.mx / W - 0.5) * 2, -1, 1), 4, dt);
       par.y = damp(par.y, away ? 0 : clamp((env.my / H - 0.5) * 2, -1, 1), 4, dt);
+      if (keys) {
+        const s = clamp(env.scrollV / TIP_V, -1, 1), want = Math.sign(s) * Math.sqrt(Math.abs(s)) * TIP;
+        tip.v += (-TIP_K * (tip.a - want) - TIP_C * tip.v) * dt;
+        tip.a += tip.v * dt;
+      }
       const p = bunch.pose;
       world(REST.x, REST.y, 0, wv);
       p.x = wv.x;
-      p.y = wv.y + Math.sin(env.time * 0.9) * 0.035;
+      // the page going down carries the phone up the screen: it tips upright a little and lags a touch below its place
+      p.y = wv.y + Math.sin(env.time * 0.9) * 0.035 - ((tip.a / TIP) * LAG) / PX;
       p.height = REST.h;
-      p.roll = rad(P.roll + Math.sin(env.time * 0.6) * 0.5);
-      p.yaw = rad(P.yaw + par.x * 5);
-      p.pitch = rad(P.pitch - par.y * 3.5);
+      p.roll = rad(P.roll + Math.sin(env.time * 0.6) * 0.5 + tip.a);
+      p.yaw = rad(P.yaw + par.x * 5 - tip.a * 0.35);
+      p.pitch = rad(P.pitch - par.y * 3.5 + tip.a * 0.45);
     }
 
     function tick(dt: number) {
@@ -330,8 +347,9 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       last = client ? { x: client.x, y: client.y } : null;
       env.pvx = damp(env.pvx, clamp(hx, -60, 60), 18, dt);
       env.pvy = damp(env.pvy, clamp(hy, -60, 60), 18, dt);
-      // the charms stay inside the canvas and the window: the nearer right edge, in world units on the plane z = 0
-      if (!phone && at) bunch.setEdge((Math.min(win.x + win.w, win.x + (at.view - r.left) / z) - EDGE - pu) / PX);
+      // the charms stay inside the canvas and the window: the nearer right edge, in world units on the plane z = 0 (with keys
+      // too, where the scroll swings them out toward the phone's own edge)
+      if (!lone && at) bunch.setEdge((Math.min(win.x + win.w, win.x + (at.view - r.left) / z) - EDGE - pu) / PX);
       if (lone) talk.scrub(pinShare(art));
       if (talk.step(dt, started && seen)) tex.needsUpdate = true;
       pose(dt);
@@ -421,6 +439,8 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       // the first visible frame is the still: rest pose, the still's bands on the screen, the bunch hanging at rest
       env.time = 0;
       par.x = par.y = 0;
+      tip.a = tip.v = 0;
+      env.scrollV = 0;
       lastTop = null;
       last = null;
       at = null;

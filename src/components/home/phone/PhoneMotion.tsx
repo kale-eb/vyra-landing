@@ -4,19 +4,18 @@ import { useEffect } from "react";
 import { TURN_BOX, TURN_SQUARE, turnFrame } from "./media";
 import { chainDip } from "./chain";
 
-// The phone layout's motion (below 1000 px at load; the board's engine takes the other side). One IntersectionObserver for
-// the rises and the charms' landings, one spring loop for the hanging things, a tap to turn a charm. :root.motion-still
-// (Reduce Motion, or #still) keeps everything as it is drawn: no rises, no springs, no turns.
+// The phone layout's own motion (below 1000 px at load), beside the board's, which plays on the phone's page too since Dec 13
+// (client/HomeMotion, motion/home.ts with phone: the headings, the talk, the cards, the charms, the reviews, the dock and the
+// calls). Here: the connectors' chains (they drop in, then swing with the scroll and float a little), the rises of what the
+// board's motion leaves alone, a charm's own move as it lands and a tap to turn it where the board's motion has not taken
+// it (it marks the ones it has .can-act), and the shelf's edge fades. :root.motion-still (Reduce Motion, or #still) keeps
+// everything as it is drawn: no rises, no springs, no turns.
 const PHONE = "(max-width: 999.98px)";
 
-// Read in page order; whatever is already on the first screen when the page loads stays as it is.
-const RISE = [
-  ".vs-talk h2", ".exchange .you", ".exchange .vyra", ".vs-talk .cta-row",
-  ".job-words h2", ".job-words > p", ".job-card", ".lib-head h2", ".lib-head > p", ".lib-card", ".vs-library .cta-row",
-  ".apps-head > *", ".ph-chain", ".pricing-head > *", ".group", ".plan", ".trial", ".rv-top > *", ".rv[data-ph]", ".rv-more",
-  ".vs-reviews .cta-row", ".qa h2", ".qa-left > p", ".qa-chip", ".the-call h2", ".dock", ".the-call .cta-row", ".the-call > .ph-web",
-].join(",");
-const CARDS = ".job-card, .lib-card, .plan, .rv, .dock";
+// Read in page order; whatever is already on the first screen when the page loads stays as it is. (The plans are not drawn
+// on a phone since Dec 12; their rises stay for when they come back.)
+const RISE = [".pricing-head > *", ".group", ".plan", ".trial", ".rv-more", ".qa h2", ".qa-left > p", ".qa-chip"].join(",");
+const CARDS = ".plan";
 // The rows you swipe sideways, and how far (px) each fades at an edge that has more past it (home-phone.css .ph-swipe). The
 // reviews and the questions are stacked since Dec 12 (Sulan: "having a side scroll feels a bit unintuitive on mobile").
 const SWIPE = ".lib-card";
@@ -95,8 +94,10 @@ export default function PhoneMotion() {
       es.forEach((e) => {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
-        if (e.target.classList.contains("charm-pic")) act(e.target, 380);
-        else e.target.classList.add("in");
+        // a charm the board's motion has taken pops in and acts on its own
+        if (e.target.classList.contains("charm-pic")) {
+          if (!e.target.classList.contains("can-act")) act(e.target, 380);
+        } else e.target.classList.add("in");
       }), { rootMargin: "0px 0px -6% 0px" });
     on(board, "animationend", (e) => {
       const t = e.target as Element;
@@ -167,11 +168,13 @@ export default function PhoneMotion() {
     };
     on(board, "click", (e) => {
       const c = (e.target as Element).closest?.(".charm-pic");
-      if (!(c instanceof HTMLElement) || c.closest("a")) return;
+      // the board's motion turns its own charms (engine.ts hoverTurn) and makes them act
+      if (!(c instanceof HTMLElement) || c.closest("a") || c.classList.contains("can-act")) return;
       spin(c);
     });
 
-    // springs: the connectors swing with the scroll and float a little at rest
+    // springs: the connectors swing with the scroll and float a little at rest (since Dec 13 a little more, now that the hero's
+    // keychain swings with the scroll too)
     const bodies: Body[] = [];
     const body = (el: HTMLElement, o: Partial<Body>) => {
       const b: Body = { el, a: 0, v: 0, k: 26, c: 3, g: 0.06, amp: 1.2, ph: Math.random() * 6, max: 16, on: false, ...o };
@@ -207,8 +210,30 @@ export default function PhoneMotion() {
         if (e.isIntersecting) kick();
       });
     };
-    const hangs = Array.from(board.querySelectorAll<HTMLElement>(".ph-hang")).map((h, i) => body(h, { k: 26 + i * 2, c: 2.8, g: 0.05, amp: 1.6, max: 5 }));
+    const hangs = Array.from(board.querySelectorAll<HTMLElement>(".ph-hang")).map((h, i) => body(h, { k: 26 + i * 2, c: 2.6, g: 0.07, amp: 1.6, max: 9 }));
     group(board.querySelector(".ph-chain"), hangs);
+    // the chains drop in one after the other as they come into view, bounce to rest (home-phone.css ph-drop), and every
+    // charm is set swinging as its chain lands
+    const chain = board.querySelector<HTMLElement>(".ph-chain");
+    const railsIn = chain && chain.getBoundingClientRect().top > fold ? rails : [];
+    railsIn.forEach((r, i) => {
+      r.classList.add("ph-wait");
+      r.style.setProperty("--i", String(i));
+    });
+    if (chain && railsIn.length)
+      watch([chain], ([e], io) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        railsIn.forEach((r, i) => {
+          r.classList.remove("ph-wait");
+          r.classList.add("ph-drop");
+          const t = window.setTimeout(() => {
+            hangs.filter((b) => r.contains(b.el)).forEach((b, j) => (b.v += (j % 2 ? -1 : 1) * (55 + 12 * ((i + j) % 3))));
+            kick();
+          }, i * 170 + 300);
+          offs.push(() => clearTimeout(t));
+        });
+      }, { threshold: 0.3, rootMargin: "0px 0px -6% 0px" });
     on(window, "scroll", () => {
       const dy = window.scrollY - lastY;
       lastY = window.scrollY;

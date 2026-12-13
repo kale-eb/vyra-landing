@@ -47,6 +47,8 @@
 .vh .w600 { font-weight: 600; }
 .vh .lines { display: flex; flex-direction: column; align-items: flex-start; }
 .vh .lines > .ln { display: block; white-space: nowrap; }
+/* a heading the phone layout's motion brought in whole (motion/engine.ts, phone) keeps its lines if the window widens */
+.vh .lines > .m-ln > .ln { display: block; white-space: nowrap; }
 
 .vh .gap-v { display: block; width: 1px; height: var(--g); }
 .vh .gap-h { display: block; width: var(--g); height: 1px; }

@@ -1,5 +1,6 @@
 // The keychain picture as a damped pendulum about its eyelet, for a page without the 3D hero: it is shoved once as it
-// comes alive, the air keeps it moving a little, a passing pointer pushes it and a click is a good shove.
+// comes alive, the air keeps it moving a little, a passing pointer pushes it and a click is a good shove. In the phone layout
+// (scroll) the page's scroll shoves it too, as the 3D keychain swings when the page moves its phone (hero.ts TIP).
 import { listeners } from "./events";
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -7,6 +8,7 @@ const W = (2 * Math.PI) / 1.5, ZT = 0.075, LIM = 13; // 1.5 s a swing, lightly d
 const ART_W = 618; // the art box's width in the px of its data-keys (the phone layout draws the box at its own width)
 const EYE = [422.5, 72.2]; // the eyelet the keychain turns about (home.css .kc-keys transform-origin), in the same px
 const EDGE = 8; // how close (those px) its box may swing to the window's right edge
+const SHOVE = 0.3, SHOVE_MAX = 26; // degrees/s of swing for each px the page scrolls, and the most one scroll event gives
 
 export type SwingHandle = {
   start(): void;
@@ -16,8 +18,11 @@ export type SwingHandle = {
   over(x: number, y: number): boolean;
 };
 
-/** keys: the keychain layer (its transform-origin is the eyelet); its box in the art's px comes from art's data-keys. */
-export function mountSwing(art: HTMLElement, keys: HTMLElement): SwingHandle {
+/**
+ * keys: the keychain layer (its transform-origin is the eyelet); its box in the art's px comes from art's data-keys. scroll:
+ * the page's scroll swings it (the phone layout, where no pointer does).
+ */
+export function mountSwing(art: HTMLElement, keys: HTMLElement, scroll = false): SwingHandle {
   const box = (art.dataset.keys || "0,0,0,0").split(",").map(Number);
   let th = 0, w = 0, last: number | null = null, t = 0, shown = 1e9, seen = true, px: number | null = null, pt = 0;
   let running = false, raf = 0, shove = 0, right = LIM;
@@ -61,6 +66,18 @@ export function mountSwing(art: HTMLElement, keys: HTMLElement): SwingHandle {
   };
   art.addEventListener("click", click);
   on(window, "resize", fit, { passive: true });
+  let sy = window.scrollY;
+  if (scroll)
+    on(
+      window,
+      "scroll",
+      () => {
+        const dy = window.scrollY - sy;
+        sy = window.scrollY;
+        if (running && seen) w += clamp(dy * SHOVE, -SHOVE_MAX, SHOVE_MAX);
+      },
+      { passive: true },
+    );
   const io = new IntersectionObserver((es) => (seen = es[es.length - 1].isIntersecting));
   io.observe(art);
   const tick = (now: number) => {
