@@ -11,6 +11,8 @@ import { mountApps } from "./apps";
 //   pricing    the plans come up one after another, each meter fills
 //   closing    the five charms fall into the dock one by one, then turn in a wave; the dock swells under the pointer
 // No card, window or row ever turns on an angle; charms may (they are charms).
+// The phone layout plays the same (startHomeMotion with phone; engine.ts): its own chains (phone/PhoneMotion) stand in for
+// the board's, it has no plans to bring in, and of the reviews only the five it shows come up (the rest open with See more).
 
 const q = (root: ParentNode, layer: string) => root.querySelector<HTMLElement>(`[data-layer="${layer}"]`);
 const kids = (el: Element | null | undefined) => (el ? Array.from(el.children) : []);
@@ -173,8 +175,9 @@ function reviews(m: Engine, s: HTMLElement) {
       faces.forEach((f, i) => void m.popIn(f, 160 + i * 70, 12));
     }, 0.5);
   }
-  // the cards stand in three columns: the stagger goes by where a card stands across the wall, left to right
-  const cards = Array.from(s.querySelectorAll<HTMLElement>(".rv"));
+  // the cards stand in three columns: the stagger goes by where a card stands across the wall, left to right (on a phone, in
+  // one column, only the five it shows: phone/ReviewsMore opens the rest)
+  const cards = Array.from(s.querySelectorAll<HTMLElement>(m.phone ? ".rv[data-ph]" : ".rv"));
   const lefts = [...new Set(cards.map((c) => Math.round(c.getBoundingClientRect().left)))].sort((a, b) => a - b);
   cards.forEach((card) => {
     const go = m.rise([card], { delay: lefts.indexOf(Math.round(card.getBoundingClientRect().left)) * 0.09, y: 64, card: true });
@@ -246,7 +249,8 @@ function closing(m: Engine, get: HTMLElement) {
   const head = get.querySelector<HTMLElement>(".the-call h2");
   m.when(head, m.lift(m.linesOf(head)), 0.6);
   const btns = get.querySelector(".the-call > .cta-row");
-  const goBtns = m.rise(kids(btns), { step: 0.08, y: 18 });
+  // on a phone the web's small link under the stores comes up after them (it is not drawn on the board)
+  const goBtns = m.rise([...kids(btns), get.querySelector(".the-call > .ph-web")], { step: 0.08, y: 18 });
   const dock = get.querySelector<HTMLElement>(".dock");
   if (dock && !m.inView(dock)) dockIn(m, dock, goBtns);
   else m.when(btns, goBtns, 0.6);
@@ -309,9 +313,10 @@ function ctas(m: Engine, root: HTMLElement) {
   });
 }
 
-/** Starts the homepage's motion on the board under root; returns what stops it. */
-export function startHomeMotion(root: HTMLElement) {
-  const m = createEngine();
+/** Starts the homepage's motion on the board under root (phone: the phone layout's page); returns what stops it. */
+export function startHomeMotion(root: HTMLElement, o: { phone?: boolean } = {}) {
+  const phone = !!o.phone;
+  const m = createEngine({ phone });
   const safely = (name: string, fn: () => void) => {
     try {
       fn();
@@ -333,10 +338,10 @@ export function startHomeMotion(root: HTMLElement) {
   if (apps)
     safely("apps", () => {
       appsHead(m, apps);
-      mountApps(m, apps);
+      if (!phone) mountApps(m, apps);
     });
   if (s6) safely("reviews", () => reviews(m, s6));
-  if (pr) safely("pricing", () => pricing(m, pr));
+  if (pr && !phone) safely("pricing", () => pricing(m, pr));
   if (get) safely("closing", () => closing(m, get));
   safely("calls to action", () => ctas(m, root));
   return m.dispose;

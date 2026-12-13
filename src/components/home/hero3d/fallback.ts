@@ -23,7 +23,7 @@ export function mountFallback({
 }): FallbackHandle {
   // the phone layout's own phone stands alone; with keys it keeps its keychain
   const keys = phone && !withKeys ? null : art.querySelector<HTMLElement>(".kc-keys");
-  const swing = keys ? mountSwing(art, keys) : null;
+  const swing = keys ? mountSwing(art, keys, phone) : null;
   let flat: FlatHandle | null = null, running = false, disposed = false, cursor = "";
   mountFlat({ art, base, signal, phone, keys: withKeys }).then((f) => {
     if (!f) return;

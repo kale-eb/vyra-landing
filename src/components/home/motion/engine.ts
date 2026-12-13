@@ -5,6 +5,11 @@ import { TURN } from "./data";
 // (with gravity, a bounce and a squash when it lands), not a canned curve; words and cards rise on the spring curves home.css
 // writes as CSS linear() easings. Sizes are board px; the board is drawn at --vh-zoom. One frame loop drives every body and
 // sleeps when nothing moves. Everything it adds to the page is undone by dispose().
+// With phone (the phone layout, below 1000 px) the same motion plays on the phone's page (Sulan, 2026-12-13: "a lot of
+// animations that are missing that we do have on the web page ... can you please add them back in?"): the root gets .m-ph,
+// which turns on the phone's copy of the states (home-phone.css); the phone's lines run on inside their block, so a block of
+// words rises or comes out of its mask as one; rises travel a little less; and a tap turns a charm where a hover does on the
+// board (a tap is also the click that makes it do its thing).
 
 export const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 export const wait = (ms: number) => new Promise<void>((res) => setTimeout(res, ms));
@@ -42,9 +47,13 @@ export const duration = (name: "text" | "card" | "line", fallback: number) =>
 
 export type Engine = ReturnType<typeof createEngine>;
 
-export function createEngine() {
+export function createEngine(o: { phone?: boolean } = {}) {
   const D = document;
   const R = D.documentElement;
+  const PH = !!o.phone;
+  // how far things rise on the phone's page, against the board's distances
+  const YS = PH ? 0.6 : 1;
+  if (PH) R.classList.add("m-ph");
   const cleanups: (() => void)[] = [];
   const timers = new Set<number>();
   let alive = true;
@@ -122,7 +131,7 @@ export function createEngine() {
       el.classList.add(o.fade ? "m-fd" : "m-rv");
       if (o.card) el.classList.add("m-card");
       el.style.setProperty("--d", `${(d0 + i * step).toFixed(3)}s`);
-      if (!o.fade) el.style.setProperty("--y", `${o.y ?? 28}px`);
+      if (!o.fade) el.style.setProperty("--y", `${((o.y ?? 28) * YS).toFixed(1)}px`);
       if (o.fd) el.style.setProperty("--fd", `${o.fd}s`);
     });
     return () => list.forEach((el) => el.classList.add("m-in"));
@@ -148,9 +157,10 @@ export function createEngine() {
       later(() => list.forEach((ln) => ln.classList.add("m-done")), total);
     };
   }
-  /** The lines of a block of words (Lines sets each line as its own .ln). */
+  /** The lines of a block of words (Lines sets each line as its own .ln; on the phone's page they run on, so the block). */
   const linesOf = (el: Element | null | undefined): HTMLElement[] => {
     if (!el) return [];
+    if (PH) return [el as HTMLElement];
     const kids = Array.from(el.querySelectorAll<HTMLElement>(":scope > .ln"));
     return kids.length ? kids : [el as HTMLElement];
   };
@@ -594,10 +604,12 @@ export function createEngine() {
   }
   const spin = (img: HTMLImageElement | null, dur?: number) => turner(img)?.spin(dur) ?? Promise.resolve();
 
-  /** Hover a charm: it turns once (and gives a little hop as it starts). */
+  /** Hover a charm: it turns once (and gives a little hop as it starts). On the phone's page a tap turns it, with its act. */
   function hoverTurn(b: Body) {
     const t = turner(b.img);
-    if (b.img)
+    if (!b.img) return;
+    if (PH) on(b.el, "click", () => void t?.spin());
+    else
       on(b.img, "pointerenter", () => {
         void t?.spin();
         b.kick("y", -95);
@@ -635,10 +647,14 @@ export function createEngine() {
     timers.clear();
     cleanups.splice(0).forEach((f) => f());
     R.classList.remove("grabbing");
+    // the phone's states let go: nothing that was still waiting to come in stays hidden
+    if (PH) R.classList.remove("m-ph");
   }
 
   return {
     Body,
+    /** Whether this is the phone layout's motion. */
+    phone: PH,
     zoom: () => Z,
     on,
     later,
