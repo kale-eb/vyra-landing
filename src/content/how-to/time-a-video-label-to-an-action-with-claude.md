@@ -44,6 +44,10 @@ Ask for saved timeline frames around both edges, then play the action. Spot chec
 
 Checked December 12, 2026. [Vyra’s public MCP tool reference](https://www.usevyra.com/docs/mcp/tools) supports the named read and edit operations. [Caleb’s headless release](https://www.usevyra.com/blog/vyra-mcp-v2) documents editing without an open Vyra browser. The example request is a brief to adapt, not a benchmark or a completed edit.
 
+## More specific editing jobs
+
+- [How to animate a mask reveal with Claude and Vyra](/how-to/animate-video-mask-reveal-with-claude)
+
 ## Related
 
 - /how-to/check-video-text-readability-with-claude

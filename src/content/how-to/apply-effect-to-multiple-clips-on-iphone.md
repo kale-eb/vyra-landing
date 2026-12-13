@@ -65,6 +65,12 @@ Set the adjustment layer to cover that section and check the frames on either si
 
 The [Vyra App Store listing and version history](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) support the native controls described above. [Caleb’s mobile introduction](https://www.usevyra.com/blog/vyra-mobile) describes the native app and its chat workflow. Checked November 14, 2026. The example brief is a starting point to review with your own material.
 
+## More specific editing jobs
+
+- [Can I import a LUT file in Vyra on iPhone?](/answers/import-lut-file-on-iphone)
+- [How to brighten one area of a video on iPhone](/how-to/brighten-one-area-with-masked-adjustment-on-iphone)
+- [How to grade footage while keeping video title colors unchanged](/how-to/grade-video-without-changing-title-colors-on-iphone)
+
 ## Related
 
 - /how-to/edit-travel-recap-on-iphone

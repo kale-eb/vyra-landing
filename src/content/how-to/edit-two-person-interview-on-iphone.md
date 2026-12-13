@@ -65,6 +65,10 @@ Use speaker labels when they help understanding, and verify every name before pu
 
 The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing operations and saving the result to Photos. Checked November 13, 2026. The sample brief is a starting point for your own footage.
 
+## More specific editing jobs
+
+- [Prompt for switching interview camera angles by transcript](/prompts/switch-interview-camera-angles-by-transcript)
+
 ## Related
 
 - /how-to/add-captions-to-videos-on-iphone

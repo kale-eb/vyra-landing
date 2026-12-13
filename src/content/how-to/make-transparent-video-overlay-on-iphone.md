@@ -47,6 +47,10 @@ Check the layer order and move the overlay or captions so the text stays readabl
 
 Checked November 19, 2026. Vyra’s in-app help sections “Editing tools on iPhone and Masks” support the controls and behavior described here. The [App Store listing and version history](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) identify the native app and its editing and export features. The example brief is a suggestion for your material. The related creator reel illustrates an existing edit.
 
+## More specific editing jobs
+
+- [How to remove black from a video overlay on iPhone](/how-to/remove-black-background-from-video-overlay-on-iphone)
+
 ## Related
 
 - /ai-video-editor-app

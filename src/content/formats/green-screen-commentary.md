@@ -79,6 +79,10 @@ Commentary on public posts is normal. Keep it attributed and add something the p
 **Where do captions go?**
 The side you're not on, below the key text. Never over the line you're pointing at.
 
+## More specific editing jobs
+
+- [How to remove a green-screen background in a Vyra edit](/how-to/remove-green-screen-background-on-iphone)
+
 ## Related
 
 - [Reaction video](/formats/reaction-video)
