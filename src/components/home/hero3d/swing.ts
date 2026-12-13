@@ -5,6 +5,8 @@ import { listeners } from "./events";
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const W = (2 * Math.PI) / 1.5, ZT = 0.075, LIM = 13; // 1.5 s a swing, lightly damped, at most 13 degrees
 const ART_W = 618; // the art box's width in the px of its data-keys (the phone layout draws the box at its own width)
+const EYE = [422.5, 72.2]; // the eyelet the keychain turns about (home.css .kc-keys transform-origin), in the same px
+const EDGE = 8; // how close (those px) its box may swing to the window's right edge
 
 export type SwingHandle = {
   start(): void;
@@ -18,7 +20,19 @@ export type SwingHandle = {
 export function mountSwing(art: HTMLElement, keys: HTMLElement): SwingHandle {
   const box = (art.dataset.keys || "0,0,0,0").split(",").map(Number);
   let th = 0, w = 0, last: number | null = null, t = 0, shown = 1e9, seen = true, px: number | null = null, pt = 0;
-  let running = false, raf = 0, shove = 0;
+  let running = false, raf = 0, shove = 0, right = LIM;
+  // how far it may swing right (degrees): on a window that ends close beside the board, only as far as keeps its box in it
+  const corners = [[box[2], box[1]], [box[2], box[3]], [box[0], box[3]]];
+  const fit = () => {
+    const r = art.getBoundingClientRect(), k = ART_W / (r.width || 1);
+    const edge = (document.documentElement.clientWidth - r.left) * k - EDGE;
+    const reach = (deg: number) => {
+      const t = (-deg * Math.PI) / 180;
+      return Math.max(...corners.map(([x, y]) => EYE[0] + (x - EYE[0]) * Math.cos(t) - (y - EYE[1]) * Math.sin(t)));
+    };
+    right = 0;
+    while (right < LIM && reach(right + 0.25) <= edge) right += 0.25;
+  };
   const local = (x: number, y: number) => {
     const r = art.getBoundingClientRect(), k = ART_W / (r.width || 1);
     return { x: (x - r.left) * k, y: (y - r.top) * k };
@@ -46,6 +60,7 @@ export function mountSwing(art: HTMLElement, keys: HTMLElement): SwingHandle {
     if (inside(p, 0)) w += (p.x < (box[0] + box[2]) / 2 ? -1 : 1) * 70;
   };
   art.addEventListener("click", click);
+  on(window, "resize", fit, { passive: true });
   const io = new IntersectionObserver((es) => (seen = es[es.length - 1].isIntersecting));
   io.observe(art);
   const tick = (now: number) => {
@@ -60,7 +75,7 @@ export function mountSwing(art: HTMLElement, keys: HTMLElement): SwingHandle {
       w += (-W * W * th - 2 * ZT * W * w + air) * h;
       th += w * h;
     }
-    th = clamp(th, -LIM, LIM);
+    th = clamp(th, -right, LIM);
     if (Math.abs(th - shown) > 0.004) {
       shown = th;
       keys.style.transform = `rotate(${th.toFixed(3)}deg)`;
@@ -79,6 +94,7 @@ export function mountSwing(art: HTMLElement, keys: HTMLElement): SwingHandle {
     start() {
       if (running) return;
       running = true;
+      fit();
       shove = window.setTimeout(() => (w -= 30), 560);
       raf = requestAnimationFrame(tick);
     },
