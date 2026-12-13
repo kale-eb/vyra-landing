@@ -114,6 +114,7 @@ body > .site-page { order: -1; }
   .site-page main .plate { zoom: .64; }
 }
 @media (max-width: 359.98px) {
+  .site-page main .plate:has(.plate-label.has-icon) { zoom: .62; }
   .site-page main .plate .g26 { font-size: 23px; }
   .site-page main .plate-label.has-icon { padding-inline: 14px; }
 }
