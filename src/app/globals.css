@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../components/site.css";
 
 /* Force dark mode to class-based only - prevents prefers-color-scheme from overriding light theme */
 @custom-variant dark (&:is(.dark *));

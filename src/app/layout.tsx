@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { HOME_FONTS } from "@/components/home/home-fonts";
 import { Analytics } from "@vercel/analytics/next";
 import { Suspense } from "react";
 import { PostHogInit } from "./posthog";
 import MetaPixel from "@/components/MetaPixel";
 import UtmCarry from "@/components/UtmCarry";
 import { SHARE_IMAGE, SHARE_IMAGE_TWITTER } from "@/lib/share-image";
+
+// Load the shared stylesheet first. Keeping the pill styles with the font
+// imports lets Next batch them on both the homepage and article routes.
 import "./globals.css";
+import { HOME_FONTS } from "@/components/home/home-fonts";
+import "@/components/home/nav-pill.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.usevyra.com"),

@@ -39,9 +39,9 @@
 
 /* Closing bundles the footer with the homepage's acquisition section. These pages have
    their own calls to action, so only show its footer and leave its name uncropped. */
-.site-footer .vs-closing, .site-footer .closing { padding-block: 0; }
+.site-page .site-footer :is(.vs-closing, .closing) { padding-block: 0; }
 .site-footer .closing > :not(.foot) { display: none; }
-.site-footer .foot { margin-top: 0; }
+.site-page .site-footer .foot { margin-top: 0; }
 /* Client navigation can insert the next page after Favente's existing button. */
 body:has(> favente-embed ~ .site-page) { display: flex; flex-direction: column; }
 body > .site-page { order: -1; }
@@ -443,7 +443,7 @@ body > .site-page { order: -1; }
 .missing main h1 { font-size: clamp(76px, 12vw, 128px); }
 .invite main [data-device] button { color: var(--brand-blue); background: var(--surface); border-color: transparent; }
 @media (max-width: 379.98px) {
-  .site-page .vpill-account { gap: 10px; padding-left: 8px; }
+  .site-page .vpill .vpill-account { gap: 10px; padding-left: 8px; }
   .site-page .vpill-account > .plate { zoom: .8; }
   .site-page .site-trail { row-gap: 6px; }
 }
