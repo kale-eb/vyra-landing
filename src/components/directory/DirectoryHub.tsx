@@ -1,5 +1,5 @@
 import SitePage from "@/components/SitePage";
-import Link from "next/link";
+import IntentLink from "../IntentLink";
 import { SECTIONS, SITE_URL, type Entry, type SectionKey } from "@/lib/content";
 
 function groupEntries(section: SectionKey, entries: Entry[]): { label: string; items: Entry[] }[] {
@@ -74,21 +74,13 @@ export default function DirectoryHub({ section, entries }: { section: SectionKey
             )}
             <div className="grid gap-4 sm:grid-cols-2">
               {g.items.map((e) => (
-                <Link
-                  key={e.url}
-                  href={e.url}
-                  className="group block site-card p-5"
-                >
-                  <h3 className="mb-1 group-hover:text-[var(--brand-blue)]">
-                    {e.title}
-                  </h3>
-                  <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">{e.description}</p>
+                <IntentLink key={e.url} href={e.url} className="site-card">
+                  <h3>{e.title}</h3>
+                  <p>{e.description}</p>
                   {e.reels.length > 0 && (
-                    <p className="mt-3 text-[14px] font-medium text-[var(--foreground-subtle)]">
-                      ▶ {e.reels.length} real {e.reels.length === 1 ? "example" : "examples"}
-                    </p>
+                    <p>▶ {e.reels.length} real {e.reels.length === 1 ? "example" : "examples"}</p>
                   )}
-                </Link>
+                </IntentLink>
               ))}
             </div>
           </section>
@@ -99,9 +91,9 @@ export default function DirectoryHub({ section, entries }: { section: SectionKey
           {Object.values(SECTIONS).map((s, i) => (
             <span key={s.key}>
               {i > 0 && " · "}
-              <Link href={`/${s.key}`} className="hover:text-[var(--foreground)]">
+              <IntentLink href={`/${s.key}`} className="hover:text-[var(--foreground)]">
                 {s.label}
-              </Link>
+              </IntentLink>
             </span>
           ))}
         </nav>

@@ -47,6 +47,8 @@ body:has(> favente-embed ~ .site-page) { display: flex; flex-direction: column; 
 body > .site-page { order: -1; }
 .site-footer .foot-links { border-top: 1px solid var(--edge); padding-top: 56px; }
 .site-footer .lnk:hover { color: var(--brand-blue); }
+/* Reserve the artwork’s exact space while the footer is off screen. */
+.site-footer .the-name { content-visibility: auto; aspect-ratio: 1200 / 441; }
 
 /* At the desktop breakpoint a scrollbar can leave clientWidth just below 1000.
    The homepage boot script then returns phone zoom for a desktop-width board. */
@@ -207,6 +209,9 @@ body > .site-page { order: -1; }
 @media (min-width: 640px) { .facts { grid-template-columns: 1fr 1fr; } }
 .jump-list { color: var(--foreground-subtle); margin: 24px 0 40px; font-size: 16px; line-height: 2; }
 .jump-list a { color: var(--brand-blue); }
+.hub .site-card { display: block; padding: 1.25rem; }
+.hub .site-card p { color: var(--foreground-muted); }
+.hub .site-card p + p { margin-top: .75rem; font-weight: 500; color: var(--foreground-subtle); }
 .hub .jump-list { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 15px; line-height: 1.5; }
 .hub .jump-list > span { display: flex; align-items: baseline; gap: 8px; color: #b6bac2; }
 .hub .jump-list > span:first-child::before { content: "·"; }
@@ -400,6 +405,18 @@ body > .site-page { order: -1; }
   }
   .doc-contents a { font-size: 15px; }
 }
+/* Keep the repeated API cells and inline examples small in both HTML and React data. */
+.docs-api main :not(pre) > code {
+  border-radius: .25rem;
+  background: var(--surface);
+  padding: .125rem .375rem;
+  font-size: 13px;
+  color: var(--foreground);
+}
+.api-table thead tr, .api-table tbody tr:not(:last-child) { border-bottom: 1px solid var(--surface-border); }
+.api-table thead tr { background: var(--surface); }
+.api-table td:first-child { color: var(--foreground); }
+
 .doc-code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

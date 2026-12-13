@@ -974,11 +974,7 @@ function A({ href, children }: { href: string; children: React.ReactNode }) {
 }
 
 function C({ children }: { children: React.ReactNode }) {
-  return (
-    <code className="rounded bg-[var(--surface)] px-1.5 py-0.5 text-[13px] text-[var(--foreground)]">
-      {children}
-    </code>
-  );
+  return <code>{children}</code>;
 }
 
 function Codes({ list }: { list: string[] }) {
@@ -1002,11 +998,11 @@ function Code({ children }: { children: React.ReactNode }) {
 function Table({ head, rows }: { head: React.ReactNode[]; rows: React.ReactNode[][] }) {
   return (
     <div tabIndex={0} className="overflow-x-auto rounded-xl border border-[var(--surface-border)] bg-white">
-      <table className="w-full border-collapse text-left text-[14px] leading-relaxed">
+      <table className="api-table border-collapse text-left">
         <thead>
-          <tr className="border-b border-[var(--surface-border)] bg-[var(--surface)]">
+          <tr>
             {head.map((cell, index) => (
-              <th scope="col" key={index} className="px-3 py-2.5 text-[13px] sm:px-4 font-semibold text-[var(--foreground)]">
+              <th scope="col" key={index}>
                 {cell}
               </th>
             ))}
@@ -1014,14 +1010,9 @@ function Table({ head, rows }: { head: React.ReactNode[]; rows: React.ReactNode[
         </thead>
         <tbody>
           {rows.map((row, rowIndex) => (
-            <tr key={rowIndex} className="border-b border-[var(--surface-border)] last:border-b-0">
+            <tr key={rowIndex}>
               {row.map((cell, index) => (
-                <td
-                  key={index}
-                  className={`px-3 py-2.5 align-top sm:px-4 ${index === 0 ? "text-[var(--foreground)]" : ""}`}
-                >
-                  {cell}
-                </td>
+                <td key={index}>{cell}</td>
               ))}
             </tr>
           ))}
