@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Charm, { type CharmKind } from "./home/Charm";
-import Footer from "./Footer";
+// Match HomePage's client import order so the shared navigation ships in one chunk.
 import Navbar from "./Navbar";
+import Footer from "./Footer";
+import HomeCtas from "./home/client/HomeCtas";
 import "./site.css";
 
 type Props = {
@@ -16,9 +18,10 @@ export default function SitePage({ sourcePage, className = "", trail, children }
   return (
     <div className={`site-page ${className}`}>
       {trail}
-      <Navbar sourcePage={sourcePage} />
+      <Navbar />
       <main>{children}</main>
       <Footer />
+      <HomeCtas sourcePage={sourcePage} />
     </div>
   );
 }
