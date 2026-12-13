@@ -42,6 +42,8 @@
 .site-footer .vs-closing, .site-footer .closing { padding-block: 0; }
 .site-footer .closing > :not(.foot) { display: none; }
 .site-footer .foot { margin-top: 0; }
+/* Favente floats over the last two links when it has no inline slot. Keep them reachable. */
+body:has(> favente-embed) .site-footer { padding-bottom: 80px; }
 .site-footer .foot-links { border-top: 1px solid var(--edge); padding-top: 56px; }
 .site-footer .lnk:hover { color: var(--brand-blue); }
 
@@ -264,7 +266,7 @@
 .questions .prose > p:last-child { margin-bottom: 0; }
 
 /* Monthly plans. Use an intrinsic grid so a narrow card never squeezes the checkmarks. */
-.pricing-page { --measure: clamp(58rem, 67vw, 75rem); }
+.pricing-page { --measure: clamp(58rem, 72vw, 75rem); }
 .price-intro { text-align: center; max-width: 38rem; margin: 0 auto clamp(32px, 4vw, 56px); }
 .plan-grid { display: grid; gap: clamp(14px, 1.25vw, 24px); grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .site-plan {
@@ -402,6 +404,9 @@
   font-size: 14px;
   line-height: 1.6;
   tab-size: 2;
+}
+@media (max-width: 639.98px) {
+  .doc-code { font-size: 13px; line-height: 1.65; padding: 14px; }
 }
 .doc-switcher { border: 1px solid var(--edge); border-radius: var(--round); overflow: hidden; }
 .doc-switcher button, .doc-path { cursor: pointer; }
