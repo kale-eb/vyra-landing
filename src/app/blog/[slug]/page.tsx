@@ -106,20 +106,18 @@ export default async function BlogPostPage({ params }: Params) {
         {post.source === "editor" ? <EditorArticle post={post} /> : <StructuredArticle post={post} />}
 
         <aside className="mt-16 border-t border-[var(--surface-border)] pt-10">
-          <h2 className="mb-4 text-[13px] font-semibold tracking-wide text-[var(--foreground-subtle)] uppercase">
-            More from the blog
-          </h2>
+          <h2 className="mb-4">More from the blog</h2>
           <div className="space-y-3">
             {more.map((o) => (
               <Link
                 key={o.slug}
                 href={o.url}
-                className="group block rounded-xl border border-[var(--surface-border)] bg-white p-5 transition-all duration-200 hover:border-[var(--surface-border-hover)] hover:shadow-md hover:shadow-black/[0.03]"
+                className="group block site-card p-5"
               >
                 <p className="mb-1 text-[12px] text-[var(--foreground-muted)]">
                   {KIND_LABEL[o.kind]} · {formatDate(o.date)}
                 </p>
-                <h3 className="mb-1 text-[15px] font-semibold text-[var(--foreground)] group-hover:text-[var(--brand-blue)]">
+                <h3 className="mb-1 group-hover:text-[var(--brand-blue)]">
                   {o.title}
                 </h3>
                 <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">
@@ -129,9 +127,9 @@ export default async function BlogPostPage({ params }: Params) {
             ))}
             <Link
               href="/"
-              className="group block rounded-xl border border-[var(--surface-border)] bg-white p-5 transition-all duration-200 hover:border-[var(--surface-border-hover)] hover:shadow-md hover:shadow-black/[0.03]"
+              className="group block site-card p-5"
             >
-              <h3 className="mb-1 text-[15px] font-semibold text-[var(--foreground)] group-hover:text-[var(--brand-blue)]">
+              <h3 className="mb-1 group-hover:text-[var(--brand-blue)]">
                 Try Vyra
               </h3>
               <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">
@@ -157,18 +155,16 @@ export default async function BlogPostPage({ params }: Params) {
 function EditorArticle({ post }: { post: Extract<BlogPost, { source: "editor" }> }) {
   return (
     <article>
-      <header className="mb-8">
+      <header className="post-header mb-8">
         <p className="mb-3 text-[13px] text-[var(--foreground-muted)]">
-          <span className="font-semibold tracking-wide text-[var(--brand-blue)] uppercase">
+          <span className="font-semibold tracking-wide text-[var(--brand-blue)]">
             {KIND_LABEL[post.kind]}
           </span>
           <span className="mx-1.5 text-[var(--foreground-subtle)]">·</span>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
         </p>
-        <h1 className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          {post.title}
-        </h1>
-        <p className="text-[17px] leading-relaxed text-[var(--foreground-muted)]">{post.description}</p>
+        <h1>{post.title}</h1>
+        <p className="lead">{post.description}</p>
         {post.author && (
           <p className="mt-4 text-[13px] text-[var(--foreground-muted)]">By {post.author}</p>
         )}
@@ -190,13 +186,11 @@ function EditorArticle({ post }: { post: Extract<BlogPost, { source: "editor" }>
 function StructuredArticle({ post: { post } }: { post: Extract<BlogPost, { source: "structured" }> }) {
   return (
     <article>
-      <header className="mb-10">
-        <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">
+      <header className="post-header mb-10">
+        <p className="mb-3 text-[14px] text-[var(--foreground-subtle)]">
           {post.kicker}
         </p>
-        <h1 className="mb-6 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          {post.title}
-        </h1>
+        <h1>{post.title}</h1>
         <div className="space-y-4 text-[16px] leading-relaxed text-[var(--foreground-muted)]">
           {post.intro.map((p, i) => (
             <p key={i}>{p}</p>
@@ -204,7 +198,7 @@ function StructuredArticle({ post: { post } }: { post: Extract<BlogPost, { sourc
         </div>
       </header>
 
-      <div className="space-y-10 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+      <div className="space-y-10 text-[var(--foreground-muted)]">
         {post.sections.map((section, i) => (
           <SectionRenderer key={i} section={section} />
         ))}
@@ -218,9 +212,7 @@ function SectionRenderer({ section }: { section: Section }) {
     return (
       <section>
         {section.heading && (
-          <h2 className="mb-4 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
-            {section.heading}
-          </h2>
+          <h2 className="mb-4">{section.heading}</h2>
         )}
         <div className="space-y-4">
           {section.paragraphs.map((p, i) => (
@@ -235,9 +227,7 @@ function SectionRenderer({ section }: { section: Section }) {
     return (
       <section>
         {section.heading && (
-          <h2 className="mb-4 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
-            {section.heading}
-          </h2>
+          <h2 className="mb-4">{section.heading}</h2>
         )}
         {section.caption && (
           <p className="mb-4 text-[14px] text-[var(--foreground-subtle)]">
@@ -290,14 +280,14 @@ function SectionRenderer({ section }: { section: Section }) {
     return (
       <section>
         {section.heading && (
-          <h2 className="mb-6 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+          <h2 className="mb-6">
             {section.heading}
           </h2>
         )}
         <div className="space-y-6">
           {section.items.map((item, i) => (
             <div key={i}>
-              <h3 className="mb-2 text-[16px] font-semibold text-[var(--foreground)]">
+              <h3 className="mb-2">
                 {item.q}
               </h3>
               <p className="text-[15px] leading-relaxed text-[var(--foreground-muted)]">
@@ -315,9 +305,7 @@ function SectionRenderer({ section }: { section: Section }) {
     return (
       <section>
         {section.heading && (
-          <h2 className="mb-4 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
-            {section.heading}
-          </h2>
+          <h2 className="mb-4">{section.heading}</h2>
         )}
         <ListTag
           className={`space-y-3 pl-6 ${
@@ -338,7 +326,7 @@ function SectionRenderer({ section }: { section: Section }) {
     return (
       <section>
         {section.heading && (
-          <h2 className="mb-6 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+          <h2 className="mb-6">
             {section.heading}
           </h2>
         )}
@@ -353,7 +341,7 @@ function SectionRenderer({ section }: { section: Section }) {
                   <FeatureIconSvg name={item.icon} />
                 </div>
               )}
-              <h3 className="mb-1.5 text-[15px] font-semibold text-[var(--foreground)]">
+              <h3 className="mb-1.5">
                 {item.title}
               </h3>
               <p className="text-[14px] leading-relaxed text-[var(--foreground-muted)]">
@@ -370,7 +358,7 @@ function SectionRenderer({ section }: { section: Section }) {
     return (
       <section>
         {section.heading && (
-          <h2 className="mb-6 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
+          <h2 className="mb-6">
             {section.heading}
           </h2>
         )}
@@ -384,7 +372,7 @@ function SectionRenderer({ section }: { section: Section }) {
                 {i + 1}
               </div>
               <div>
-                <h3 className="mb-1 text-[15px] font-semibold text-[var(--foreground)]">
+                <h3 className="mb-1">
                   {item.title}
                 </h3>
                 <p className="text-[14px] leading-relaxed text-[var(--foreground-muted)]">
@@ -420,7 +408,7 @@ function SectionRenderer({ section }: { section: Section }) {
 
             {/* MCP node */}
             <div className="flex flex-col items-center justify-center gap-1 rounded-xl border border-[var(--brand-blue)]/30 bg-[var(--brand-blue)]/10 px-5 py-4 text-center">
-              <div className="text-[10px] font-bold tracking-wider text-[var(--brand-blue)] uppercase">
+              <div className="text-[10px] font-bold tracking-wider text-[var(--brand-blue)]">
                 Protocol
               </div>
               <div className="text-[18px] font-bold text-[var(--foreground)]">
@@ -433,7 +421,7 @@ function SectionRenderer({ section }: { section: Section }) {
 
             {/* Target */}
             <div className="flex flex-col items-center justify-center rounded-xl border border-[var(--surface-border)] bg-[var(--foreground)] px-6 py-4 text-center text-white sm:min-w-[140px]">
-              <div className="text-[10px] font-bold tracking-wider text-white/60 uppercase">
+              <div className="text-[10px] font-bold tracking-wider text-white/60">
                 Editor
               </div>
               <div
@@ -457,9 +445,7 @@ function SectionRenderer({ section }: { section: Section }) {
     return (
       <section>
         {section.heading && (
-          <h2 className="mb-4 text-2xl font-semibold tracking-tight text-[var(--foreground)]">
-            {section.heading}
-          </h2>
+          <h2 className="mb-4">{section.heading}</h2>
         )}
         {section.caption && (
           <p className="mb-4 text-[14px] text-[var(--foreground-subtle)]">
@@ -477,7 +463,7 @@ function SectionRenderer({ section }: { section: Section }) {
               }`}
             >
               <div className="mb-3 flex items-center justify-between">
-                <div className="text-[13px] font-semibold tracking-wide text-[var(--foreground-subtle)] uppercase">
+                <div className="text-[13px] font-semibold tracking-wide text-[var(--foreground-subtle)]">
                   {col.label}
                 </div>
                 {col.highlight && (

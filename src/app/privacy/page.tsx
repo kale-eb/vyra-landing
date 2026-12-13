@@ -14,17 +14,15 @@ export default function PrivacyPage() {
   return (
     <>
       <SitePage sourcePage="/privacy" className="legal">
-        <h1 className="mb-2 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          Privacy Policy
-        </h1>
+        <h1>Privacy Policy</h1>
         <p className="mb-12 text-[15px] text-[var(--foreground-subtle)]">
           Effective Date: December 12, 2026
         </p>
 
-        <div className="space-y-10 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+        <div className="space-y-10 text-[var(--foreground-muted)]">
           {/* 1 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               1. Introduction
             </h2>
             <p>
@@ -39,7 +37,7 @@ export default function PrivacyPage() {
 
           {/* 2 - the trust section, up front on purpose */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               2. Your Videos &amp; Content - Our Core Commitment
             </h2>
             <p className="mb-3">
@@ -109,11 +107,11 @@ export default function PrivacyPage() {
 
           {/* 3 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               3. Information We Collect
             </h2>
 
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               Account Information
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -126,7 +124,7 @@ export default function PrivacyPage() {
               </li>
             </ul>
 
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               Content You Create
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -135,7 +133,7 @@ export default function PrivacyPage() {
               <li>Video editor compositions and exports</li>
             </ul>
 
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               Usage Data
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -143,7 +141,7 @@ export default function PrivacyPage() {
               <li>Performance and reliability metrics</li>
             </ul>
 
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               Device &amp; Advertising Data (iPhone app)
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -154,7 +152,7 @@ export default function PrivacyPage() {
               <li>Whether you installed and opened the app after seeing an ad, signed up, finished your first export, or purchased a subscription</li>
             </ul>
 
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               Payment Information
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -169,7 +167,7 @@ export default function PrivacyPage() {
 
           {/* 4 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               4. How We Use Your Information
             </h2>
             <ul className="list-disc space-y-1 pl-6">
@@ -192,7 +190,7 @@ export default function PrivacyPage() {
 
           {/* 5 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               5. Service Providers (Sub-Processors)
             </h2>
             <p className="mb-3">
@@ -280,7 +278,7 @@ export default function PrivacyPage() {
 
           {/* 6 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               6. Third-Party Agent Access (MCP)
             </h2>
             <p className="mb-3">
@@ -317,7 +315,7 @@ export default function PrivacyPage() {
 
           {/* 7 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               7. Connected Instagram Accounts
             </h2>
             <p className="mb-3">
@@ -325,7 +323,7 @@ export default function PrivacyPage() {
               Business) in Account &rarr; Instagram. Vyra only reads and acts on
               the account you connect, and only for you.
             </p>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               What we access
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -336,14 +334,14 @@ export default function PrivacyPage() {
               <li>Your direct messages: who each conversation is with (their username and, when Instagram gives it, follower count), and the messages&apos; text, sender and time.</li>
               <li>For automations: whether a message Vyra sent was seen, reactions to messages, buttons or quick replies people tap, and the link or ad that opened a conversation. When an automation is limited to followers, Vyra checks through Instagram whether the person who messaged you follows you.</li>
             </ul>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               How we get it
             </h3>
             <ul className="list-disc space-y-1 pl-6">
               <li>When you connect, we read your newest 100 posts with their numbers, the comments on your posts from the last 30 days, and your account&apos;s numbers for the last 90 days. We don&apos;t read your past direct messages.</li>
               <li>After that, Instagram sends Vyra new comments and direct messages as they arrive, and we read more when you or the assistant ask for it.</li>
             </ul>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               How we use it
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -359,7 +357,7 @@ export default function PrivacyPage() {
                 used to train AI models.
               </span>
             </p>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               How long we keep it
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -368,7 +366,7 @@ export default function PrivacyPage() {
               <li>Lists the assistant saves while working (for example, comments it picked out) are deleted after 7 days.</li>
               <li>A record of each automated action (who it went to, the message, and how they responded) is kept while you&apos;re connected, so you and the assistant can see how automations do.</li>
             </ul>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               Deleting it
             </h3>
             <p>
@@ -389,7 +387,7 @@ export default function PrivacyPage() {
 
           {/* 8 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               8. Connected TikTok Accounts
             </h2>
             <p className="mb-3">
@@ -398,7 +396,7 @@ export default function PrivacyPage() {
               post to TikTok. You can connect more than one. Vyra only reads and
               acts on the accounts you connect, and only for you.
             </p>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               What we access
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -408,7 +406,7 @@ export default function PrivacyPage() {
               <li>Before each post, what TikTok lets your account post right now: who can watch, whether comments, Duet and Stitch are allowed, and the longest video allowed.</li>
               <li>The posts and drafts Vyra sends for you: whether each is a post or a draft, which video and project it came from, whether it went through (and TikTok&apos;s reason if it didn&apos;t), and its TikTok ID and link once TikTok gives them. For a post, also its caption, who can watch it, your comment, Duet and Stitch settings, and your content disclosure choices.</li>
             </ul>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               How we get it
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -416,7 +414,7 @@ export default function PrivacyPage() {
               <li>After that, Vyra reads your numbers and public videos from TikTok only when you or the assistant ask about your TikTok.</li>
               <li>Before each post, Vyra asks TikTok what your account can post right now.</li>
             </ul>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               How we use it
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -432,7 +430,7 @@ export default function PrivacyPage() {
                 used to train AI models.
               </span>
             </p>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               How long we keep it
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -442,7 +440,7 @@ export default function PrivacyPage() {
               <li>Tables the assistant saves while working with your TikTok data: until you delete them or disconnect your last TikTok account.</li>
               <li>The record of each post and draft Vyra sent for you: kept with your Vyra account, so you and the assistant can see what was sent. It stays after you disconnect, until you delete your Vyra account or ask us to delete it.</li>
             </ul>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               Comments and insights (TikTok&apos;s business features)
             </h3>
             <p className="mb-3">
@@ -502,7 +500,7 @@ export default function PrivacyPage() {
                 keeps them in memory for up to 10 minutes.
               </li>
             </ul>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               Deleting it
             </h3>
             <p>
@@ -532,7 +530,7 @@ export default function PrivacyPage() {
 
           {/* 9 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               9. Connected YouTube and Google Drive Accounts
             </h2>
             <p className="mb-3">
@@ -549,7 +547,7 @@ export default function PrivacyPage() {
               and Google&apos;s use of your data is described in the{" "}
               <a href="https://policies.google.com/privacy" className="text-[var(--brand-blue)] underline decoration-[var(--brand-blue)]/30 underline-offset-2 transition-colors hover:text-[var(--brand-blue-hover)]">Google Privacy Policy</a>.
             </p>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               What we access
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -559,7 +557,7 @@ export default function PrivacyPage() {
               <li>Google Drive, when you or the assistant ask: the names, types, sizes, dates and folders of your files and of files shared with you, Drive&apos;s search results, and the contents of the files you choose to use or open.</li>
               <li>Your Google sign-in for these accounts is held, encrypted, by Composio, the service Vyra uses to connect them (section 5). Vyra itself doesn&apos;t store your Google password or tokens.</li>
             </ul>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               How we use it
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -581,7 +579,7 @@ export default function PrivacyPage() {
                 requires it.
               </span>
             </p>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               How long we keep it
             </h3>
             <ul className="list-disc space-y-1 pl-6">
@@ -592,7 +590,7 @@ export default function PrivacyPage() {
               <li>Drive files you bring into Vyra become part of your projects and library, like any upload, until you delete them.</li>
               <li>Tables the assistant saves while working with your YouTube data: until you delete them or disconnect.</li>
             </ul>
-            <h3 className="mt-4 mb-2 text-[15px] font-semibold text-[var(--foreground)]">
+            <h3 className="mt-4 mb-2">
               Deleting it
             </h3>
             <p>
@@ -618,7 +616,7 @@ export default function PrivacyPage() {
 
           {/* 10 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               10. Advertising &amp; Attribution
             </h2>
             <p className="mb-3">
@@ -680,7 +678,7 @@ export default function PrivacyPage() {
 
           {/* 11 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               11. Data Sharing
             </h2>
             <p className="mb-3">
@@ -720,7 +718,7 @@ export default function PrivacyPage() {
 
           {/* 12 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               12. Data Security
             </h2>
             <p>
@@ -735,7 +733,7 @@ export default function PrivacyPage() {
 
           {/* 13 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               13. International Data Transfers
             </h2>
             <p>
@@ -751,7 +749,7 @@ export default function PrivacyPage() {
 
           {/* 14 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               14. Cookies &amp; Local Storage
             </h2>
             <p>
@@ -763,7 +761,7 @@ export default function PrivacyPage() {
 
           {/* 15 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               15. Data Retention
             </h2>
             <p>
@@ -785,7 +783,7 @@ export default function PrivacyPage() {
 
           {/* 16 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               16. Your Rights
             </h2>
             <p className="mb-2">
@@ -822,7 +820,7 @@ export default function PrivacyPage() {
 
           {/* 17 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               17. Children&apos;s Privacy
             </h2>
             <p>
@@ -835,7 +833,7 @@ export default function PrivacyPage() {
 
           {/* 18 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               18. Changes to This Policy
             </h2>
             <p>
@@ -851,7 +849,7 @@ export default function PrivacyPage() {
 
           {/* 19 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               19. Contact Us
             </h2>
             <p>Questions about this Privacy Policy? Contact us at:</p>

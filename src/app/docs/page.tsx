@@ -79,9 +79,7 @@ export default function DocsPage() {
   return (
     <>
       <SitePage sourcePage="/docs" className="docs-index">
-        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          Documentation
-        </h1>
+        <h1>Documentation</h1>
         <p className="mb-12 text-[15px] text-[var(--foreground-muted)]">
           Guides and resources for getting the most out of Vyra.
         </p>
@@ -91,13 +89,13 @@ export default function DocsPage() {
             <Link
               key={guide.href}
               href={guide.href}
-              className="group flex items-start gap-4 rounded-xl border border-[var(--surface-border)] bg-white p-5 transition-all duration-200 hover:border-[var(--surface-border-hover)] hover:shadow-md hover:shadow-black/[0.03]"
+              className="group flex items-start gap-4 site-card p-5"
             >
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface)]">
                 <guide.icon className="h-5 w-5 text-[var(--foreground-muted)]" />
               </div>
               <div>
-                <h2 className="mb-1 text-[15px] font-semibold text-[var(--foreground)] group-hover:text-[var(--brand-blue)]">
+                <h2 className="mb-1 group-hover:text-[var(--brand-blue)]">
                   {guide.title}
                 </h2>
                 <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">
@@ -109,7 +107,7 @@ export default function DocsPage() {
         </div>
 
         <section className="mt-12">
-          <h2 className="mb-4 text-xl font-semibold text-[var(--foreground)]">Finish your edit</h2>
+          <h2 className="mb-4">Finish your edit</h2>
           <ul className="grid gap-4 sm:grid-cols-2">
             {[
               ["/features/ai-captions", "Choose and correct captions", "Pick the audio source, word grouping and style, then fix the words that need it."],
@@ -119,7 +117,7 @@ export default function DocsPage() {
             ].map(([href, title, description]) => (
               <li key={href}>
                 <Link href={href} className="block h-full rounded-xl border border-[var(--surface-border)] bg-white p-5 hover:border-[var(--surface-border-hover)]">
-                  <h3 className="font-semibold text-[var(--foreground)]">{title}</h3>
+                  <h3>{title}</h3>
                   <p className="mt-2 text-[13px] leading-relaxed text-[var(--foreground-muted)]">{description}</p>
                 </Link>
               </li>

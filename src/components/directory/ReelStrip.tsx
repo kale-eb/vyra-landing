@@ -7,7 +7,7 @@ export default function ReelStrip({ reels, heading }: { reels: Reel[]; heading?:
   return (
     <section className="my-10">
       <div className="mb-4 flex items-baseline justify-between gap-4">
-        <h2 className="text-[13px] font-semibold tracking-wide text-[var(--foreground-subtle)] uppercase">
+        <h2>
           {heading ?? "Real examples from @sulansart"}
         </h2>
         <a

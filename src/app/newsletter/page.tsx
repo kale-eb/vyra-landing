@@ -30,11 +30,9 @@ export default function NewsletterIndex() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SitePage sourcePage="/newsletter" className="site-wide letters">
-        <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">Viral by Vyra</p>
-        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          {TITLE}
-        </h1>
-        <p className="mb-4 max-w-2xl text-[16px] leading-relaxed text-[var(--foreground-muted)]">{DESCRIPTION}</p>
+        <p className="mb-3 text-[14px] text-[var(--foreground-subtle)]">Viral by Vyra</p>
+        <h1>{TITLE}</h1>
+        <p className="mb-4 max-w-2xl lead">{DESCRIPTION}</p>
         <p className="mb-12 text-[14px] text-[var(--foreground-subtle)]">
           New letters go out by email first.{" "}
           <a href="https://newsletter.usevyra.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--foreground)]">
@@ -43,14 +41,14 @@ export default function NewsletterIndex() {
         </p>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => (
-            <Link key={p.slug} href={`/newsletter/${p.slug}`} className="group block overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-white transition-all duration-200 hover:border-[var(--surface-border-hover)] hover:shadow-md hover:shadow-black/[0.03]">
+            <Link key={p.slug} href={`/newsletter/${p.slug}`} className="group block overflow-hidden site-card">
               {p.cover && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={p.cover} alt={p.title} className="aspect-[16/9] w-full object-cover" loading="lazy" />
               )}
               <div className="p-5">
-                <p className="mb-2 text-[12px] text-[var(--foreground-subtle)]">Issue {p.issue} · {p.date}</p>
-                <h2 className="mb-1 text-[16px] font-semibold text-[var(--foreground)] group-hover:text-[var(--brand-blue)]">{p.title}</h2>
+                <p className="mb-2 card-date text-[var(--foreground-subtle)]">Issue {p.issue} · {p.date}</p>
+                <h2 className="mb-1 group-hover:text-[var(--brand-blue)]">{p.title}</h2>
                 <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">{p.subtitle}</p>
               </div>
             </Link>

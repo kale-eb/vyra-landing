@@ -58,7 +58,7 @@ export default async function CodePage({ params }: Props) {
       <SitePage sourcePage="/i/[code]" className="invite">
         {link && offer ? (
           <>
-            <h1 className="text-[34px] leading-[1.08] font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
+            <h1 className="leading-[1.08]">
               {offer.headline}
             </h1>
             <p className="mt-4 text-[16px] leading-[1.6] text-[var(--foreground-muted)]">{offer.detail}</p>
@@ -80,7 +80,7 @@ export default async function CodePage({ params }: Props) {
           </>
         ) : (
           <>
-            <h1 className="text-[34px] leading-[1.08] font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
+            <h1 className="leading-[1.08]">
               This code isn&apos;t active
             </h1>
             <p className="mt-4 text-[16px] leading-[1.6] text-[var(--foreground-muted)]">

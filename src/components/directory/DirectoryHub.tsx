@@ -49,15 +49,13 @@ export default function DirectoryHub({ section, entries }: { section: SectionKey
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SitePage sourcePage={`/${section}`} className="site-wide hub">
-        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          {meta.title}
-        </h1>
-        <p className="mb-4 max-w-2xl text-[16px] leading-relaxed text-[var(--foreground-muted)]">{meta.description}</p>
+        <h1>{meta.title}</h1>
+        <p className="mb-4 max-w-2xl lead">{meta.description}</p>
         {meta.intro && (
           <p className="mb-10 max-w-2xl text-[15px] leading-relaxed text-[var(--foreground-muted)]">{meta.intro}</p>
         )}
         {groups.length > 1 && (
-          <p className="mb-10 text-[13px] text-[var(--foreground-subtle)]">
+          <p className="jump-list">
             {groups.map((g, i) => (
               <span key={g.label}>
                 {i > 0 && " · "}
@@ -72,21 +70,21 @@ export default function DirectoryHub({ section, entries }: { section: SectionKey
         {groups.map((g) => (
           <section key={g.label || "all"} id={g.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")} className="mb-12 scroll-mt-24">
             {g.label && (
-              <h2 className="mb-4 text-[13px] font-semibold tracking-wide text-[var(--foreground-subtle)] uppercase">{g.label}</h2>
+              <h2 className="mb-4">{g.label}</h2>
             )}
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               {g.items.map((e) => (
                 <Link
                   key={e.url}
                   href={e.url}
-                  className="group block rounded-xl border border-[var(--surface-border)] bg-white p-5 transition-all duration-200 hover:border-[var(--surface-border-hover)] hover:shadow-md hover:shadow-black/[0.03]"
+                  className="group block site-card p-5"
                 >
-                  <h3 className="mb-1 text-[15px] font-semibold text-[var(--foreground)] group-hover:text-[var(--brand-blue)]">
+                  <h3 className="mb-1 group-hover:text-[var(--brand-blue)]">
                     {e.title}
                   </h3>
                   <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">{e.description}</p>
                   {e.reels.length > 0 && (
-                    <p className="mt-3 text-[11px] font-semibold tracking-wide text-[var(--foreground-subtle)] uppercase">
+                    <p className="mt-3 text-[14px] font-medium text-[var(--foreground-subtle)]">
                       ▶ {e.reels.length} real {e.reels.length === 1 ? "example" : "examples"}
                     </p>
                   )}
@@ -96,7 +94,7 @@ export default function DirectoryHub({ section, entries }: { section: SectionKey
           </section>
         ))}
 
-        <nav className="mt-8 border-t border-[var(--surface-border)] pt-8 text-[13px] text-[var(--foreground-subtle)]">
+        <nav className="mt-8 border-t border-[var(--surface-border)] pt-8 text-[15px] text-[var(--foreground-subtle)]">
           Browse:{" "}
           {Object.values(SECTIONS).map((s, i) => (
             <span key={s.key}>

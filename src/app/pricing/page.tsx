@@ -64,9 +64,7 @@ export default function PricingPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />
       ))}
       <SitePage sourcePage="/pricing" className="site-wide pricing-page">
-        <h1 className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          Pricing
-        </h1>
+        <h1>Pricing</h1>
         <p className="mb-12 max-w-2xl text-[17px] leading-relaxed text-[var(--foreground-muted)]">
           Prices are in USD, billed monthly. Bring the AI you already pay for, or use ours. The web app has a 3-day free trial, cancel anytime.
         </p>
@@ -74,7 +72,7 @@ export default function PricingPage() {
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {PLANS.map((p) => (
             <div key={p.name} className="flex flex-col rounded-2xl border border-[var(--surface-border)] bg-white p-6">
-              <h2 className="text-[15px] font-semibold text-[var(--foreground)]">{p.name}</h2>
+              <h2>{p.name}</h2>
               <p className="mt-2 text-4xl font-bold tracking-tight text-[var(--foreground)]">
                 ${p.price}
                 <span className="text-[14px] font-medium text-[var(--foreground-subtle)]">/mo</span>
@@ -97,11 +95,11 @@ export default function PricingPage() {
         </div>
 
         <section className="mt-16 max-w-3xl">
-          <h2 className="mb-6 text-2xl font-semibold tracking-tight text-[var(--foreground)]">FAQ</h2>
+          <h2 className="mb-6">FAQ</h2>
           <div className="space-y-6">
             {FAQ.map((f) => (
               <div key={f.q}>
-                <h3 className="mb-2 text-[16px] font-semibold text-[var(--foreground)]">{f.q}</h3>
+                <h3 className="mb-2">{f.q}</h3>
                 <p className="text-[15px] leading-relaxed text-[var(--foreground-muted)]">{f.a}</p>
               </div>
             ))}

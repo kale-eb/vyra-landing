@@ -62,10 +62,8 @@ export default function ReviewsPage() {
     <>
       {firstParty.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
       <SitePage sourcePage="/reviews" className="site-wide reviews-page">
-        <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">Reviews</p>
-        <h1 className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          What creators say about Vyra
-        </h1>
+        <p className="mb-3 text-[14px] text-[var(--foreground-subtle)]">Reviews</p>
+        <h1>What creators say about Vyra</h1>
         <p className="mb-10 text-[17px] leading-relaxed text-[var(--foreground-muted)]">{DESCRIPTION}</p>
         <div className="space-y-4">
           {items.map((r, i) => (

@@ -15,9 +15,7 @@ export default function FirstProjectPage() {
   return (
     <>
       <SitePage sourcePage="/docs/first-project" className="docs" trail={<Breadcrumbs items={[{ href: "/docs", label: "Docs" }]} />}>
-        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          Your First Project
-        </h1>
+        <h1>Your First Project</h1>
         <p className="mb-8 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
           A step-by-step walkthrough from signing up to your first export. Vyra&apos;s AI
           comes two ways - pick the path that matches your plan:
@@ -42,7 +40,7 @@ export default function FirstProjectPage() {
 
 function AiSteps() {
   return (
-    <div className="space-y-12 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+    <div className="space-y-12 text-[var(--foreground-muted)]">
       <Step number={1} title="Create an account">
         <p>
           Head to{" "}
@@ -187,7 +185,7 @@ function AiSteps() {
 
 function McpSteps() {
   return (
-    <div className="space-y-12 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+    <div className="space-y-12 text-[var(--foreground-muted)]">
       <Step number={1} title="Create an account">
         <p>
           Head to{" "}
@@ -353,7 +351,7 @@ function Step({ number, title, children }: { number: number; title: string; chil
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--surface-border)] bg-[var(--surface)] text-[14px] font-bold text-[var(--foreground-muted)]">
           {number}
         </div>
-        <h2 className="text-xl font-semibold text-[var(--foreground)]">{title}</h2>
+        <h2>{title}</h2>
       </div>
       <div className="pl-[52px]">
         {children}
@@ -395,7 +393,7 @@ function DocImage({ src, alt }: { src: string; alt: string }) {
 function AreaCard({ title, description }: { title: string; description: string }) {
   return (
     <div className="rounded-xl border border-[var(--surface-border)] bg-white p-4">
-      <h4 className="mb-1 text-[14px] font-semibold text-[var(--foreground)]">{title}</h4>
+      <h4 className="mb-1">{title}</h4>
       <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">{description}</p>
     </div>
   );

@@ -15,14 +15,14 @@ function textOf(node: React.ReactNode): string {
 
 const components: Components = {
   h2: ({ children }) => (
-    <h2 className="mt-12 mb-4 text-2xl font-semibold tracking-tight text-[var(--foreground)] first:mt-0">
+    <h2 className="mt-12 mb-4 first:mt-0">
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="mt-8 mb-2 text-[17px] font-semibold text-[var(--foreground)]">{children}</h3>
+    <h3 className="mt-8 mb-2">{children}</h3>
   ),
-  p: ({ children }) => <p className="my-4 leading-[1.8]">{children}</p>,
+  p: ({ children }) => <p className="my-4">{children}</p>,
   strong: ({ children }) => <strong className="font-semibold text-[var(--foreground)]">{children}</strong>,
   a: ({ href, children }) => {
     const h = String(href ?? "");
@@ -77,7 +77,7 @@ const components: Components = {
 
 export default function Markdown({ source }: { source: string }) {
   return (
-    <div className="text-[15px] text-[var(--foreground-muted)]">
+    <div className="prose">
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
         {source}
       </ReactMarkdown>

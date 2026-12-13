@@ -49,11 +49,9 @@ export default function GlossaryPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />
       ))}
       <SitePage sourcePage="/glossary" className="glossary">
-        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          {meta.title}
-        </h1>
-        <p className="mb-6 text-[16px] leading-relaxed text-[var(--foreground-muted)]">{meta.description}</p>
-        <p className="mb-12 text-[13px] text-[var(--foreground-subtle)]">
+        <h1>{meta.title}</h1>
+        <p className="mb-6 lead">{meta.description}</p>
+        <p className="jump-list">
           {letters.map((l, i) => (
             <span key={l}>
               {i > 0 && " · "}
@@ -66,16 +64,16 @@ export default function GlossaryPage() {
 
         {letters.map((l) => (
           <section key={l} id={`letter-${l}`} className="mb-10 scroll-mt-24">
-            <h2 className="mb-4 text-[13px] font-semibold tracking-wide text-[var(--foreground-subtle)] uppercase">{l}</h2>
+            <h2 className="mb-4">{l}</h2>
             <dl className="space-y-6">
               {terms
                 .filter((t) => t.title[0].toUpperCase() === l)
                 .map((t) => (
-                  <div key={t.slug} id={t.slug} className="scroll-mt-24 rounded-xl border border-[var(--surface-border)] bg-white p-5">
-                    <dt className="mb-1 text-[16px] font-semibold text-[var(--foreground)]">
+                  <div key={t.slug} id={t.slug} className="definition">
+                    <dt className="font-display">
                       <a href={`#${t.slug}`} className="hover:text-[var(--brand-blue)]">{t.title}</a>
                     </dt>
-                    <dd className="text-[14px] leading-relaxed text-[var(--foreground-muted)]">
+                    <dd className="text-[var(--foreground-muted)]">
                       <p className="mb-2 text-[var(--foreground)]">{t.description}</p>
                       <Markdown source={t.body.replace(/^\*\*[^*]+\*\*\s*\n?/, "")} />
                     </dd>

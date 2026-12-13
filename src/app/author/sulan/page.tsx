@@ -30,10 +30,8 @@ export default function AuthorPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SitePage sourcePage="/author/sulan" className="author-page">
-        <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">Author</p>
-        <h1 className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          Sulan Zhang
-        </h1>
+        <p className="mb-3 text-[14px] text-[var(--foreground-subtle)]">Author</p>
+        <h1>Sulan Zhang</h1>
         <p className="text-[17px] leading-relaxed text-[var(--foreground-muted)]">{DESCRIPTION}</p>
         <p className="mt-4 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
           Sulan builds Vyra in San Francisco and posts painting videos, vlogs, and talking heads to{" "}
@@ -46,17 +44,15 @@ export default function AuthorPage() {
 
         {recent.length > 0 && (
           <section className="mt-12">
-            <h2 className="mb-4 text-[13px] font-semibold tracking-wide text-[var(--foreground-subtle)] uppercase">
-              Guides with her examples
-            </h2>
+            <h2 className="mb-4">Guides with her examples</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {recent.map((e) => (
                 <Link
                   key={e.url}
                   href={e.url}
-                  className="group block rounded-xl border border-[var(--surface-border)] bg-white p-5 transition-all hover:border-[var(--surface-border-hover)] hover:shadow-md hover:shadow-black/[0.03]"
+                  className="group block site-card p-5"
                 >
-                  <h3 className="mb-1 text-[15px] font-semibold text-[var(--foreground)] group-hover:text-[var(--brand-blue)]">{e.title}</h3>
+                  <h3 className="mb-1 group-hover:text-[var(--brand-blue)]">{e.title}</h3>
                   <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">{e.description}</p>
                 </Link>
               ))}

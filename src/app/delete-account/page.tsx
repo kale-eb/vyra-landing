@@ -17,17 +17,15 @@ export default function DeleteAccountPage() {
   return (
     <>
       <SitePage sourcePage="/delete-account" className="legal">
-        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          Delete your Vyra account
-        </h1>
-        <p className="mb-12 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+        <h1>Delete your Vyra account</h1>
+        <p className="mb-12 lead">
           You can delete your Vyra account and its data at any time, whether you
           use Vyra on Android, iPhone, or the web.
         </p>
 
-        <div className="space-y-10 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+        <div className="space-y-10 text-[var(--foreground-muted)]">
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               In the app
             </h2>
             <ol className="list-decimal space-y-1 pl-6">
@@ -38,14 +36,14 @@ export default function DeleteAccountPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               On the web
             </h2>
             <p>Sign in to Vyra, open Settings, and choose Delete account.</p>
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               If you can&apos;t open Vyra
             </h2>
             <p>
@@ -61,7 +59,7 @@ export default function DeleteAccountPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               Cancel your subscription first
             </h2>
             <p>
@@ -87,7 +85,7 @@ export default function DeleteAccountPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               What gets deleted
             </h2>
             <ul className="list-disc space-y-1 pl-6">
@@ -104,7 +102,7 @@ export default function DeleteAccountPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               What we keep
             </h2>
             <ul className="list-disc space-y-1 pl-6">
@@ -123,7 +121,7 @@ export default function DeleteAccountPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               Delete only some of your data
             </h2>
             <p>

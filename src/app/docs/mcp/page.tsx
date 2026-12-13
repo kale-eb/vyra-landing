@@ -22,9 +22,7 @@ export default function McpDocsPage() {
   return (
     <>
       <SitePage sourcePage="/docs/mcp" className="docs" trail={<Breadcrumbs items={[{ href: "/docs", label: "Docs" }]} />}>
-        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          MCP Server
-        </h1>
+        <h1>MCP Server</h1>
         <p className="mb-12 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
           Connect Claude, ChatGPT, Codex, Cursor, or any MCP-compatible agent to edit your Vyra projects.
           The agent can view your timeline, add media, edit properties, apply effects, export, and more. It
@@ -32,12 +30,10 @@ export default function McpDocsPage() {
           the Vyra web and iPhone apps.
         </p>
 
-        <div className="space-y-12 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+        <div className="space-y-12 text-[var(--foreground-muted)]">
           {/* Setup */}
           <section>
-            <h2 className="mb-4 text-xl font-semibold text-[var(--foreground)]">
-              Setup
-            </h2>
+            <h2 className="mb-4">Setup</h2>
             <p className="mb-4">
               Pick your client below. The first time you connect, your browser will open to
               authorize the agent with your Vyra account.
@@ -73,9 +69,7 @@ export default function McpDocsPage() {
 
           {/* After connecting */}
           <section>
-            <h2 className="mb-4 text-xl font-semibold text-[var(--foreground)]">
-              After Connecting
-            </h2>
+            <h2 className="mb-4">After Connecting</h2>
             <div className="space-y-4">
               <Step number={1} title="Pick a project">
                 <p>
@@ -110,7 +104,7 @@ export default function McpDocsPage() {
           <section>
             <details className="group rounded-xl border border-[var(--surface-border)] bg-white">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
-                <h2 className="text-xl font-semibold text-[var(--foreground)]">
+                <h2>
                   What You Can Do
                 </h2>
                 <ChevronDown />
@@ -154,9 +148,7 @@ export default function McpDocsPage() {
 
           {/* Requirements */}
           <section>
-            <h2 className="mb-4 text-xl font-semibold text-[var(--foreground)]">
-              Requirements
-            </h2>
+            <h2 className="mb-4">Requirements</h2>
             <ul className="list-disc space-y-2 pl-6">
               <li>A Vyra account</li>
               <li>An MCP-compatible client (Claude Code, Claude Desktop, claude.ai, the Claude mobile app, ChatGPT, Codex, Cursor, etc.)</li>
@@ -166,9 +158,7 @@ export default function McpDocsPage() {
 
           {/* Managing Sessions */}
           <section>
-            <h2 className="mb-4 text-xl font-semibold text-[var(--foreground)]">
-              Managing Sessions
-            </h2>
+            <h2 className="mb-4">Managing Sessions</h2>
             <p>
               You can see connected agents and sign them all out from{" "}
               <a href="https://app.usevyra.com/settings" className="text-[var(--brand-blue)] underline underline-offset-2">
@@ -184,14 +174,14 @@ export default function McpDocsPage() {
         {/* Troubleshooting - visually separated as a "Stuck?" panel */}
         <section className="mt-16 border-t border-[var(--surface-border)] pt-12">
           <div className="mb-5 text-center">
-            <p className="mb-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-[var(--foreground-subtle)]">
+            <p className="mb-2 text-[12px] font-semibold tracking-[0.2em] text-[var(--foreground-subtle)]">
               Stuck?
             </p>
-            <h2 className="text-xl font-semibold text-[var(--foreground)]">
+            <h2>
               Troubleshooting
             </h2>
           </div>
-          <div className="space-y-2 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+          <div className="space-y-2 text-[var(--foreground-muted)]">
             <details className="group rounded-xl border border-[var(--surface-border)] bg-white">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 text-[14px] font-semibold text-[var(--foreground)] [&::-webkit-details-marker]:hidden">
                 The agent asks you to open a browser tab
@@ -264,7 +254,7 @@ function Step({
         {number}
       </div>
       <div className="pt-0.5">
-        <h3 className="mb-1.5 text-[15px] font-semibold text-[var(--foreground)]">
+        <h3 className="mb-1.5">
           {title}
         </h3>
         <div className="text-[14px] leading-relaxed text-[var(--foreground-muted)]">
@@ -292,7 +282,7 @@ function CapabilityGroup({
 }) {
   return (
     <div className="rounded-xl border border-[var(--surface-border)] bg-white p-5">
-      <h3 className="mb-3 text-[14px] font-semibold text-[var(--foreground)]">
+      <h3 className="mb-3">
         {title}
       </h3>
       <ul className="list-disc space-y-1.5 pl-5 text-[13px] text-[var(--foreground-muted)]">

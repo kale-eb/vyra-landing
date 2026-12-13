@@ -20,9 +20,7 @@ export default function McpToolsPage() {
   return (
     <>
       <SitePage sourcePage="/docs/mcp/tools" className="docs tool-index" trail={<Breadcrumbs items={[{ href: "/docs", label: "Docs" }, { href: "/docs/mcp", label: "MCP" }]} />}>
-        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          MCP Tools
-        </h1>
+        <h1>MCP Tools</h1>
         <div className="mb-12 space-y-3 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
           <p>
             These are the {catalog.tools.length} tools Vyra&apos;s MCP server at{" "}
@@ -50,7 +48,7 @@ export default function McpToolsPage() {
         <div className="space-y-12">
           {categories.map((category) => (
             <section key={category}>
-              <h2 className="mb-4 text-xl font-semibold text-[var(--foreground)]">{category}</h2>
+              <h2 className="mb-4">{category}</h2>
               <div className="overflow-hidden rounded-xl border border-[var(--surface-border)] bg-white">
                 {catalog.tools
                   .filter((tool) => tool.category === category)

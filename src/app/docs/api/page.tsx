@@ -77,9 +77,7 @@ export default function ApiDocsPage() {
   return (
     <>
       <SitePage sourcePage="/docs/api" className="docs docs-api" trail={<Breadcrumbs items={[{ href: "/docs", label: "Docs" }]} />}>
-        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          Vyra API
-        </h1>
+        <h1>Vyra API</h1>
         <p className="mb-4 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
           Send footage and say what you want. Get a finished video back. The API runs the same
           editor agent as the Vyra app: you send clips, images or audio with a prompt or a reference
@@ -98,7 +96,7 @@ export default function ApiDocsPage() {
         />
 
         <div className="mb-12 rounded-xl border border-[var(--surface-border)] bg-white p-5">
-          <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.2em] text-[var(--foreground-subtle)]">
+          <p className="mb-3 text-[12px] font-semibold tracking-[0.2em] text-[var(--foreground-subtle)]">
             On this page
           </p>
           <ul className="space-y-1.5 text-[14px] sm:columns-2 sm:gap-x-6">
@@ -112,7 +110,7 @@ export default function ApiDocsPage() {
           </ul>
         </div>
 
-        <div className="space-y-14 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+        <div className="space-y-14 text-[var(--foreground-muted)]">
           {/* Get a key */}
           <section>
             <H2 id="get-a-key">Get a key</H2>
@@ -957,7 +955,7 @@ share = 0.10 for portion, 0.75 for full`}</Code>
 
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="mb-4 scroll-mt-24 text-xl font-semibold text-[var(--foreground)]">
+    <h2 id={id} className="mb-4 scroll-mt-24">
       {children}
     </h2>
   );
@@ -1052,7 +1050,7 @@ function Example({
   return (
     <div className="rounded-xl border border-[var(--surface-border)] bg-white p-5">
       <div className="mb-1 flex items-baseline justify-between gap-4">
-        <h3 className="text-[15px] font-semibold text-[var(--foreground)]">{title}</h3>
+        <h3>{title}</h3>
         <span className="shrink-0 text-[15px] font-semibold tabular-nums text-[var(--foreground)]">
           {usd(total)}
         </span>

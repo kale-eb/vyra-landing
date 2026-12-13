@@ -70,14 +70,12 @@ export default async function NewsletterPost({ params }: Params) {
       ))}
       <SitePage sourcePage={`/newsletter/${p.slug}`} className="site-narrow letter" trail={<Breadcrumbs items={[{ href: "/newsletter", label: "Newsletter archive" }]} />}>
         <article>
-          <header className="mb-8">
-            <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">
+          <header className="post-header mb-8">
+            <p className="mb-3 text-[14px] text-[var(--foreground-subtle)]">
               Viral by Vyra · Issue {p.issue}
             </p>
-            <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-              {p.title}
-            </h1>
-            <p className="text-[17px] leading-relaxed text-[var(--foreground-muted)]">{p.subtitle}</p>
+            <h1>{p.title}</h1>
+            <p className="lead">{p.subtitle}</p>
             <p className="mt-4 text-[13px] text-[var(--foreground-subtle)]">
               By{" "}
               <Link href="/author/sulan" className="underline underline-offset-2 hover:text-[var(--foreground)]">
@@ -96,13 +94,13 @@ export default async function NewsletterPost({ params }: Params) {
         <nav className="mt-16 grid gap-3 border-t border-[var(--surface-border)] pt-8 sm:grid-cols-2">
           {older && (
             <Link href={`/newsletter/${older.slug}`} className="rounded-xl border border-[var(--surface-border)] bg-white p-4 text-[14px] hover:border-[var(--surface-border-hover)]">
-              <span className="block text-[11px] text-[var(--foreground-subtle)] uppercase">Earlier</span>
+              <span className="block text-[11px] text-[var(--foreground-subtle)]">Earlier</span>
               <span className="font-semibold text-[var(--foreground)]">{older.title}</span>
             </Link>
           )}
           {newer && (
             <Link href={`/newsletter/${newer.slug}`} className="rounded-xl border border-[var(--surface-border)] bg-white p-4 text-[14px] hover:border-[var(--surface-border-hover)] sm:text-right">
-              <span className="block text-[11px] text-[var(--foreground-subtle)] uppercase">Later</span>
+              <span className="block text-[11px] text-[var(--foreground-subtle)]">Later</span>
               <span className="font-semibold text-[var(--foreground)]">{newer.title}</span>
             </Link>
           )}

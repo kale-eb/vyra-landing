@@ -15,9 +15,7 @@ export default function GuidePage() {
   return (
     <>
       <SitePage sourcePage="/docs/guide" className="docs docs-guide" trail={<Breadcrumbs items={[{ href: "/docs", label: "Docs" }]} />}>
-        <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
-          Getting Started
-        </h1>
+        <h1>Getting Started</h1>
         <p className="mb-12 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
           Everything you need to know to start editing with AI - from uploading your first
           footage to getting the most out of the agent.
@@ -25,7 +23,7 @@ export default function GuidePage() {
 
         {/* Table of Contents */}
         <nav className="mb-14 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-5">
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-widest text-[var(--foreground-subtle)]">
+          <p className="mb-3 text-[11px] font-semibold tracking-widest text-[var(--foreground-subtle)]">
             On this page
           </p>
           <ol className="columns-2 gap-x-8 space-y-1.5 text-[13px]">
@@ -52,7 +50,7 @@ export default function GuidePage() {
           </ol>
         </nav>
 
-        <div className="space-y-14 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+        <div className="space-y-14 text-[var(--foreground-muted)]">
 
           {/* ── Your First Project ─────────────────────────────── */}
           <section>
@@ -83,7 +81,7 @@ export default function GuidePage() {
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface)]">
                     <HardDriveIcon className="h-3.5 w-3.5 text-[var(--foreground-muted)]" />
                   </span>
-                  <h3 className="text-[14px] font-semibold text-[var(--foreground)]">Local Mode</h3>
+                  <h3>Local Mode</h3>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">
                   When you add files directly to a project, the original stays on your device
@@ -96,7 +94,7 @@ export default function GuidePage() {
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface)]">
                     <CloudIcon className="h-3.5 w-3.5 text-[var(--foreground-muted)]" />
                   </span>
-                  <h3 className="text-[14px] font-semibold text-[var(--foreground)]">Cloud Mode</h3>
+                  <h3>Cloud Mode</h3>
                 </div>
                 <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">
                   Files uploaded to your asset library are stored in the cloud. Projects using these
@@ -176,10 +174,10 @@ export default function GuidePage() {
 
             <Link
               href="/docs/mcp"
-              className="group mt-4 flex items-center justify-between rounded-xl border border-[var(--surface-border)] bg-white p-5 transition-all duration-200 hover:border-[var(--surface-border-hover)] hover:shadow-md hover:shadow-black/[0.03]"
+              className="group mt-4 flex items-center justify-between site-card p-5"
             >
               <div>
-                <h3 className="text-[14px] font-semibold text-[var(--foreground)] group-hover:text-[var(--brand-blue)]">
+                <h3 className="group-hover:text-[var(--brand-blue)]">
                   MCP Setup Guide
                 </h3>
                 <p className="mt-0.5 text-[13px] text-[var(--foreground-muted)]">
@@ -211,7 +209,7 @@ export default function GuidePage() {
 
             <div className="mt-5 grid gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-[var(--surface-border)] bg-white p-5 border-l-[3px] border-l-emerald-400">
-                <h4 className="mb-3 text-[13px] font-semibold text-emerald-700">Let the agent handle</h4>
+                <h4 className="mb-3 text-emerald-700">Let the agent handle</h4>
                 <ul className="space-y-2 text-[13px] text-[var(--foreground-muted)]">
                   <li>First rough cut from raw footage</li>
                   <li>Searching hours of footage</li>
@@ -220,7 +218,7 @@ export default function GuidePage() {
                 </ul>
               </div>
               <div className="rounded-xl border border-[var(--surface-border)] bg-white p-5 border-l-[3px] border-l-blue-400">
-                <h4 className="mb-3 text-[13px] font-semibold text-blue-700">Either works</h4>
+                <h4 className="mb-3 text-blue-700">Either works</h4>
                 <ul className="space-y-2 text-[13px] text-[var(--foreground-muted)]">
                   <li>Effects &amp; color grading</li>
                   <li>Captions &amp; text overlays</li>
@@ -228,7 +226,7 @@ export default function GuidePage() {
                 </ul>
               </div>
               <div className="rounded-xl border border-[var(--surface-border)] bg-white p-5 border-l-[3px] border-l-amber-400">
-                <h4 className="mb-3 text-[13px] font-semibold text-amber-700">Faster to do yourself</h4>
+                <h4 className="mb-3 text-amber-700">Faster to do yourself</h4>
                 <ul className="space-y-2 text-[13px] text-[var(--foreground-muted)]">
                   <li>Fine-tuning trim points</li>
                   <li>Nudging overlays by pixels</li>
@@ -254,14 +252,14 @@ export default function GuidePage() {
 
             <div className="mt-5 rounded-xl border border-[var(--surface-border)] bg-white divide-y divide-[var(--surface-border)]/50">
               <div className="px-5 py-4">
-                <h4 className="mb-1.5 text-[13px] font-semibold text-[var(--foreground)]">Be specific in your requests</h4>
+                <h4 className="mb-1.5">Be specific in your requests</h4>
                 <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">
                   Instead of &ldquo;make this better,&rdquo; try &ldquo;increase the contrast on
                   this clip and add a subtle vignette.&rdquo; Specific requests get specific results.
                 </p>
               </div>
               <div className="px-5 py-4">
-                <h4 className="mb-1.5 text-[13px] font-semibold text-[var(--foreground)]">The agent sees your selection and playhead</h4>
+                <h4 className="mb-1.5">The agent sees your selection and playhead</h4>
                 <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">
                   Select items on the timeline and refer to them as &ldquo;the selected clip.&rdquo;
                   Move your playhead to a specific moment and say &ldquo;at this point in the
@@ -269,14 +267,14 @@ export default function GuidePage() {
                 </p>
               </div>
               <div className="px-5 py-4">
-                <h4 className="mb-1.5 text-[13px] font-semibold text-[var(--foreground)]">Highlight a range on the timeline</h4>
+                <h4 className="mb-1.5">Highlight a range on the timeline</h4>
                 <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">
                   Drag along the ruler at the top of the timeline to select a time range. Then say
                   &ldquo;in this section, speed up the pacing&rdquo; or &ldquo;add a transition here.&rdquo;
                 </p>
               </div>
               <div className="px-5 py-4">
-                <h4 className="mb-1.5 text-[13px] font-semibold text-[var(--foreground)]">Ask the agent to look at what you see</h4>
+                <h4 className="mb-1.5">Ask the agent to look at what you see</h4>
                 <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">
                   The agent can capture the current frame to see exactly what&apos;s on screen.
                   Say &ldquo;can you look at what this frame looks like?&rdquo; and it will capture
@@ -284,7 +282,7 @@ export default function GuidePage() {
                 </p>
               </div>
               <div className="px-5 py-4">
-                <h4 className="mb-1.5 text-[13px] font-semibold text-[var(--foreground)]">Ask the agent about the UI</h4>
+                <h4 className="mb-1.5">Ask the agent about the UI</h4>
                 <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">
                   Not sure how to do something? The agent has comprehensive documentation access.
                   Ask &ldquo;how do I add a mask?&rdquo; or &ldquo;where are the export settings?&rdquo;
@@ -335,7 +333,7 @@ export default function GuidePage() {
             </p>
 
             <div className="mt-5 rounded-xl border border-[var(--surface-border)] bg-white p-5">
-              <h3 className="mb-4 text-[14px] font-semibold text-[var(--foreground)]">
+              <h3 className="mb-4">
                 How it works
               </h3>
               <div className="space-y-4">
@@ -386,7 +384,7 @@ export default function GuidePage() {
 
 function SectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="mb-4 scroll-mt-24 text-xl font-semibold text-[var(--foreground)]">
+    <h2 id={id} className="mb-4 scroll-mt-24">
       {children}
     </h2>
   );
@@ -399,7 +397,7 @@ function Step({ number, title, children }: { number: number; title: string; chil
         {number}
       </div>
       <div className="pt-0.5">
-        <h4 className="mb-1 text-[14px] font-semibold text-[var(--foreground)]">{title}</h4>
+        <h4 className="mb-1">{title}</h4>
         <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">{children}</p>
       </div>
     </div>
@@ -427,7 +425,7 @@ function Callout({ type, className = "", children }: { type: "tip" | "note" | "i
 function InfoRow({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h4 className="mb-1 text-[14px] font-semibold text-[var(--foreground)]">{title}</h4>
+      <h4 className="mb-1">{title}</h4>
       <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">{children}</p>
     </div>
   );
