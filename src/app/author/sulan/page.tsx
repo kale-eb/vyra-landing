@@ -30,7 +30,7 @@ export default function AuthorPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SitePage sourcePage="/author/sulan" className="author-page">
-        <PageTitle label="Author" charm="bulb">Sulan Zhang</PageTitle>
+        <PageTitle label={<Link href="/author/sulan" aria-current="page">Author</Link>} charm="bulb">Sulan Zhang</PageTitle>
         <p className="lead">{DESCRIPTION}</p>
         <p className="mt-4 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
           Sulan builds Vyra in San Francisco and posts painting videos, vlogs, and talking heads to{" "}

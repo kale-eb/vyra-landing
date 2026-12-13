@@ -253,7 +253,7 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
               <Link href="/author/sulan" className="underline underline-offset-2 hover:text-[var(--foreground)]">
                 Sulan Zhang
               </Link>
-              , co-founder of Vyra · Updated {entry.updated}
+              , co-founder of Vyra · <span className="whitespace-nowrap">Updated <time dateTime={entry.updated}>{entry.updated}</time></span>
               {entry.example && (
                 <>
                   {" "}

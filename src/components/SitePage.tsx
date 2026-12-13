@@ -37,7 +37,7 @@ export function Breadcrumbs({ items }: { items: { label: string; href: string }[
 }
 
 /** Keep the section name with a small piece of home artwork beside the title. */
-export function PageTitle({ label, charm, children }: { label: string; charm: CharmKind; children: React.ReactNode }) {
+export function PageTitle({ label, charm, children }: { label: React.ReactNode; charm: CharmKind; children: React.ReactNode }) {
   return (
     <div className="page-title">
       <p>
