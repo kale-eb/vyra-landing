@@ -265,14 +265,6 @@ function Step({
   );
 }
 
-function CodeBlock({ children }: { children: React.ReactNode }) {
-  return (
-    <pre className="doc-code" tabIndex={0}>
-      <code>{children}</code>
-    </pre>
-  );
-}
-
 function CapabilityGroup({
   title,
   children,

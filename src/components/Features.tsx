@@ -7,8 +7,6 @@ import LazyVideo from "./LazyVideo";
 
 const STORAGE_BASE =
   "https://pub-afda0198369e4e9d96b647ae8d8f963e.r2.dev/showcase";
-const LANDING_BASE =
-  "https://pub-afda0198369e4e9d96b647ae8d8f963e.r2.dev/landing";
 
 /** Poster frames live alongside the videos, named after the file. */
 function posterFor(src: string) {
