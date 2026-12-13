@@ -1,7 +1,7 @@
 ---
 title: "How to make a picture-in-picture video on iPhone"
 description: "Use Layout in Vyra on iPhone to put a small video over a larger one."
-updated: '2026-11-19'
+updated: '2026-12-13'
 category: how-to
 platform: iphone
 level: beginner
@@ -37,6 +37,9 @@ Keep your source footage while checking the edit. New iPhone accounts receive 10
 
 ## FAQ
 
+**Can I remove the room behind the presenter on iPhone?**
+Vyra’s current Masks help documents Smart mask, Cutout and Remove Background on iPhone. Review the moving outline over your intended lower layer before keeping that composition.
+
 **Can I choose the inset corner?**
 Vyra documents picture-in-picture corner presets. Tell the agent which corner keeps the important content visible.
 
@@ -45,7 +48,12 @@ Keep it large enough to read the expression while leaving the demonstrated contr
 
 ## Sources
 
-Checked November 19, 2026. Vyra’s in-app help sections “Layouts” support the controls and behavior described here. The [App Store listing and version history](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) identify the native app and its editing and export features. The example brief is a suggestion for your material. The related creator reel illustrates an existing edit.
+Checked December 13, 2026. Vyra’s in-app help sections “Layouts” and “Masks” support the controls and behavior described here. The [App Store listing and version history](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) identify the native app and its editing and export features. The example brief is a suggestion for your material. The related creator reel illustrates an existing edit.
+
+## More specific editing jobs
+
+- [How to remove a video background on iPhone with Vyra](/how-to/remove-video-background-on-iphone)
+- [How to replace footage in one video layout cell on iPhone](/how-to/replace-one-layout-cell-video-on-iphone)
 
 ## Related
 

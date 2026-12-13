@@ -65,6 +65,10 @@ No. It explains producing an accurate, readable excerpt rather than predicting s
 
 The [official App Store listing and version history](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) support the native controls named above. [Caleb’s mobile release post](https://www.usevyra.com/blog/vyra-mobile) explains the app’s chat and reference workflows. Checked November 15, 2026. The example brief and review method are practical suggestions for your own material, not reported product-test results.
 
+## More specific editing jobs
+
+- [Prompt for keeping a spoken quote accurate in a short edit](/prompts/preserve-meaning-of-spoken-quote-in-short-video)
+
 ## Related
 
 - /how-to/correct-caption-names-on-iphone

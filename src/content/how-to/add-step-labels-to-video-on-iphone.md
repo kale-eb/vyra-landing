@@ -65,6 +65,10 @@ Usually remove it when its action is complete, unless it is a reminder needed fo
 
 The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing operations and saving the result to Photos. Checked November 13, 2026. The sample brief is a starting point for your own footage.
 
+## More specific editing jobs
+
+- [Prompt for adding context when a video starts halfway through](/prompts/add-missing-context-to-recorded-video)
+
 ## Related
 
 - /how-to/add-text-to-video-on-iphone

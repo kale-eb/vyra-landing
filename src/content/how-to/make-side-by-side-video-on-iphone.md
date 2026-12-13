@@ -47,6 +47,12 @@ Choose the sound that explains the comparison. Two recordings of speech playing 
 
 Checked November 19, 2026. Vyra’s in-app help sections “Layouts” support the controls and behavior described here. The [App Store listing and version history](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) identify the native app and its editing and export features. The example brief is a suggestion for your material. The related creator reel illustrates an existing edit.
 
+## More specific editing jobs
+
+- [How to make a three-panel process video on iPhone](/how-to/make-three-panel-process-video-on-iphone)
+- [Why are there black bars inside one video layout cell?](/answers/black-bars-in-video-layout-cell)
+- [Why does one video panel end before the others?](/answers/video-layout-cell-ends-before-others)
+
 ## Related
 
 - /ai-video-editor-app

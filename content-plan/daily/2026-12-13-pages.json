@@ -1,0 +1,282 @@
+[
+  {
+    "url": "/how-to/remove-video-background-on-iphone",
+    "file": "src/content/how-to/remove-video-background-on-iphone.md",
+    "parent": "/how-to/make-picture-in-picture-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Does background removal generate a new room?",
+      "Can I judge the result from the opening frame alone?"
+    ],
+    "job": "How to remove a video background on iPhone with Vyra",
+    "source": "Masks",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/how-to/track-object-in-video-on-iphone",
+    "file": "src/content/how-to/track-object-in-video-on-iphone.md",
+    "parent": "/how-to/crop-a-video-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Does object tracking automatically reframe my video?",
+      "Will a mask stay correct behind every obstruction?"
+    ],
+    "job": "How to track a video object with a mask on iPhone",
+    "source": "Masks",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/how-to/put-text-behind-person-on-iphone",
+    "file": "src/content/how-to/put-text-behind-person-on-iphone.md",
+    "parent": "/how-to/add-text-to-video-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Why does the person look doubled?",
+      "Should the person cover the entire title?"
+    ],
+    "job": "How to put video text behind a person on iPhone",
+    "source": "Masks and Editing tools on iPhone",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/how-to/grade-video-without-changing-title-colors-on-iphone",
+    "file": "src/content/how-to/grade-video-without-changing-title-colors-on-iphone.md",
+    "parent": "/how-to/apply-effect-to-multiple-clips-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Why did a grade change my title too?",
+      "Can an unchanged title still become harder to read?"
+    ],
+    "job": "How to grade footage while keeping video title colors unchanged",
+    "source": "Adjustment layers and Editing tools on iPhone",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/how-to/make-three-panel-process-video-on-iphone",
+    "file": "src/content/how-to/make-three-panel-process-video-on-iphone.md",
+    "parent": "/how-to/make-side-by-side-video-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Must all three clips represent the same moment?",
+      "Should every panel play its own audio?"
+    ],
+    "job": "How to make a three-panel process video on iPhone",
+    "source": "Layouts and Editing tools on iPhone",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/how-to/replace-one-layout-cell-video-on-iphone",
+    "file": "src/content/how-to/replace-one-layout-cell-video-on-iphone.md",
+    "parent": "/how-to/make-picture-in-picture-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Will a replacement automatically show the matching action?",
+      "What if the replacement is shorter than the layout?"
+    ],
+    "job": "How to replace footage in one video layout cell on iPhone",
+    "source": "Layouts",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/how-to/animate-video-mask-reveal-with-claude",
+    "file": "src/content/how-to/animate-video-mask-reveal-with-claude.md",
+    "parent": "/how-to/time-a-video-label-to-an-action-with-claude",
+    "platform": "mcp",
+    "support": false,
+    "questions": [
+      "Does a mask reveal create new footage?",
+      "Are three frame checks enough to approve the motion?"
+    ],
+    "job": "How to animate a mask reveal with Claude and Vyra",
+    "source": "Public MCP tools and headless release",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/how-to/remove-green-screen-background-on-iphone",
+    "file": "src/content/how-to/remove-green-screen-background-on-iphone.md",
+    "parent": "/formats/green-screen-commentary",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Will a color key preserve every green object in front?",
+      "Is this the same as automatic background removal?"
+    ],
+    "job": "How to remove a green-screen background in a Vyra edit",
+    "source": "Effects and Editing tools on iPhone",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/how-to/remove-black-background-from-video-overlay-on-iphone",
+    "file": "src/content/how-to/remove-black-background-from-video-overlay-on-iphone.md",
+    "parent": "/how-to/make-transparent-video-overlay-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Does an overlay on black already have transparency?",
+      "Can a luma key remove dark details I wanted?"
+    ],
+    "job": "How to remove black from a video overlay on iPhone",
+    "source": "Effects and Editing tools on iPhone",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/answers/crop-mask-or-background-removal-on-iphone",
+    "file": "src/content/answers/crop-mask-or-background-removal-on-iphone.md",
+    "parent": "/how-to/crop-a-video-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Does Crop automatically isolate a person?",
+      "Can I edit every custom mask point on iPhone?"
+    ],
+    "job": "Should I crop a video or remove its background on iPhone?",
+    "source": "Masks",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/answers/video-cutout-removes-part-of-subject",
+    "file": "src/content/answers/video-cutout-removes-part-of-subject.md",
+    "parent": "/how-to/remove-video-background-on-iphone",
+    "platform": "iphone",
+    "support": true,
+    "questions": [
+      "Will changing mask opacity bring back excluded detail?",
+      "Should I delete the original after making the cutout?"
+    ],
+    "job": "Why does a video cutout remove part of my subject?",
+    "source": "Masks",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/answers/black-bars-in-video-layout-cell",
+    "file": "src/content/answers/black-bars-in-video-layout-cell.md",
+    "parent": "/how-to/make-side-by-side-video-on-iphone",
+    "platform": "iphone",
+    "support": true,
+    "questions": [
+      "Does filling a cell preserve the entire source frame?",
+      "Will changing the layout remove bars already recorded in the clip?"
+    ],
+    "job": "Why are there black bars inside one video layout cell?",
+    "source": "Layouts",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/answers/video-layout-cell-ends-before-others",
+    "file": "src/content/answers/video-layout-cell-ends-before-others.md",
+    "parent": "/how-to/make-side-by-side-video-on-iphone",
+    "platform": "iphone",
+    "support": true,
+    "questions": [
+      "Should I automatically slow the shortest panel?",
+      "Is repeating the short clip harmless?"
+    ],
+    "job": "Why does one video panel end before the others?",
+    "source": "Layouts",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/prompts/switch-interview-camera-angles-by-transcript",
+    "file": "src/content/prompts/switch-interview-camera-angles-by-transcript.md",
+    "parent": "/how-to/edit-two-person-interview-on-iphone",
+    "platform": "mcp",
+    "support": false,
+    "questions": [
+      "Can matching words prove the files are from the same take?",
+      "Does this prompt create a simultaneous two-panel layout?"
+    ],
+    "job": "Prompt for switching interview camera angles by transcript",
+    "source": "Public MCP tools and headless release",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/prompts/teaser-without-spoiling-final-reveal",
+    "file": "src/content/prompts/teaser-without-spoiling-final-reveal.md",
+    "parent": "/how-to/make-video-trailer-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Can a caption spoil a reveal even when the final shot is removed?",
+      "Should the teaser invent a bigger problem to get attention?"
+    ],
+    "job": "Prompt for a teaser that keeps the final reveal hidden",
+    "source": "Editing tools on iPhone, Captions and Audio features",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/prompts/keep-recipe-video-steps-in-order",
+    "file": "src/content/prompts/keep-recipe-video-steps-in-order.md",
+    "parent": "/how-to/make-recipe-video-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Can the editor infer ingredient quantities from the picture?",
+      "Should I cut every repeated action?"
+    ],
+    "job": "Prompt for keeping a recipe video in the right order",
+    "source": "Editing tools on iPhone and Captions",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/prompts/add-missing-context-to-recorded-video",
+    "file": "src/content/prompts/add-missing-context-to-recorded-video.md",
+    "parent": "/how-to/add-step-labels-to-video-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Does filling context require generated video footage?",
+      "What if I cannot remember the missing detail?"
+    ],
+    "job": "Prompt for adding context when a video starts halfway through",
+    "source": "Editing tools on iPhone, Text and Audio features",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/prompts/preserve-meaning-of-spoken-quote-in-short-video",
+    "file": "src/content/prompts/preserve-meaning-of-spoken-quote-in-short-video.md",
+    "parent": "/how-to/edit-customer-testimonial-video-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Does an accurate transcript guarantee an honest short clip?",
+      "Can I join words from different answers?"
+    ],
+    "job": "Prompt for keeping a spoken quote accurate in a short edit",
+    "source": "Editing tools on iPhone and Captions",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/how-to/brighten-one-area-with-masked-adjustment-on-iphone",
+    "file": "src/content/how-to/brighten-one-area-with-masked-adjustment-on-iphone.md",
+    "parent": "/how-to/apply-effect-to-multiple-clips-on-iphone",
+    "platform": "iphone",
+    "support": false,
+    "questions": [
+      "Will a fixed mask follow an object that moves?",
+      "Why can a local correction look like a bright patch?"
+    ],
+    "job": "How to brighten one area of a video on iPhone",
+    "source": "Adjustment layers, Masks and Editing tools on iPhone",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  },
+  {
+    "url": "/answers/import-lut-file-on-iphone",
+    "file": "src/content/answers/import-lut-file-on-iphone.md",
+    "parent": "/how-to/apply-effect-to-multiple-clips-on-iphone",
+    "platform": "web",
+    "support": false,
+    "questions": [
+      "Does the iPhone Style tab prove LUT import is available there?",
+      "Can I describe a similar look instead of loading the file?"
+    ],
+    "job": "Can I import a LUT file in Vyra on iPhone?",
+    "source": "Effects and Editing tools on iPhone",
+    "hypothesis": "A distinct practical editing job supported by current product documentation. Query volume and completed workflow results are not established."
+  }
+]
