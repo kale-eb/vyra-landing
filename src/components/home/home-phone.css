@@ -207,17 +207,21 @@
   .vh .pricing-ground { width: 100%; height: auto; padding: 56px var(--pad) 48px; box-sizing: border-box; }
   .vh .bleed-mist { height: 100%; background: var(--bg) center / 1440px 1316px no-repeat, #141518; }
   .vh .plans-on-mist, .vh .pricing { width: 100%; }
-  .vh .pricing { align-items: stretch; gap: 14px; }
+  /* the four plan cards share one width, centered, and the group names line up with them: the longest line on any card (Vyra AI
+     Pro's "For the creator posting every day", 251 px) with the face's padding both sides and a little to spare (Sulan,
+     2026-12-12: "a lot of empty, negative space ... make the cards ... a bit smaller in width ... the width is consolidated
+     across all 4 cards, and then it should be centered") */
+  .vh .pricing { align-items: stretch; gap: 14px; --plan-w: 304px; }
   .vh .pricing-head { text-align: center; }
   .vh .pricing-head > h2 { font-size: 40px; }
   .vh .pricing-head > p { margin-top: 10px; }
   .vh .groups, .vh .plans { display: contents; }
-  .vh .group { width: auto; margin-top: 24px; flex-wrap: wrap; gap: 6px 10px; }
+  .vh .group { width: min(100%, var(--plan-w)); align-self: center; margin-top: 24px; flex-wrap: wrap; gap: 6px 10px; }
   .vh .group:nth-child(1) { order: 1; } .vh .plan:nth-child(1) { order: 2; } .vh .plan:nth-child(2) { order: 3; }
   .vh .group:nth-child(2) { order: 4; } .vh .plan:nth-child(3) { order: 5; } .vh .plan:nth-child(4) { order: 6; }
   .vh .trial { order: 7; margin-top: 20px; white-space: normal; text-align: center; }
   .vh .ai-icons svg { width: 20px; height: 20px; }
-  .vh .plan { width: 100%; }
+  .vh .plan { width: min(100%, var(--plan-w)); align-self: center; }
   .vh .plan-face { width: 100%; padding: 22px 22px 24px; }
   .vh .plan-face > h3 { font-size: 28px; line-height: 1.15; }
   .vh .plan-for { width: auto; height: auto; margin-top: 4px; }
@@ -401,6 +405,7 @@
   .vh .lib-card .card-pic, .vh .lib-card .live-card { width: 706px; height: 400px; }
   .vh .pricing { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
   .vh .pricing-head, .vh .group, .vh .trial { grid-column: 1 / -1; }
+  .vh .group, .vh .plan { width: 100%; align-self: stretch; }
   .vh .dock-slot { height: 84px; }
   .vh .dock-slot .charm-pic { zoom: .7; }
   .vh .foot-list { grid-template-columns: 1fr 1fr 1fr; }
