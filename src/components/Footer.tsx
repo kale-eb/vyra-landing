@@ -1,3 +1,4 @@
+import FooterRecruit from "./FooterRecruit";
 import Closing from "./home/sections/Closing";
 import "./home/home.css";
 import "./home/home-phone.css";
@@ -6,6 +7,7 @@ import "./home/home-phone.css";
 export default function Footer() {
   return (
     <div className="vh site-footer">
+      <FooterRecruit />
       <div className="vh-board">
         <Closing />
       </div>

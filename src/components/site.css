@@ -42,8 +42,9 @@
 .site-footer .vs-closing, .site-footer .closing { padding-block: 0; }
 .site-footer .closing > :not(.foot) { display: none; }
 .site-footer .foot { margin-top: 0; }
-/* Favente floats over the last two links when it has no inline slot. Keep them reachable. */
-body:has(> favente-embed) .site-footer { padding-bottom: 80px; }
+/* Client navigation can insert the next page after Favente's existing button. */
+body:has(> favente-embed ~ .site-page) { display: flex; flex-direction: column; }
+body > .site-page { order: -1; }
 .site-footer .foot-links { border-top: 1px solid var(--edge); padding-top: 56px; }
 .site-footer .lnk:hover { color: var(--brand-blue); }
 
