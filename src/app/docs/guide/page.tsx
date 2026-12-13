@@ -16,17 +16,15 @@ export default function GuidePage() {
     <>
       <SitePage sourcePage="/docs/guide" className="docs docs-guide" trail={<Breadcrumbs items={[{ href: "/docs", label: "Docs" }]} />}>
         <h1>Getting Started</h1>
-        <p className="mb-12 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
+        <p className="mb-12 lead">
           Everything you need to know to start editing with AI - from uploading your first
           footage to getting the most out of the agent.
         </p>
 
         {/* Table of Contents */}
-        <nav className="mb-14 rounded-xl border border-[var(--surface-border)] bg-[var(--surface)] p-5">
-          <p className="mb-3 text-[11px] font-semibold tracking-widest text-[var(--foreground-subtle)]">
-            On this page
-          </p>
-          <ol className="columns-2 gap-x-8 space-y-1.5 text-[13px]">
+        <nav className="doc-contents" aria-label="On this page">
+          <p>On this page</p>
+          <ol>
             {[
               ["your-first-project", "Your First Project"],
               ["footage-storage", "Footage & Storage"],
@@ -39,12 +37,7 @@ export default function GuidePage() {
               ["motion-graphics", "Motion Graphics"],
             ].map(([id, label]) => (
               <li key={id}>
-                <a
-                  href={`#${id}`}
-                  className="text-[var(--foreground-muted)] transition-colors hover:text-[var(--brand-blue)]"
-                >
-                  {label}
-                </a>
+                <a href={`#${id}`}>{label}</a>
               </li>
             ))}
           </ol>

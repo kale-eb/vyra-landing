@@ -21,7 +21,7 @@ export default function McpToolsPage() {
     <>
       <SitePage sourcePage="/docs/mcp/tools" className="docs tool-index" trail={<Breadcrumbs items={[{ href: "/docs", label: "Docs" }, { href: "/docs/mcp", label: "MCP" }]} />}>
         <h1>MCP Tools</h1>
-        <div className="mb-12 space-y-3 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
+        <div className="mb-12 space-y-4 text-[var(--foreground-muted)]">
           <p>
             These are the {catalog.tools.length} tools Vyra&apos;s MCP server at{" "}
             <code className="rounded bg-[var(--surface)] px-1.5 py-0.5 text-[13px]">https://api.usevyra.com/mcp</code>{" "}

@@ -78,7 +78,7 @@ export default function ApiDocsPage() {
     <>
       <SitePage sourcePage="/docs/api" className="docs docs-api" trail={<Breadcrumbs items={[{ href: "/docs", label: "Docs" }]} />}>
         <h1>Vyra API</h1>
-        <p className="mb-4 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
+        <p className="mb-4 lead">
           Send footage and say what you want. Get a finished video back. The API runs the same
           editor agent as the Vyra app: you send clips, images or audio with a prompt or a reference
           video, and the agent cuts, captions, reframes and exports it. Most videos finish in 7 to
@@ -95,20 +95,16 @@ export default function ApiDocsPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_API_JSON_LD) }}
         />
 
-        <div className="mb-12 rounded-xl border border-[var(--surface-border)] bg-white p-5">
-          <p className="mb-3 text-[12px] font-semibold tracking-[0.2em] text-[var(--foreground-subtle)]">
-            On this page
-          </p>
-          <ul className="space-y-1.5 text-[14px] sm:columns-2 sm:gap-x-6">
+        <nav className="doc-contents" aria-label="On this page">
+          <p>On this page</p>
+          <ul>
             {SECTIONS.map(([id, label]) => (
               <li key={id}>
-                <a href={`#${id}`} className="text-[var(--brand-blue)] underline-offset-2 hover:underline">
-                  {label}
-                </a>
+                <a href={`#${id}`}>{label}</a>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
         <div className="space-y-14 text-[var(--foreground-muted)]">
           {/* Get a key */}
@@ -997,7 +993,7 @@ function Codes({ list }: { list: string[] }) {
 
 function Code({ children }: { children: React.ReactNode }) {
   return (
-    <pre className="mt-2 overflow-x-auto rounded-lg border border-[var(--surface-border)] bg-[#1a1a2e] px-4 py-3 text-[13px] leading-relaxed text-[#e2e8f0]">
+    <pre className="doc-code" tabIndex={0}>
       <code>{children}</code>
     </pre>
   );
@@ -1010,7 +1006,7 @@ function Table({ head, rows }: { head: React.ReactNode[]; rows: React.ReactNode[
         <thead>
           <tr className="border-b border-[var(--surface-border)] bg-[var(--surface)]">
             {head.map((cell, index) => (
-              <th key={index} className="px-3 py-2.5 text-[13px] sm:px-4 font-semibold text-[var(--foreground)]">
+              <th scope="col" key={index} className="px-3 py-2.5 text-[13px] sm:px-4 font-semibold text-[var(--foreground)]">
                 {cell}
               </th>
             ))}

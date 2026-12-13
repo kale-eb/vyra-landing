@@ -144,7 +144,7 @@ const CLIENTS = [
 
 function Pre({ children }: { children: React.ReactNode }) {
   return (
-    <pre className="mt-2 overflow-x-auto rounded-lg border border-[var(--surface-border)] bg-[#1a1a2e] px-4 py-3 text-[13px] leading-relaxed text-[#e2e8f0]">
+    <pre className="doc-code" tabIndex={0}>
       <code>{children}</code>
     </pre>
   );
@@ -155,18 +155,15 @@ export function ClientTabs() {
   const current = CLIENTS.find((c) => c.id === active)!;
 
   return (
-    <div className="rounded-xl border border-[var(--surface-border)] bg-white overflow-hidden">
+    <div className="doc-switcher">
       {/* Tabs */}
-      <div className="flex gap-1 overflow-x-auto border-b border-[var(--surface-border)] bg-[var(--surface)] px-3 py-2">
+      <div className="doc-tabs">
         {CLIENTS.map((client) => (
           <button
             key={client.id}
             onClick={() => setActive(client.id)}
-            className={`shrink-0 rounded-md px-3 py-1.5 text-[12px] font-medium transition-colors ${
-              active === client.id
-                ? "bg-white text-[var(--foreground)] shadow-sm"
-                : "text-[var(--foreground-muted)] hover:text-[var(--foreground)]"
-            }`}
+            type="button"
+            aria-pressed={active === client.id}
           >
             {client.label}
           </button>
@@ -174,7 +171,7 @@ export function ClientTabs() {
       </div>
 
       {/* Content */}
-      <div className="px-5 py-4 text-[14px] leading-relaxed text-[var(--foreground-muted)]">
+      <div className="px-5 py-4 text-[16px] leading-relaxed text-[var(--foreground-muted)]">
         {current.content}
       </div>
     </div>

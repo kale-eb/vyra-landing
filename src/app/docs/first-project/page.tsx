@@ -16,7 +16,7 @@ export default function FirstProjectPage() {
     <>
       <SitePage sourcePage="/docs/first-project" className="docs" trail={<Breadcrumbs items={[{ href: "/docs", label: "Docs" }]} />}>
         <h1>Your First Project</h1>
-        <p className="mb-8 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
+        <p className="mb-8 lead">
           A step-by-step walkthrough from signing up to your first export. Vyra&apos;s AI
           comes two ways - pick the path that matches your plan:
         </p>

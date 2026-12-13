@@ -80,7 +80,7 @@ export default function DocsPage() {
     <>
       <SitePage sourcePage="/docs" className="docs-index">
         <h1>Documentation</h1>
-        <p className="mb-12 text-[15px] text-[var(--foreground-muted)]">
+        <p className="mb-12 lead">
           Guides and resources for getting the most out of Vyra.
         </p>
 
@@ -116,7 +116,7 @@ export default function DocsPage() {
               ["/tools/beat-sync-video-editor", "Cut your clips to music", "Describe the cut rhythm and where it changes, then listen back to the draft."],
             ].map(([href, title, description]) => (
               <li key={href}>
-                <Link href={href} className="block h-full rounded-xl border border-[var(--surface-border)] bg-white p-5 hover:border-[var(--surface-border-hover)]">
+                <Link href={href} className="site-card block h-full p-5">
                   <h3>{title}</h3>
                   <p className="mt-2 text-[13px] leading-relaxed text-[var(--foreground-muted)]">{description}</p>
                 </Link>

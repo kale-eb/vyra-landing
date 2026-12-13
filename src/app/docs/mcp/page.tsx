@@ -23,7 +23,7 @@ export default function McpDocsPage() {
     <>
       <SitePage sourcePage="/docs/mcp" className="docs" trail={<Breadcrumbs items={[{ href: "/docs", label: "Docs" }]} />}>
         <h1>MCP Server</h1>
-        <p className="mb-12 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
+        <p className="mb-12 lead">
           Connect Claude, ChatGPT, Codex, Cursor, or any MCP-compatible agent to edit your Vyra projects.
           The agent can view your timeline, add media, edit properties, apply effects, export, and more. It
           works on Vyra&apos;s servers, so nothing needs to be open on your side, and every change shows up in
@@ -174,7 +174,7 @@ export default function McpDocsPage() {
         {/* Troubleshooting - visually separated as a "Stuck?" panel */}
         <section className="mt-16 border-t border-[var(--surface-border)] pt-12">
           <div className="mb-5 text-center">
-            <p className="mb-2 text-[12px] font-semibold tracking-[0.2em] text-[var(--foreground-subtle)]">
+            <p className="mb-2 text-[15px] font-medium text-[var(--foreground-subtle)]">
               Stuck?
             </p>
             <h2>
@@ -267,7 +267,7 @@ function Step({
 
 function CodeBlock({ children }: { children: React.ReactNode }) {
   return (
-    <pre className="mt-2 overflow-x-auto rounded-lg border border-[var(--surface-border)] bg-[#1a1a2e] px-4 py-3 text-[13px] leading-relaxed text-[#e2e8f0]">
+    <pre className="doc-code" tabIndex={0}>
       <code>{children}</code>
     </pre>
   );

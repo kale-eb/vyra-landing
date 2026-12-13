@@ -220,13 +220,15 @@ export function TabbedCapabilities() {
   const active = TABS.find((t) => t.id === activeTab)!;
 
   return (
-    <div className="mt-5 rounded-xl border border-[var(--surface-border)] bg-white overflow-hidden">
+    <div className="doc-switcher mt-5">
       {/* Header - click to collapse/expand */}
       <button
+        type="button"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className="flex w-full items-center justify-between px-5 py-4 text-left"
       >
-        <span className="text-[14px] font-semibold text-[var(--foreground)]">
+        <span className="text-[16px] text-[var(--foreground)]">
           Explore capabilities
         </span>
         <svg
@@ -248,16 +250,13 @@ export function TabbedCapabilities() {
       {isOpen && (
         <>
           {/* Tab headers */}
-          <div className="flex gap-1 border-t border-[var(--surface-border)] bg-[var(--surface)] px-4 py-2 overflow-x-auto">
+          <div className="doc-tabs">
             {TABS.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`shrink-0 rounded-md px-3 py-1.5 text-[12px] font-medium transition-colors ${
-                  activeTab === tab.id
-                    ? "bg-white text-[var(--foreground)] shadow-sm"
-                    : "text-[var(--foreground-muted)] hover:text-[var(--foreground)]"
-                }`}
+                type="button"
+                aria-pressed={activeTab === tab.id}
               >
                 {tab.label}
               </button>
