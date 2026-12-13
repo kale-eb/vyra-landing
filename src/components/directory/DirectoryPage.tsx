@@ -1,5 +1,6 @@
 import SitePage from "@/components/SitePage";
 import Link from "next/link";
+import IntentLink from "../IntentLink";
 import Markdown from "./Markdown";
 import DirectoryNav from "./DirectoryNav";
 import SitePlate from "@/components/SitePlate";
@@ -250,9 +251,9 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
             )}
             <p className="entry-author">
               By{" "}
-              <Link href="/author/sulan" className="underline underline-offset-2 hover:text-[var(--foreground)]">
+              <IntentLink href="/author/sulan" className="underline underline-offset-2 hover:text-[var(--foreground)]">
                 Sulan Zhang
-              </Link>
+              </IntentLink>
               , co-founder of Vyra · <span className="whitespace-nowrap">Updated <time dateTime={entry.updated}>{entry.updated}</time></span>
               {entry.example && (
                 <>
@@ -315,13 +316,13 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
             <ul className="flex flex-wrap gap-2">
               {g.links.map((l) => (
                 <li key={l.url}>
-                  <Link
+                  <IntentLink
                     href={l.url}
                     title={l.description}
                     className="inline-block rounded-full border border-[var(--surface-border)] bg-white px-4 py-2 text-[15px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--surface-border-hover)] hover:text-[var(--brand-blue)]"
                   >
                     {l.title}
-                  </Link>
+                  </IntentLink>
                 </li>
               ))}
             </ul>
@@ -333,7 +334,7 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
             <h2 className="mb-4">Related</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {related.map((r) => (
-                <Link
+                <IntentLink
                   key={r.url}
                   href={r.url}
                   className="group block site-card p-5"
@@ -344,7 +345,7 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
                   {r.description && (
                     <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">{r.description}</p>
                   )}
-                </Link>
+                </IntentLink>
               ))}
             </div>
           </aside>

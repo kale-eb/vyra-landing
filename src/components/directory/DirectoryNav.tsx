@@ -1,4 +1,4 @@
-import Link from "next/link";
+import IntentLink from "../IntentLink";
 import IosAppButton from "@/components/IosAppButton";
 import WebSignupButton from "@/components/WebSignupButton";
 
@@ -17,10 +17,10 @@ export default function DirectoryNav({ crumbs, support, cta, iphone, sourcePage 
   return (
     <nav aria-label="Page navigation" className="site-trail">
       {crumbs.map(({ label, href }, i) => (
-        <Link key={href} href={href}>
+        <IntentLink key={href} href={href}>
           <span aria-hidden="true">{i ? "/" : "←"}</span>
           {label}
-        </Link>
+        </IntentLink>
       ))}
       {cta || support ? (
         <a href={cta?.href ?? "/app-support"} className="trail-action">{cta?.label ?? "Get help"}</a>

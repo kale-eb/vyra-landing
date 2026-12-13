@@ -1,4 +1,4 @@
-import Link from "next/link";
+import IntentLink from "./IntentLink";
 import { preconnect } from "react-dom";
 import { HOME_MEDIA_BASE } from "@/lib/home-media";
 import Charm, { type CharmKind } from "./home/Charm";
@@ -34,10 +34,10 @@ export function Breadcrumbs({ items }: { items: { label: string; href: string }[
   return (
     <nav className="site-trail" aria-label="Breadcrumbs">
       {items.map(({ href, label }, i) => (
-        <Link key={href} href={href}>
+        <IntentLink key={href} href={href}>
           <span aria-hidden="true">{i ? "/" : "←"}</span>
           {label}
-        </Link>
+        </IntentLink>
       ))}
     </nav>
   );
