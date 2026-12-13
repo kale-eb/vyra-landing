@@ -56,7 +56,7 @@ const components: Components = {
     );
   },
   table: ({ children }) => (
-    <div className="my-6 overflow-x-auto rounded-xl border border-[var(--surface-border)] bg-white">
+    <div tabIndex={0} className="my-6 overflow-x-auto rounded-xl border border-[var(--surface-border)] bg-white">
       <table className="w-full border-collapse text-[14px]">{children}</table>
     </div>
   ),

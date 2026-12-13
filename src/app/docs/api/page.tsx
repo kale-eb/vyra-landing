@@ -1001,7 +1001,7 @@ function Code({ children }: { children: React.ReactNode }) {
 
 function Table({ head, rows }: { head: React.ReactNode[]; rows: React.ReactNode[][] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-[var(--surface-border)] bg-white">
+    <div tabIndex={0} className="overflow-x-auto rounded-xl border border-[var(--surface-border)] bg-white">
       <table className="w-full border-collapse text-left text-[14px] leading-relaxed">
         <thead>
           <tr className="border-b border-[var(--surface-border)] bg-[var(--surface)]">

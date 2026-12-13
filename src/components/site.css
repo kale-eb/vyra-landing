@@ -163,11 +163,11 @@
 .site-page main :is(th, td) { min-width: 8rem; padding: 14px 16px; vertical-align: top; overflow-wrap: anywhere; }
 .site-page main th { font-size: 15px; color: var(--foreground); font-weight: 500; background: var(--surface); }
 .site-page main :is(.overflow-x-auto:has(> table), .blog-body pre) { border-radius: 16px; }
-.site-page main :is(.blog-body, .newsletter-body, .docs-body) pre { background: var(--foreground); color: var(--surface); }
+.site-page main :is(.blog-body, .newsletter-body) pre { background: var(--foreground); color: var(--surface); }
 .site-page main pre code { font-size: inherit; color: inherit; background: none; padding: 0; }
 @media (max-width: 639.98px) {
   .site-page main h1 { margin-bottom: 16px; }
-  .site-page main :is(th, td) { padding: 12px; }
+  .site-page main :is(th, td) { padding: 12px; min-width: 7rem; }
 }
 
 /* Entries put the answer first. Keep the section, reading time and byline together. */
@@ -232,6 +232,7 @@
 }
 
 /* Keep native disclosures keyboard accessible and give the whole row a hit area. */
+.entry section:has(.questions) + .prose { margin-top: 48px; }
 .questions { border-top: 1px solid var(--edge); }
 .questions details { border-bottom: 1px solid var(--edge); }
 .questions summary {
@@ -390,6 +391,8 @@
   .doc-contents a { font-size: 15px; }
 }
 .doc-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   margin-top: 12px;
   overflow: auto;
   padding: 18px;
@@ -403,7 +406,7 @@
 .doc-switcher { border: 1px solid var(--edge); border-radius: var(--round); overflow: hidden; }
 .doc-switcher button, .doc-path { cursor: pointer; }
 .doc-switcher button:focus-visible { outline-offset: -3px; }
-.doc-tabs { display: flex; gap: 4px; overflow-x: auto; padding: 8px; background: var(--surface); }
+.doc-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; background: var(--surface); }
 .doc-tabs button {
   flex: none;
   padding: 9px 14px;
