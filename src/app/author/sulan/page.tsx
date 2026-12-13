@@ -1,4 +1,4 @@
-import SitePage from "@/components/SitePage";
+import SitePage, { PageTitle } from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL, getEntries } from "@/lib/content";
@@ -30,9 +30,8 @@ export default function AuthorPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SitePage sourcePage="/author/sulan" className="author-page">
-        <p className="mb-3 text-[14px] text-[var(--foreground-subtle)]">Author</p>
-        <h1>Sulan Zhang</h1>
-        <p className="text-[17px] leading-relaxed text-[var(--foreground-muted)]">{DESCRIPTION}</p>
+        <PageTitle label="Author" charm="bulb">Sulan Zhang</PageTitle>
+        <p className="lead">{DESCRIPTION}</p>
         <p className="mt-4 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
           Sulan builds Vyra in San Francisco and posts painting videos, vlogs, and talking heads to{" "}
           <a href="https://www.instagram.com/sulansart" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-blue)] underline underline-offset-2">

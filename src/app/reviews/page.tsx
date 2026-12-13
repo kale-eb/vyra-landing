@@ -1,4 +1,7 @@
-import SitePage from "@/components/SitePage";
+import type { CSSProperties } from "react";
+import { REVIEW_COLUMNS, TINTS } from "@/components/home/content";
+import HomeImg from "@/components/home/HomeImg";
+import SitePage, { PageTitle } from "@/components/SitePage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_URL } from "@/lib/content";
@@ -62,31 +65,44 @@ export default function ReviewsPage() {
     <>
       {firstParty.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
       <SitePage sourcePage="/reviews" className="site-wide reviews-page">
-        <p className="mb-3 text-[14px] text-[var(--foreground-subtle)]">Reviews</p>
-        <h1>What creators say about Vyra</h1>
-        <p className="mb-10 text-[17px] leading-relaxed text-[var(--foreground-muted)]">{DESCRIPTION}</p>
-        <div className="space-y-4">
-          {items.map((r, i) => (
-            <blockquote key={i} className="rounded-2xl border border-[var(--surface-border)] bg-white p-6">
-              {r.title && <p className="mb-1 text-[16px] font-semibold text-[var(--foreground)]">{r.title}</p>}
-              <p className="text-[16px] leading-relaxed text-[var(--foreground)]">&ldquo;{r.quote}&rdquo;</p>
-              <footer className="mt-4 text-[13px] text-[var(--foreground-muted)]">
-                {r.url ? (
-                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--foreground)] underline underline-offset-2">
-                    {r.name}
-                  </a>
-                ) : (
-                  <span className="font-semibold text-[var(--foreground)]">{r.name}</span>
-                )}
-                {r.handle ? ` (${r.handle})` : ""} · {r.role}
-                {r.followers ? ` · ${r.followers}` : ""}
-                {r.format ? ` · ${r.format}` : ""}
-                {r.disclosure && <span className="mt-1 block italic">{r.disclosure}</span>}
-              </footer>
-            </blockquote>
-          ))}
+        <PageTitle label="Reviews" charm="heart">What creators say about Vyra</PageTitle>
+        <p className="mb-10 lead">{DESCRIPTION}</p>
+        <div className="review-list">
+          {items.map((review, index) => <ReviewCard review={review} key={index} />)}
         </div>
       </SitePage>
     </>
+  );
+}
+
+const creators = REVIEW_COLUMNS.flat();
+
+function ReviewCard({ review: r }: { review: Review }) {
+  const creator = creators.find((c) => c.name === r.name);
+  const tint = TINTS[creator?.tint ?? "purple"];
+  return (
+    <blockquote
+      className="review-card"
+      style={{ "--tint": tint.top, "--line": tint.line, "--base": tint.base } as CSSProperties}
+    >
+      {r.title && <p className="mb-2 font-medium">{r.title}</p>}
+      <p>&ldquo;{r.quote}&rdquo;</p>
+      <footer>
+        {creator && <HomeImg k={creator.avatar} w={42} h={42} narrow="42px" />}
+        <div>
+          {r.url ? (
+            <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--foreground)] underline underline-offset-2">
+              {r.name}
+            </a>
+          ) : (
+            <span className="font-medium text-[var(--foreground)]">{r.name}</span>
+          )}
+          {r.handle ? ` (${r.handle})` : ""} · {r.role}
+          {r.followers ? ` · ${r.followers}` : ""}
+          {r.format ? ` · ${r.format}` : ""}
+          {r.disclosure && <span className="mt-1 block italic">{r.disclosure}</span>}
+        </div>
+      </footer>
+    </blockquote>
   );
 }

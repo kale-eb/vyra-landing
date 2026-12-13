@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Charm, { type CharmKind } from "./home/Charm";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import "./site.css";
@@ -32,5 +33,18 @@ export function Breadcrumbs({ items }: { items: { label: string; href: string }[
         </Link>
       ))}
     </nav>
+  );
+}
+
+/** Keep the section name with a small piece of home artwork beside the title. */
+export function PageTitle({ label, charm, children }: { label: string; charm: CharmKind; children: React.ReactNode }) {
+  return (
+    <div className="page-title">
+      <p>
+        <Charm kind={charm} w={64} h={64} narrow="52px" />
+        {label}
+      </p>
+      <h1>{children}</h1>
+    </div>
   );
 }

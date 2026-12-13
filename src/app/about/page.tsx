@@ -1,5 +1,5 @@
 import SitePlate from "@/components/SitePlate";
-import SitePage from "@/components/SitePage";
+import SitePage, { PageTitle } from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/content";
@@ -101,9 +101,8 @@ export default function AboutPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />
       ))}
       <SitePage sourcePage="/about" className="story">
-        <p className="mb-3 text-[14px] text-[var(--foreground-subtle)]">About</p>
-        <h1>We built Vyra because we were tired of editing at 3 a.m.</h1>
-        <p className="text-[17px] leading-relaxed text-[var(--foreground-muted)]">{DESCRIPTION}</p>
+        <PageTitle label="About" charm="tile">We built Vyra because we were tired of editing at 3 a.m.</PageTitle>
+        <p className="lead">{DESCRIPTION}</p>
 
         <section className="mt-12 space-y-5 text-[var(--foreground-muted)]">
           <p>
@@ -129,12 +128,12 @@ export default function AboutPage() {
 
         <section className="mt-14">
           <h2 className="mb-6">How we got here</h2>
-          <ol className="space-y-4">
+          <ol className="story-dates">
             {TIMELINE.map((t) => (
-              <li key={t.when} className="rounded-xl border border-[var(--surface-border)] bg-white p-5">
-                <p className="mb-1 text-[12px] font-semibold tracking-wide text-[var(--brand-blue)]">{t.when}</p>
+              <li key={t.when}>
+                <p>{t.when}</p>
                 <h3 className="mb-2">{t.what}</h3>
-                <p className="text-[14px] leading-relaxed text-[var(--foreground-muted)]">{t.detail}</p>
+                <p>{t.detail}</p>
               </li>
             ))}
           </ol>

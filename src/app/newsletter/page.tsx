@@ -1,4 +1,4 @@
-import SitePage from "@/components/SitePage";
+import SitePage, { PageTitle } from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/content";
@@ -30,8 +30,7 @@ export default function NewsletterIndex() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SitePage sourcePage="/newsletter" className="site-wide letters">
-        <p className="mb-3 text-[14px] text-[var(--foreground-subtle)]">Viral by Vyra</p>
-        <h1>{TITLE}</h1>
+        <PageTitle label="Viral by Vyra" charm="plane">{TITLE}</PageTitle>
         <p className="mb-4 max-w-2xl lead">{DESCRIPTION}</p>
         <p className="mb-12 text-[14px] text-[var(--foreground-subtle)]">
           New letters go out by email first.{" "}
