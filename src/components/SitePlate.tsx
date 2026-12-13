@@ -14,10 +14,12 @@ type Props = {
   size?: keyof typeof sizes;
   action?: PlateAction;
   placement?: "header" | "footer";
+  onActivate?: () => void;
+  testId?: string;
 };
 
-export default function SitePlate({ label, size = "medium", action = { kind: "web" }, placement }: Props) {
-  return (
+export default function SitePlate({ label, size = "medium", action = { kind: "web" }, placement, onActivate, testId }: Props) {
+  const plate = (
     <Plate
       {...sizes[size]}
       h={72}
@@ -26,5 +28,13 @@ export default function SitePlate({ label, size = "medium", action = { kind: "we
       icon={action.kind === "ios" ? "apple" : undefined}
       placement={placement}
     />
+  );
+  // A code link needs its own clipboard and attribution logic on the native click,
+  // including keyboard activation. Leave ordinary CTA tracking to HomeCtas.
+  if (!onActivate) return plate;
+  return (
+    <span className="contents" data-testid={testId} onClickCapture={onActivate}>
+      {plate}
+    </span>
   );
 }

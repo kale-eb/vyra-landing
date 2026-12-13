@@ -61,7 +61,7 @@ export default async function CodePage({ params }: Props) {
             <h1 className="leading-[1.08]">
               {offer.headline}
             </h1>
-            <p className="mt-4 text-[16px] leading-[1.6] text-[var(--foreground-muted)]">{offer.detail}</p>
+            <p className="lead">{offer.detail}</p>
             <CodeActions
               device={device}
               code={link.code}
@@ -83,12 +83,12 @@ export default async function CodePage({ params }: Props) {
             <h1 className="leading-[1.08]">
               This code isn&apos;t active
             </h1>
-            <p className="mt-4 text-[16px] leading-[1.6] text-[var(--foreground-muted)]">
+            <p className="lead">
               {code ? `${code} has ended or was mistyped.` : "That link doesn't hold a Vyra code."} You can still try Vyra
               without one.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <SitePlate label="Get the iPhone app" action={{ kind: "link", href: appStoreUrl() }} />
+            <div className="mt-8 flex flex-col items-center gap-3">
+              <SitePlate label="Get the iPhone app" size="long" action={{ kind: "link", href: appStoreUrl() }} />
               <SitePlate label="Use Vyra on the web" size="pearl" action={{ kind: "link", href: WEB_SIGNUP_URL }} />
             </div>
           </>
