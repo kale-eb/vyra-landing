@@ -13,7 +13,7 @@ export default function Pricing() {
   return (
     <section id="pricing" className="relative scroll-mt-20 px-6 py-20 md:py-28">
       <div className="relative mx-auto max-w-6xl">
-        <Reveal y={24} blur={8} className="mb-12 text-center">
+        <Reveal y={24} className="mb-12 text-center">
           <h2 className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
             Simple <span className="serif-italic font-normal">pricing</span>
           </h2>
@@ -24,7 +24,7 @@ export default function Pricing() {
 
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-5">
           {groups.map((g) => (
-            <Reveal key={g.key} y={24} blur={8}>
+            <Reveal key={g.key} y={24}>
               <div className="web-plan-group">
                 <h3 className="text-[15px] font-semibold text-[var(--foreground)]">{g.label}</h3>
                 <p className="mt-1 mb-6 text-[13px] text-[var(--foreground-muted)]">{g.note}</p>

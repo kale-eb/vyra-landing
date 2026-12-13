@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import { trackLead } from "./MetaPixel";
+import { useRef, useState } from "react";
+import SitePlate from "./SitePlate";
 import {
   motion,
   useScroll,
@@ -25,43 +25,6 @@ const CLIENTS: { key: ClientKey; label: string; logo: string | null }[] = [
 // Renders nothing until filled in.
 const TOP_CREATORS: { name: string; handle: string; followers: string }[] = [];
 
-const TYPED_HEADLINE = "Finished video out.";
-
-function useHeadlineTypewriter() {
-  const [displayed, setDisplayed] = useState("");
-  const [settled, setSettled] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function run() {
-      // Initial delay
-      await wait(700);
-      if (cancelled) return;
-
-      // Type each character
-      for (let i = 1; i <= TYPED_HEADLINE.length; i++) {
-        if (cancelled) return;
-        setDisplayed(TYPED_HEADLINE.slice(0, i));
-        await wait(90);
-      }
-
-      // Let the cursor blink briefly, then settle
-      await wait(1200);
-      if (!cancelled) setSettled(true);
-    }
-
-    run();
-    return () => { cancelled = true; };
-  }, []);
-
-  return { displayed, settled };
-}
-
-function wait(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
 export default function Hero({
   userCount = null,
   showMobileDownload = true,
@@ -69,17 +32,8 @@ export default function Hero({
   userCount?: number | null;
   showMobileDownload?: boolean;
 }) {
-  const sectionRef = useRef<HTMLElement>(null);
   const storyRef = useRef<HTMLDivElement>(null);
-  const { displayed, settled } = useHeadlineTypewriter();
   const reducedMotion = useReducedMotion();
-
-  // Scroll-linked zoom on the sky background
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
 
   // The finished edit is visible immediately. Scroll adds a small lift and
   // moves the playhead without hiding the preview, conversation, or clips.
@@ -98,97 +52,13 @@ export default function Hero({
   const [client, setClient] = useState<ClientKey>("vyra");
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative flex flex-col items-center overflow-x-clip px-6 pt-16"
-    >
-      {/* ---- Painted sky background ---- */}
-      {/* Shorter + less overscan than the image's cover crop wants, so more
-          of the panorama is visible (reads as zoomed out) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[85vh]">
-        <motion.div
-          className="absolute top-0 left-1/2 w-full min-w-[110%] -translate-x-1/2 origin-top h-full"
-          style={{
-            scale: bgScale,
-            // Promoted up front: rescaling a masked full-bleed image on every
-            // scroll frame otherwise repaints on the main thread and tears.
-            willChange: "transform",
-            backfaceVisibility: "hidden",
-            maskImage:
-              "linear-gradient(to bottom, black 60%, transparent 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, black 60%, transparent 100%)",
-          }}
-        >
-          <Image
-            src="/hero-bg.jpg"
-            alt=""
-            fill
-            priority
-            className="object-cover"
-            sizes="120vw"
-          />
-        </motion.div>
-      </div>
-
-      {/* Soft fog behind content */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[120vh]">
-        <div
-          className="absolute left-1/2 top-[45%] -translate-x-1/2 -translate-y-1/2 w-[90%] h-[60%] rounded-full"
-          style={{
-            background:
-              "radial-gradient(ellipse, rgba(245,243,240,0.65) 0%, rgba(245,243,240,0.3) 40%, transparent 70%)",
-          }}
-        />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-20 mx-auto flex max-w-5xl flex-col items-center pt-10 text-center md:pt-14">
-        {/* Headline */}
-        <h1
-          className="rise mb-5"
-          style={
-            {
-              "--rise-y": "30px",
-              "--rise-blur": "6px",
-              "--rise-delay": "0.35s",
-            } as React.CSSProperties
-          }
-        >
-          <span className="block text-[clamp(2.25rem,10.5vw,3rem)] leading-[0.95] font-extrabold tracking-[-0.03em] text-[var(--foreground)] md:text-[clamp(3rem,5vw,3.75rem)]">
-            Raw footage in.
-          </span>
-          <span className="block text-[clamp(2.25rem,10.5vw,3rem)] leading-[1.05] tracking-[-0.02em] text-[var(--foreground)] md:text-[clamp(3rem,5vw,3.75rem)]">
-            {/* The typed text is decorative; the full line is exposed once,
-                unstyled, so crawlers and screen readers get the whole H1 even
-                before the typewriter has run. */}
-            <span className="serif-italic font-normal" aria-hidden="true">
-              {displayed}
-            </span>
-            <span className="sr-only">{TYPED_HEADLINE}</span>
-            {!settled && (
-              <span
-                className="inline-block w-[2px] h-[0.85em] ml-[2px] align-middle"
-                style={{
-                  animation: "blink 0.7s step-end infinite",
-                  backgroundColor: "var(--brand-blue)",
-                }}
-              />
-            )}
-          </span>
+    <section className="relative flex flex-col items-center overflow-x-clip px-6">
+      <div className="relative z-20 mx-auto flex max-w-5xl flex-col items-center text-center">
+        <h1>
+          <span className="block">Raw footage in.</span>
+          <span className="block">Finished video out.</span>
         </h1>
-
-        {/* Subtext - two short lines, FLORA-style */}
-        <p
-          className="rise mb-7 text-pretty text-[15px] leading-[1.65] text-[var(--foreground-muted)] md:text-[15px]"
-          style={
-            {
-              "--rise-y": "20px",
-              "--rise-dur": "0.6s",
-              "--rise-delay": "0.55s",
-            } as React.CSSProperties
-          }
-        >
+        <p className="lead mb-7">
           {/* Three balanced lines on phones; the first two rejoin on desktop
               so it stays the original two-line subhead there. */}
           <span className="block">
@@ -200,38 +70,12 @@ export default function Hero({
           <span className="block">Every editing tool, one conversation.</span>
         </p>
 
-        {/* CTA */}
-        <div
-          className="rise relative z-30 flex flex-col items-center justify-center gap-3 sm:flex-row"
-          style={
-            {
-              "--rise-y": "20px",
-              "--rise-dur": "0.6s",
-              "--rise-delay": "0.7s",
-            } as React.CSSProperties
-          }
-        >
-          <a
-            href="https://app.usevyra.com/signup"
-            onClick={() => trackLead()}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-blue)] px-7 py-3 text-[15px] font-semibold text-white transition-all duration-300 hover:shadow-lg hover:shadow-[var(--brand-blue)]/20"
-          >
-            Get started on web
-          </a>
+        <div className="relative z-30 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <SitePlate label="Get started on web" />
           {showMobileDownload && <MobileAppButton placement="header" />}
         </div>
 
-        {/* Social proof, right under the CTAs */}
-        <p
-          className="rise mt-5 text-[14px] text-[var(--foreground-muted)]"
-          style={
-            {
-              "--rise-y": "12px",
-              "--rise-dur": "0.6s",
-              "--rise-delay": "0.8s",
-            } as React.CSSProperties
-          }
-        >
+        <p className="mt-5 text-[15px] text-[var(--foreground-muted)]">
           Loved by{" "}
           <span className="font-bold text-[var(--foreground)]">
             <LiveCount initial={userCount} /> creators
@@ -264,19 +108,11 @@ export default function Hero({
           }}
         >
           <div className="relative">
-            {/* Subtle glow */}
-            <div className="pointer-events-none absolute inset-0">
-              <div
-                className="absolute top-1/3 left-1/2 h-[300px] w-[80%] -translate-x-1/2 rounded-full opacity-[0.06] blur-[100px]"
-                style={{ background: "var(--brand-blue)" }}
-              />
-            </div>
-
             <EditorMockup playheadLeft={reducedMotion ? "4%" : playheadLeft} client={client} />
 
             {/* Client switcher - swaps the editor preview above */}
             <div
-              className="mt-4 flex flex-wrap items-center justify-center gap-1.5 px-4 text-[12px] md:mt-5 md:gap-2 md:text-[13px]"
+              className="mt-4 flex flex-wrap items-center justify-center gap-1.5 px-4 text-[14px] md:mt-5 md:gap-2"
             >
               <span className="mr-0.5 w-full text-center text-[var(--foreground-subtle)] sm:w-auto sm:text-left md:mr-1">
                 Edit with
@@ -285,6 +121,7 @@ export default function Hero({
                 <button
                   key={c.key}
                   type="button"
+                  aria-pressed={client === c.key}
                   onClick={() => setClient(c.key)}
                   className={`flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium transition-all duration-200 md:px-3 ${
                     client === c.key
@@ -303,14 +140,6 @@ export default function Hero({
         </motion.div>
       </div>
       <div className="h-8 md:h-10" />
-
-      <style jsx>{`
-        @keyframes blink {
-          50% {
-            opacity: 0;
-          }
-        }
-      `}</style>
     </section>
   );
 }

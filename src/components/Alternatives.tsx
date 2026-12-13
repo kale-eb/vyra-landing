@@ -66,12 +66,11 @@ function DashCircle() {
 
 export default function Alternatives() {
   return (
-    <section className="relative py-20 px-6 md:py-28 bg-[var(--surface)]">
+    <section className="relative py-20 px-6 md:py-28">
       <div className="relative mx-auto max-w-5xl">
         {/* Section heading */}
         <Reveal
           y={24}
-          blur={8}
           className="mb-12 text-center md:mb-16"
         >
           <h2 className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">

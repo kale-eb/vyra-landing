@@ -70,7 +70,6 @@ export default function MadeWithVyra({
         {/* Section heading */}
         <Reveal
           y={24}
-          blur={8}
           className="mb-12 text-center md:mb-16"
         >
           <h2 className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
@@ -146,13 +145,12 @@ export default function MadeWithVyra({
                       className={`w-full object-cover ${example.aspect === "16/9" ? "aspect-[16/9]" : "aspect-[9/16]"}`}
                     />
                     {/* Project label, FLORA-style asset metadata */}
-                    <motion.span
-                      animate={{ opacity: isActive ? 1 : 0 }}
-                      transition={{ duration: 0.3 }}
+                    <span
+                      style={{ visibility: isActive ? "visible" : "hidden" }}
                       className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm"
                     >
                       {example.label}
-                    </motion.span>
+                    </span>
                   </div>
                 </motion.div>
               );

@@ -79,7 +79,7 @@
 }
 .missing > main { align-items: center; }
 .web-page > main { width: 100%; padding: 0; }
-.web-page .site-trail { justify-content: center; margin-bottom: 0; }
+.web-page .site-trail { justify-content: center; gap: 24px; margin-bottom: clamp(24px, 3vw, 48px); }
 
 /* Outside the board, keep the same type axes and the original pressed face. */
 .site-page main .plate {
@@ -433,4 +433,21 @@
   .site-page .vpill-account { gap: 10px; padding-left: 8px; }
   .site-page .vpill-account > .plate { zoom: .8; }
   .site-page .site-trail { row-gap: 6px; }
+}
+
+/* The additional /web landing page keeps its own text, film gallery and editor. */
+.web-page { padding-top: clamp(100px, 8vw, 132px); }
+.web-page > main > section { padding-inline: var(--inset); }
+.web-page > main > section > .max-w-6xl { max-width: 65rem; }
+.web-page > main h1, .web-page .web-closing { font-size: clamp(34px, 4.7vw, 76px); line-height: 1.07; }
+.web-page > main h2 { font-size: clamp(32px, 3.3vw, 52px); line-height: 1.12; }
+.web-page > main .web-step { font-size: clamp(24px, 2.25vw, 36px); color: var(--foreground-subtle); }
+.web-page > main .web-step-active { color: var(--brand-blue); }
+.web-page main .questions { max-width: 46rem; }
+.web-page #pricing { scroll-margin-top: 12px; }
+.web-page #pricing .web-plan-group > p { font-size: 15px; }
+@media (max-width: 639.98px) {
+  .web-page { padding-top: 84px; }
+  .web-page main > section:first-child { padding-inline: 16px; }
+  .web-page > main h1 { font-size: clamp(29px, 8.75vw, 46px); }
 }
