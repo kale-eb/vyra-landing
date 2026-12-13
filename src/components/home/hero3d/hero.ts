@@ -38,6 +38,13 @@ const ART_AT = { candy: [711, 147], voxel: [731, 147] } as const;
 const CASE = "#2A62F0";
 const LOAD_LIMIT = 8000;
 /**
+ * The board's canvas, in the section's px: the phone never draws left of BOARD_X0, and a charm dragged or thrown to the
+ * right swings out to about BOARD_REACH past the section's right edge, so the canvas runs on over the window beside the
+ * board rather than ending at the section's edge (Ethan Chen via Caleb, 2026-12-13: the keychain "cut out on the right").
+ * Where the window ends sooner, its edge less EDGE stops the charms (bunch.setEdge).
+ */
+const BOARD_X0 = 560, BOARD_REACH = 260, EDGE = 12;
+/**
  * The handover from the still: the canvas fades in over the still at its rest pose (same place, same conversation), then
  * the still's layers are hidden and the keychain is given a light push, so the picture reads as coming alive in place.
  */
@@ -97,24 +104,24 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
   const W = lone ? PHONE_BOX[0] : BOARD_W;
   const H = lone ? PHONE_BOX[1] : keys ? 1000 : sr.width > 0 && sr.height > 0 ? Math.round((W * sr.height) / sr.width) : 1000;
   const [ax, ay] = keys ? ART_AT[look] : phone ? [0, 0] : artOffset(art, section);
-  // the part of the scene (its px) the canvas shows: all of the section, the phone's box with the room for its bob, or the
-  // board's art box with the room for the bob and the keychain's swing
+  // the part of the scene (its px) the canvas shows: the section from left of the phone to past its right edge, the phone's
+  // box with the room for its bob, or the board's art box with the room for the bob and the keychain's swing
   const win = keys
     ? { x: ax - KEYS_ROOM, y: ay - KEYS_ROOM, w: KEYS_BOX[0] + 2 * KEYS_ROOM, h: KEYS_BOX[1] + 2 * KEYS_ROOM }
     : phone
       ? { x: -PHONE_ROOM, y: -PHONE_ROOM, w: W + 2 * PHONE_ROOM, h: H + 2 * PHONE_ROOM }
-      : { x: 0, y: 0, w: W, h: H };
+      : { x: BOARD_X0, y: 0, w: W + BOARD_REACH - BOARD_X0, h: H };
   const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(4)}%`;
   const canvas = document.createElement("canvas");
   canvas.className = "hero3d";
   canvas.setAttribute("aria-hidden", "true");
-  // inside the art box, so the page's entrance for the art carries it, but covering the section (on a phone, in the
+  // inside the art box, so the page's entrance for the art carries it, but placed in the section (on a phone, in the
   // art box's own proportions, so it scales with the box)
   const place = keys
     ? `left:${pct(-KEYS_ROOM, KEYS_BOX[0])};top:${pct(-KEYS_ROOM, KEYS_BOX[1])};width:${pct(win.w, KEYS_BOX[0])};height:${pct(win.h, KEYS_BOX[1])}`
     : phone
       ? `left:${pct(win.x, W)};top:${pct(win.y, H)};width:${pct(win.w, W)};height:${pct(win.h, H)}`
-      : `left:${-ax}px;top:${-ay}px;width:${W}px;height:${H}px`;
+      : `left:${win.x - ax}px;top:${win.y - ay}px;width:${win.w}px;height:${win.h}px`;
   canvas.style.cssText = `position:absolute;${place};max-width:none;pointer-events:none;visibility:hidden;opacity:0;display:block`;
   let renderer: THREE.WebGLRenderer;
   try {
@@ -253,12 +260,12 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
 
     // The canvas's place on the screen without a layout read every frame: measured on resize (and every 2 s, in case
     // the page above it changed); scrolling only moves it by the scroll.
-    let at: { x: number; y: number; width: number; height: number } | null = null, atT = 0;
+    let at: { x: number; y: number; width: number; height: number; view: number } | null = null, atT = 0;
     let box: { left: number; top: number; width: number; height: number } | null = null;
     const measure = () => {
       const r = canvas.getBoundingClientRect();
       atT = performance.now();
-      return (at = { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height });
+      return (at = { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height, view: html.clientWidth });
     };
     function rect() {
       const a = !at || performance.now() - atT > 2000 ? measure() : at;
@@ -323,6 +330,8 @@ export async function mountHero(opts: HeroOptions): Promise<HeroResult> {
       last = client ? { x: client.x, y: client.y } : null;
       env.pvx = damp(env.pvx, clamp(hx, -60, 60), 18, dt);
       env.pvy = damp(env.pvy, clamp(hy, -60, 60), 18, dt);
+      // the charms stay inside the canvas and the window: the nearer right edge, in world units on the plane z = 0
+      if (!phone && at) bunch.setEdge((Math.min(win.x + win.w, win.x + (at.view - r.left) / z) - EDGE - pu) / PX);
       if (lone) talk.scrub(pinShare(art));
       if (talk.step(dt, started && seen)) tex.needsUpdate = true;
       pose(dt);
