@@ -133,7 +133,7 @@
 .vh .apps-head { display: flex; flex-direction: column; align-items: center; }
 .vh .apps-head .lines { align-items: center; }
 .vh .status { display: block; white-space: nowrap; }
-.vh .apps-chain { width: 1440px; height: 338px; object-fit: cover; }
+.vh .apps-chain { width: 1440px; height: 324px; object-fit: cover; }
 .vh .pricing-ground { position: relative; display: flex; flex-direction: column; align-items: center; width: 1440px; height: 1316px; background: #141518; overflow: visible clip; }
 .vh .bleed-mist { height: 1316px; background: var(--bg) center top / 1440px 1316px repeat-x, #141518; }
 .vh .plans-on-mist { position: relative; display: flex; flex-direction: column; align-items: center; }

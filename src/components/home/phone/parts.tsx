@@ -7,15 +7,26 @@ import { CHAIN_RX, CHAIN_RY, CHAIN_SAG, chainDip } from "./chain";
 // The phone layout's own pieces (below 1000 px; .ph-only never shows on the board). Server-rendered; PhoneMotion moves them.
 
 /**
- * The web and app pair in fewer words on a phone (Caleb, 2026-12-12: "We can't fit that many words onto one page"), beside
- * the board's own pair (.dt-only) in the same row: the same places, the same tracking.
+ * The first screen's calls on a phone: the two stores up front, since whoever lands here on a phone is most likely there to
+ * download (Sulan, 2026-12-12: "push forward 'download on app store or download on google play' as the two buttons ...
+ * instead of also having the web thing there"), beside the board's own pair (.dt-only) in the same row: the same places,
+ * the same tracking. The web goes under them as a small link (PhoneWebLink).
  */
 export function PhoneCtas() {
   return (
     <>
-      <Plate label="Try on web" plate="pl-try-on-web-blue-h72" w={202} h={72} tone="blue" action={{ kind: "web" }} className="ph-only" />
-      <Plate label="Try on mobile" plate="pl-try-on-mobile-pearl-h72" w={236} h={72} tone="pearl" action={{ kind: "app" }} className="ph-only" />
+      <Plate label="Download on the App Store" words="App Store" plate="pl-app-store-pearl-h72" w={226} h={72} tone="pearl" icon="apple" action={{ kind: "ios" }} className="ph-only" />
+      <Plate label="Get it on Google Play" words="Google Play" plate="pl-google-play-pearl-h72" w={248} h={72} tone="pearl" icon="play" action={{ kind: "android" }} className="ph-only" />
     </>
+  );
+}
+
+/** The web, demoted to a small link under the store buttons on a phone (Sulan: "place as a link under the buttons 'or try on web'"). */
+export function PhoneWebLink({ placement }: { placement: "header" | "footer" }) {
+  return (
+    <a className="ph-only ph-web sans" href="https://app.usevyra.com/signup" data-cta="web" data-placement={placement} data-layer="Or try on web">
+      or try on web
+    </a>
   );
 }
 
@@ -27,19 +38,19 @@ export function PhoneCorner() {
 
 /**
  * The connectors on two chains (Caleb, 2026-12-11: the swiped chain read as cut off): Live now on the first, Coming soon
- * on the second. Each charm has a fifth of the chain and hangs whole from its own eyelet, all at one scale, so none is
- * cut and none touches its neighbour. Each chain dips like the board's (Sulan, 2026-12-12: "it should have a slight dip in
+ * on the second. Each charm has a sixth of the chain (six live since the Photos app's charm joined them, Dec 12) and hangs
+ * whole from its own eyelet, all at one scale, so none is cut and none touches its neighbour. Each chain dips like the board's (Sulan, 2026-12-12: "it should have a slight dip in
  * these chains, like smiles instead of straight lines"): the bottom of a wide ellipse through both ends of the rail, and
  * every charm hangs from the point of the curve above it (--dip, CHAIN_DIP; PhoneMotion measures it again on the page).
  * Gmail's and Dropbox's eyelets sit low, between their shapes, so their strings run on down to them (--eye) and their
  * tops line up with the others' ("they're too tall / high up compared to the rest").
  */
-/** A charm's drawn width: its share of a hang, a fifth of the chain (home-phone.css .ph-hang), at most 96 px. */
-const hangSizes = (w: number) => askSizes(`(min-width: 544px) ${Math.ceil((96 * w) / APP_PIC_W)}px, calc((100vw - 64px) / 5 * ${+(w / APP_PIC_W).toFixed(4)})`);
+/** A charm's drawn width: its share of a hang, a sixth of the chain (home-phone.css .ph-hang), at most 96 px. */
+const hangSizes = (w: number) => askSizes(`(min-width: 648px) ${Math.ceil((96 * w) / APP_PIC_W)}px, calc((100vw - 72px) / 6 * ${+(w / APP_PIC_W).toFixed(4)})`);
 
-/** Where each charm hangs across a phone's rail (a fifth of it each, the rail 16 px in from both sides), before PhoneMotion measures. */
+/** Where each charm hangs across a phone's rail (a sixth of it each, the rail 16 px in from both sides), before PhoneMotion measures. */
 const hangShare = (i: number, n: number) => {
-  const W = 443, inner = W - 32, w = (inner - 32) / 5, row = n * w + (n - 1) * 8, x0 = 16 + (inner - row) / 2;
+  const W = 443, inner = W - 32, w = (inner - 40) / 6, row = n * w + (n - 1) * 8, x0 = 16 + (inner - row) / 2;
   return (x0 + w / 2 + i * (w + 8)) / W;
 };
 

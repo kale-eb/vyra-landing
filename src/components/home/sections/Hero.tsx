@@ -4,13 +4,14 @@ import Plate from "../Plate";
 import HeroArt from "../client/HeroArt";
 import { homeMedia, phoneZoom, HOME_FADES } from "@/lib/home-media";
 import { HERO_FACES } from "../content";
-import { PhoneCorner, PhoneCtas } from "../phone/parts";
+import { PhoneCorner, PhoneCtas, PhoneWebLink } from "../phone/parts";
 import PhoneMotion from "../phone/PhoneMotion";
 
 /**
  * 1 · The first screen: the headline, the two calls, the creators, and the phone with its keychain. On a phone (Sulan,
  * 2026-12-12, round 1 option 2: "i think i like 2 the most") the board's art comes first, the leaning phone with its keychain
- * at the column's width, its screen scrolling by itself, then the words, centred, and the calls in fewer words (PhoneCtas),
+ * at the column's width, its screen scrolling by itself, then the words, centred, and the two stores with the web as a small
+ * link under them (PhoneCtas, PhoneWebLink),
  * on one ground that turns to the talk's mist with no line between them (home-phone.css).
  */
 export default function Hero({ creators }: { creators: string }) {
@@ -45,6 +46,7 @@ export default function Hero({ creators }: { creators: string }) {
           <Plate label="Get the app" plate="pl-get-the-app-pearl-h72" w={215} h={72} tone="pearl" action={{ kind: "app" }} className="dt-only" />
           <PhoneCtas />
         </div>
+        <PhoneWebLink placement="header" />
         <Gap h={40} />
         <div className="signups" data-layer="Sign-ups">
           <div className="faces" data-layer="Faces" aria-hidden="true">

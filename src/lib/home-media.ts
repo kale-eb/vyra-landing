@@ -8,9 +8,17 @@ export const DEFAULT_HOME_MEDIA_BASE = "https://pub-afda0198369e4e9d96b647ae8d8f
 
 export const HOME_MEDIA_BASE = (process.env.NEXT_PUBLIC_HOME_MEDIA_BASE || DEFAULT_HOME_MEDIA_BASE).replace(/\/+$/, "");
 
+/**
+ * Files made after the last upload (Sulan, 2026-12-12: the Photos app's charm on the connectors chain, the board's and the
+ * phone's), served from this checkout's public/home-media/ under the same paths until they go up to the bucket; then this
+ * list goes.
+ */
+const NOT_UPLOADED = [/^apps\/candy10(-x4)?\//, /^assets\/sets\/cd-chain-photos-dk-/, /^phone\/apps-r2\/photos\.webp$/, /^phone\/sets\/app-photos-/];
+
 /** A file under the homepage's media prefix, by its path there. */
 export function homeMedia(path: string): string {
-  return `${HOME_MEDIA_BASE}/${path.replace(/^\/+/, "")}`;
+  const p = path.replace(/^\/+/, "");
+  return NOT_UPLOADED.some((r) => r.test(p)) ? `/home-media/${p}` : `${HOME_MEDIA_BASE}/${p}`;
 }
 
 /**
@@ -40,7 +48,7 @@ export const HOME_IMAGES = {
   "card-r4-light-dither-learn": [1200, 2400, 3600, 4800],
   "card-r4-light-dither-post": [736, 1472, 2208, 2944],
   "card-r4-light-dither-worked": [736, 1472, 2208, 2944],
-  "cd-chain-level-dk": [2880, 5760],
+  "cd-chain-photos-dk": [2880, 5760],
   "ck-blue": [22, 44, 66, 88],
   "ck-green": [22, 44, 66, 88],
   "ck-purple": [22, 44, 66, 88],
@@ -100,8 +108,8 @@ export function homePlate(key: HomePlateKey, pressed = false) {
 export const HOME_MEDIA_SETS = {
   /** 24-frame turntables of each candy charm: `${name}_${00..23}.webp` */
   turn: "turn/candy/",
-  /** the connectors chain in layers (apps.ts) */
-  apps: "apps/candy/",
+  /** the connectors chain in layers (apps.ts): ten charms since Dec 12, the Photos app's added */
+  apps: "apps/candy10/",
   /** the live edit card's clips, cuts and reel */
   editCard: "cards/media/edit/",
   /** the live library card's covers */

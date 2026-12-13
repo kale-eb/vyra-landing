@@ -9,8 +9,8 @@ import { HOME_MEDIA_SETS, homeMedia } from "@/lib/home-media";
 const WIDE = "(min-width: 1000px)";
 /** How long the 3D scene may take (its chunk, models, screen) before the still's own motion takes over instead. */
 const RACE_MS = 9000;
-/** The phone layout's pictures: the art box is as wide as the column (home-phone.css), 93% of a phone's window at its 0.88. */
-const NARROW_SIZES = "(min-width: 640px) 680px, 93vw";
+/** The phone layout's pictures: the art box is nine tenths of the column (home-phone.css), 84% of a phone's window at its 0.88. */
+const NARROW_SIZES = "(min-width: 640px) 680px, 84vw";
 
 type Live = { start(): void; stop(): void; dispose(): void };
 

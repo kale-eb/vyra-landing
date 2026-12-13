@@ -84,12 +84,12 @@ export default function AppsPricing() {
           </div>
           <Gap h={32} />
           <HomeImg
-            k="cd-chain-level-dk"
+            k="cd-chain-photos-dk"
             w={1440}
-            h={338}
+            h={324}
             className="apps-chain"
-            alt="Instagram, YouTube, Google Drive, Dropbox, Notion, TikTok, Facebook, Gmail and Shopify as candy charms on one chain"
-            layer="The nine apps on one chain"
+            alt="TikTok, Facebook, Google Drive, YouTube, your photo library, Instagram, Gmail, Notion, Dropbox and Shopify as candy charms on one chain"
+            layer="The ten apps on one chain"
           />
           <AppChain />
         </div>

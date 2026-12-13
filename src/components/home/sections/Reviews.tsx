@@ -6,12 +6,17 @@ import HomeImg from "../HomeImg";
 import { phoneZoom } from "@/lib/home-media";
 import { FollowersIcon, PlatformIcon, RoleIcon } from "../icons";
 import { PHONE_REVIEWS, REVIEW_COLUMNS, REVIEW_FACES, TINTS, type Review } from "../content";
+import ReviewsMore from "../phone/ReviewsMore";
+
+/** The board's other reviews, in its order: on a phone, folded under "See more" (ReviewsMore). */
+const MORE = REVIEW_COLUMNS.flat().filter((r) => !(PHONE_REVIEWS as readonly string[]).includes(r.name)).map((r) => r.name);
 
 function ReviewCard({ r }: { r: Review }) {
   const t = TINTS[r.tint];
   const one = r.links.length === 1;
-  // the phone shows only its five, stacked in their own order (home-phone.css .rv[data-ph])
+  // the phone shows its five, stacked in their own order (home-phone.css .rv[data-ph]), and the rest under "See more" (--more)
   const ph = (PHONE_REVIEWS as readonly string[]).indexOf(r.name);
+  const more = MORE.indexOf(r.name);
   const who = (
     <>
       <HomeImg k={r.avatar} w={56} h={56} className="rv-avatar" layer="Avatar" narrow="48px" />
@@ -28,7 +33,7 @@ function ReviewCard({ r }: { r: Review }) {
       className="rv"
       data-layer={`Review: ${r.name}`}
       data-ph={ph >= 0 ? ph : undefined}
-      style={{ "--base": t.base, "--top": t.top, "--line": t.line, "--follow": t.follow, "--ph": ph >= 0 ? ph : undefined } as React.CSSProperties}
+      style={{ "--base": t.base, "--top": t.top, "--line": t.line, "--follow": t.follow, "--ph": ph >= 0 ? ph : undefined, "--more": more >= 0 ? more : undefined } as React.CSSProperties}
     >
       <div className="rv-face" data-layer="Face">
         {one ? (
@@ -78,7 +83,7 @@ function ReviewCard({ r }: { r: Review }) {
   );
 }
 
-/** 6 · What creators say: nine cards in three columns, with a charm on two corners; on a phone the best five, stacked. */
+/** 6 · What creators say: nine cards in three columns, with a charm on two corners; on a phone the best five, stacked, and the other four under a small "See more". */
 export default function Reviews({ creatorsK }: { creatorsK: string }) {
   return (
     <section className="vs vs-reviews" data-layer="6 Reviews">
@@ -111,7 +116,7 @@ export default function Reviews({ creatorsK }: { creatorsK: string }) {
           </div>
         </div>
         <Gap h={72} />
-        <div className="rv-board" data-layer="Reviews">
+        <div className="rv-board" id="rv-board" data-layer="Reviews">
           <div className="rv-cols" data-layer="Blocks">
             {REVIEW_COLUMNS.map((col, i) => (
               <div key={i} className="rv-col" data-layer="Column">
@@ -122,12 +127,13 @@ export default function Reviews({ creatorsK }: { creatorsK: string }) {
             ))}
           </div>
           <span className="rv-corner rv-corner-a" data-layer="Charm on a corner">
-            <Charm kind="heart" w={96} h={95} pic="rot-c-heart" narrow={phoneZoom(96, 0.55)} />
+            <Charm kind="heart" w={96} h={95} pic="rot-c-heart" narrow={phoneZoom(96, 0.4)} />
           </span>
           <span className="rv-corner rv-corner-b" data-layer="Charm on a corner">
             <Charm kind="plane" w={112} h={78} pic="rot-c-plane" />
           </span>
         </div>
+        <ReviewsMore />
       </div>
       <Gap h={96} />
       <div className="cta" data-layer="Call to action">

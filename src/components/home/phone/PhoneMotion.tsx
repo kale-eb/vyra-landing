@@ -13,8 +13,8 @@ const PHONE = "(max-width: 999.98px)";
 const RISE = [
   ".vs-talk h2", ".exchange .you", ".exchange .vyra", ".vs-talk .cta-row",
   ".job-words h2", ".job-words > p", ".job-card", ".lib-head h2", ".lib-head > p", ".lib-card", ".vs-library .cta-row",
-  ".apps-head > *", ".ph-chain", ".pricing-head > *", ".group", ".plan", ".trial", ".rv-top > *", ".rv[data-ph]",
-  ".vs-reviews .cta-row", ".qa h2", ".qa-left > p", ".qa-chip", ".the-call h2", ".dock", ".the-call .cta-row",
+  ".apps-head > *", ".ph-chain", ".pricing-head > *", ".group", ".plan", ".trial", ".rv-top > *", ".rv[data-ph]", ".rv-more",
+  ".vs-reviews .cta-row", ".qa h2", ".qa-left > p", ".qa-chip", ".the-call h2", ".dock", ".the-call .cta-row", ".the-call > .ph-web",
 ].join(",");
 const CARDS = ".job-card, .lib-card, .plan, .rv, .dock";
 // The rows you swipe sideways, and how far (px) each fades at an edge that has more past it (home-phone.css .ph-swipe). The
