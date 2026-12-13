@@ -1,7 +1,6 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import DirectoryNav from "@/components/directory/DirectoryNav";
-import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import reviews from "@/content/reviews.json";
 
@@ -62,8 +61,7 @@ export default function ReviewsPage() {
   return (
     <>
       {firstParty.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
-      <DirectoryNav crumbs={[{ label: "Reviews", href: "/reviews" }]} />
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <SitePage sourcePage="/reviews" className="site-wide reviews-page">
         <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">Reviews</p>
         <h1 className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           What creators say about Vyra
@@ -90,8 +88,7 @@ export default function ReviewsPage() {
             </blockquote>
           ))}
         </div>
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

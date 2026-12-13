@@ -1,0 +1,82 @@
+/* Reading pages are fluid. Match the span of the homepage pills on wide layouts. */
+.site-page {
+  --measure: 45rem;
+  --inset: clamp(20px, 4vw, 32px);
+  --edge: #e1e4e9;
+  --round: 20px;
+  --panel: clamp(20px, 2.2vw, 28px);
+  padding-top: clamp(112px, 10vw, 160px);
+}
+.site-wide { --measure: clamp(56rem, calc(1200px * var(--vh-zoom, .75)), 75rem); }
+.site-narrow { --measure: 41rem; }
+.site-page > main, .site-trail {
+  width: min(var(--measure), 100% - 2 * var(--inset));
+  margin-inline: auto;
+}
+.site-page > main { padding-bottom: clamp(64px, 7vw, 112px); overflow-wrap: anywhere; }
+.site-page > main [id] { scroll-margin-top: 96px; }
+.site-page :focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 4px; }
+.site-page .vpill .vpill-name {
+  font-weight: 500;
+  font-variation-settings: "ROND" 100;
+  letter-spacing: -.015em;
+}
+.site-page .vpill-link:hover { color: var(--brand-blue); }
+.site-trail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 24px;
+  color: var(--foreground-muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.site-trail > a { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; }
+.site-trail a:hover { color: var(--brand-blue); }
+.site-trail > a > span { color: var(--foreground-subtle); }
+.site-trail > :last-child:not(:first-child) { min-width: 0; }
+
+/* Closing bundles the footer with the homepage's acquisition section. These pages have
+   their own calls to action, so only show its footer and leave its name uncropped. */
+.site-footer .vs-closing, .site-footer .closing { padding-block: 0; }
+.site-footer .closing > :not(.foot) { display: none; }
+.site-footer .foot { margin-top: 0; }
+.site-footer .foot-links { border-top: 1px solid var(--edge); padding-top: 56px; }
+.site-footer .lnk:hover { color: var(--brand-blue); }
+
+@media (max-width: 999.98px) {
+  .site-page { padding-top: 104px; --measure: 680px; }
+  .site-footer .foot-links { padding-top: 0; border: 0; }
+}
+@media (max-width: 639.98px) {
+  .site-page { padding-top: 88px; --round: 18px; }
+  .site-page .vpill { zoom: .88; }
+  .site-trail { font-size: 15px; gap: 4px 12px; margin-bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.site-page) { scroll-behavior: auto; }
+  .site-page *, .site-page *::before, .site-page *::after { animation: none !important; transition: none !important; }
+}
+
+.site-trail :is(.trail-action, [data-cta]) {
+  margin-left: auto;
+  padding: 0;
+  color: var(--brand-blue);
+  background: none;
+  border: 0;
+  font-size: inherit;
+  font-weight: 500;
+}
+.site-trail :is(.trail-action, [data-cta])::after { content: "↗"; font-size: .9em; }
+.site-trail :is(.trail-action, [data-cta]):hover { color: var(--brand-blue-hover); }
+.invite > main, .missing > main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(38rem, 74svh);
+  max-width: 34rem;
+}
+.missing > main { align-items: center; }
+.web-page > main { width: 100%; padding: 0; }
+.web-page .site-trail { justify-content: center; margin-bottom: 0; }

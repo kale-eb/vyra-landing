@@ -1,8 +1,7 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
-import DirectoryNav from "@/components/directory/DirectoryNav";
 import Markdown from "@/components/directory/Markdown";
-import Footer from "@/components/Footer";
 import { SECTIONS, SITE_URL, getEntries } from "@/lib/content";
 import { SHARE_IMAGE } from "@/lib/share-image";
 
@@ -49,8 +48,7 @@ export default function GlossaryPage() {
       {jsonLd.map((o, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />
       ))}
-      <DirectoryNav crumbs={[{ label: "Glossary", href: "/glossary" }]} />
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <SitePage sourcePage="/glossary" className="glossary">
         <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           {meta.title}
         </h1>
@@ -93,8 +91,7 @@ export default function GlossaryPage() {
           <Link href="/formats" className="underline underline-offset-2">formats</Link>,{" "}
           <Link href="/prompts" className="underline underline-offset-2">prompts</Link>.
         </p>
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

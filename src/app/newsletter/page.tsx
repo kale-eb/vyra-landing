@@ -1,7 +1,6 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
-import DirectoryNav from "@/components/directory/DirectoryNav";
-import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { getNewsletterPosts } from "@/lib/newsletter";
 import { SHARE_IMAGE } from "@/lib/share-image";
@@ -30,8 +29,7 @@ export default function NewsletterIndex() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <DirectoryNav crumbs={[{ label: "Newsletter archive", href: "/newsletter" }]} />
-      <main className="mx-auto max-w-5xl px-6 pt-32 pb-24">
+      <SitePage sourcePage="/newsletter" className="site-wide letters">
         <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">Viral by Vyra</p>
         <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           {TITLE}
@@ -58,8 +56,7 @@ export default function NewsletterIndex() {
             </Link>
           ))}
         </div>
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

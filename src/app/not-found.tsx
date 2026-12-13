@@ -1,20 +1,12 @@
-import Link from "next/link";
+import SitePage from "@/components/SitePage";
+import Plate from "@/components/home/Plate";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-6">
-      <h1 className="mb-2 text-6xl font-bold tracking-tight text-[var(--foreground)]">
-        404
-      </h1>
-      <p className="mb-8 text-[15px] text-[var(--foreground-muted)]">
-        This page doesn&apos;t exist.
-      </p>
-      <Link
-        href="/"
-        className="rounded-full bg-[var(--foreground)] px-6 py-2.5 text-[14px] font-semibold text-white transition-all duration-200 hover:bg-[#222] hover:shadow-lg hover:shadow-black/10"
-      >
-        Back to home
-      </Link>
-    </div>
+    <SitePage sourcePage="/404" className="missing">
+      <h1 className="mb-3">404</h1>
+      <p className="mb-8 text-[var(--foreground-muted)]">This page doesn&apos;t exist.</p>
+      <Plate label="Back to home" plate="pl-start-a-chat-blue-h72" w={212} h={72} tone="blue" action={{ kind: "link", href: "/" }} />
+    </SitePage>
   );
 }

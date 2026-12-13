@@ -1,8 +1,6 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
-import NavPill from "@/components/home/NavPill";
-import HomeCtas from "@/components/home/client/HomeCtas";
-import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { KIND_LABEL, formatDate, getListedPosts } from "@/lib/blog";
 import { SHARE_IMAGE } from "@/lib/share-image";
@@ -46,9 +44,7 @@ export default async function BlogIndexPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <NavPill />
-      <HomeCtas sourcePage="/blog" />
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <SitePage sourcePage="/blog" className="blog-index">
         <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           {TITLE}
         </h1>
@@ -90,8 +86,7 @@ export default async function BlogIndexPage() {
         ) : (
           <p className="text-[15px] text-[var(--foreground-muted)]">No posts yet.</p>
         )}
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

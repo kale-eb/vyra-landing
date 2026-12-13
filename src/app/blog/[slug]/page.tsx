@@ -1,9 +1,7 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import NavPill from "@/components/home/NavPill";
-import HomeCtas from "@/components/home/client/HomeCtas";
-import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { KIND_LABEL, formatDate, getBlogPost, getBlogPosts, getListedPosts, type BlogPost } from "@/lib/blog";
 import { SHARE_IMAGE, SHARE_IMAGE_TWITTER } from "@/lib/share-image";
@@ -104,10 +102,7 @@ export default async function BlogPostPage({ params }: Params) {
         />
       )}
 
-      <NavPill />
-      <HomeCtas sourcePage={`/blog/${post.slug}`} />
-
-      <main className={`mx-auto px-6 pt-32 pb-24 ${post.source === "editor" ? "max-w-2xl" : "max-w-3xl"}`}>
+      <SitePage sourcePage={post.url} className="blog-post">
         {post.source === "editor" ? <EditorArticle post={post} /> : <StructuredArticle post={post} />}
 
         <aside className="mt-16 border-t border-[var(--surface-border)] pt-10">
@@ -154,8 +149,7 @@ export default async function BlogPostPage({ params }: Params) {
             &larr; Back to blog
           </Link>
         </div>
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

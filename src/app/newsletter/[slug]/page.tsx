@@ -1,8 +1,7 @@
+import SitePage, { Breadcrumbs } from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import DirectoryNav from "@/components/directory/DirectoryNav";
-import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { getNewsletterPost, getNewsletterPosts } from "@/lib/newsletter";
 import { SHARE_IMAGE, SHARE_IMAGE_TWITTER } from "@/lib/share-image";
@@ -69,8 +68,7 @@ export default async function NewsletterPost({ params }: Params) {
       {jsonLd.map((o, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />
       ))}
-      <DirectoryNav crumbs={[{ label: "Newsletter archive", href: "/newsletter" }]} />
-      <main className="mx-auto max-w-2xl px-6 pt-32 pb-24">
+      <SitePage sourcePage={`/newsletter/${p.slug}`} className="site-narrow letter" trail={<Breadcrumbs items={[{ href: "/newsletter", label: "Newsletter archive" }]} />}>
         <article>
           <header className="mb-8">
             <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">
@@ -115,8 +113,7 @@ export default async function NewsletterPost({ params }: Params) {
             newsletter.usevyra.com
           </a>
         </p>
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

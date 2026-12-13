@@ -1,7 +1,6 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
-import DirectoryNav from "@/components/directory/DirectoryNav";
-import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { SHARE_IMAGE } from "@/lib/share-image";
 
@@ -64,8 +63,7 @@ export default function PricingPage() {
       {jsonLd.map((o, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />
       ))}
-      <DirectoryNav crumbs={[{ label: "Pricing", href: "/pricing" }]} />
-      <main className="mx-auto max-w-5xl px-6 pt-32 pb-24">
+      <SitePage sourcePage="/pricing" className="site-wide pricing-page">
         <h1 className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           Pricing
         </h1>
@@ -121,8 +119,7 @@ export default function PricingPage() {
           </Link>
           .
         </p>
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

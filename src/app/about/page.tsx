@@ -1,7 +1,6 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
-import DirectoryNav from "@/components/directory/DirectoryNav";
-import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { SHARE_IMAGE } from "@/lib/share-image";
 
@@ -100,8 +99,7 @@ export default function AboutPage() {
       {jsonLd.map((o, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />
       ))}
-      <DirectoryNav crumbs={[{ label: "About", href: "/about" }]} />
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <SitePage sourcePage="/about" className="story">
         <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">About</p>
         <h1 className="mb-6 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           We built Vyra because we were tired of editing at 3 a.m.
@@ -199,8 +197,7 @@ export default function AboutPage() {
             Try it on your footage
           </a>
         </div>
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

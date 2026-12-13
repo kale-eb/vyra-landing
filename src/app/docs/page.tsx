@@ -1,3 +1,4 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/content";
@@ -77,18 +78,7 @@ const guides = [
 export default function DocsPage() {
   return (
     <>
-      <nav className="fixed top-0 right-0 left-0 z-50 border-b border-[var(--surface-border)] bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] backdrop-blur-2xl backdrop-saturate-150">
-        <div className="mx-auto flex h-[72px] max-w-6xl items-center px-6">
-          <Link
-            href="/"
-            className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]"
-          >
-            Vyra
-          </Link>
-        </div>
-      </nav>
-
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <SitePage sourcePage="/docs" className="docs-index">
         <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           Documentation
         </h1>
@@ -145,7 +135,7 @@ export default function DocsPage() {
             &larr; Back to home
           </Link>
         </div>
-      </main>
+      </SitePage>
     </>
   );
 }

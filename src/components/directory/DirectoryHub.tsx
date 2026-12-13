@@ -1,6 +1,5 @@
+import SitePage from "@/components/SitePage";
 import Link from "next/link";
-import DirectoryNav from "./DirectoryNav";
-import Footer from "@/components/Footer";
 import { SECTIONS, SITE_URL, type Entry, type SectionKey } from "@/lib/content";
 
 function groupEntries(section: SectionKey, entries: Entry[]): { label: string; items: Entry[] }[] {
@@ -49,8 +48,7 @@ export default function DirectoryHub({ section, entries }: { section: SectionKey
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <DirectoryNav crumbs={[{ label: meta.label, href: `/${section}` }]} />
-      <main className="mx-auto max-w-5xl px-6 pt-32 pb-24">
+      <SitePage sourcePage={`/${section}`} className="site-wide hub">
         <h1 className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           {meta.title}
         </h1>
@@ -109,8 +107,7 @@ export default function DirectoryHub({ section, entries }: { section: SectionKey
             </span>
           ))}
         </nav>
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

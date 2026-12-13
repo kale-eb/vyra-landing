@@ -1,7 +1,7 @@
+import SitePage from "@/components/SitePage";
 import Link from "next/link";
 import Markdown from "./Markdown";
 import DirectoryNav from "./DirectoryNav";
-import Footer from "@/components/Footer";
 import IosAppButton from "@/components/IosAppButton";
 import WebSignupButton from "@/components/WebSignupButton";
 import ReelStrip from "./ReelStrip";
@@ -207,8 +207,9 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
       {jsonLd.map((obj, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
       ))}
-      <DirectoryNav crumbs={crumbs} sourcePage={entry.url} iphone={isIphonePage} support={isSupportPage} cta={isApiPage ? { href: "/docs/api", label: "Read API docs" } : undefined} />
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <SitePage sourcePage={entry.url} className="entry"
+        trail={<DirectoryNav crumbs={crumbs} sourcePage={entry.url} iphone={isIphonePage} support={isSupportPage} cta={isApiPage ? { href: "/docs/api", label: "Read API docs" } : undefined} />}
+      >
         <article>
           <header className="mb-10">
             <Meta entry={entry} />
@@ -383,8 +384,7 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
             <WebSignupButton sourcePage={entry.url} placement="footer">Start editing with Vyra</WebSignupButton>
           )}
         </div>}
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

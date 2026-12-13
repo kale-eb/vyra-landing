@@ -1,7 +1,6 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
-import DirectoryNav from "@/components/directory/DirectoryNav";
-import Footer from "@/components/Footer";
 import { SITE_URL, getEntries } from "@/lib/content";
 
 const DESCRIPTION =
@@ -30,8 +29,7 @@ export default function AuthorPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <DirectoryNav crumbs={[{ label: "Author", href: "/author/sulan" }]} />
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <SitePage sourcePage="/author/sulan" className="author-page">
         <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">Author</p>
         <h1 className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
           Sulan Zhang
@@ -65,8 +63,7 @@ export default function AuthorPage() {
             </div>
           </section>
         )}
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }
