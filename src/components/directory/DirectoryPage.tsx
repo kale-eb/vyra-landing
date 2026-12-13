@@ -1,9 +1,9 @@
+import SitePage from "@/components/SitePage";
 import Link from "next/link";
+import IntentLink from "../IntentLink";
 import Markdown from "./Markdown";
 import DirectoryNav from "./DirectoryNav";
-import Footer from "@/components/Footer";
-import IosAppButton from "@/components/IosAppButton";
-import WebSignupButton from "@/components/WebSignupButton";
+import SitePlate from "@/components/SitePlate";
 import ReelStrip from "./ReelStrip";
 import NewsletterCards from "./NewsletterCards";
 import MobileFaq from "./MobileFaq";
@@ -176,7 +176,7 @@ function Meta({ entry }: { entry: Entry }) {
   if (typeof d.level === "string") bits.push(String(d.level));
   if (typeof d.reading_time === "string" || typeof d.reading_time === "number") bits.push(`${d.reading_time} min read`);
   return (
-    <p className="mb-4 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">
+    <p className="entry-meta">
       {[entry.section === "product" ? "Product" : SECTIONS[entry.section as SectionKey].label, ...bits].join(" · ")}
     </p>
   );
@@ -207,17 +207,23 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
       {jsonLd.map((obj, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }} />
       ))}
-      <DirectoryNav crumbs={crumbs} sourcePage={entry.url} iphone={isIphonePage} support={isSupportPage} cta={isApiPage ? { href: "/docs/api", label: "Read API docs" } : undefined} />
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <SitePage
+        sourcePage={entry.url}
+        className="entry"
+        trail={
+          <DirectoryNav
+            crumbs={crumbs}
+            sourcePage={entry.url}
+            iphone={isIphonePage}
+            support={isSupportPage}
+            cta={isApiPage ? { href: "/docs/api", label: "Read API docs" } : undefined}
+          />
+        }
+      >
         <article>
-          <header className="mb-10">
+          <header className="entry-header">
             <Meta entry={entry} />
-            <h1
-              className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-              style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-            >
-              {entry.title}
-            </h1>
+            <h1>{entry.title}</h1>
             <div data-opening-answer><Markdown source={intro} /></div>
             {isApiPage ? (
               <p className="mt-5 text-[14px]">
@@ -233,18 +239,22 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
               </p>
             ) : (
               <div className="mt-5">
-                {isIphonePage ? <IosAppButton sourcePage={entry.url} placement="header" /> : <WebSignupButton sourcePage={entry.url} placement="header" />}
-                <p className="mt-2 text-[13px] text-[var(--foreground-muted)]">
+                {isIphonePage ? (
+                  <SitePlate label="Download Vyra on iOS" size="pearl" action={{ kind: "ios" }} />
+                ) : (
+                  <SitePlate label="Start editing on web" />
+                )}
+                <p className="mt-2 text-[14px] text-[var(--foreground-muted)]">
                   {isIphonePage ? "100 free credits for new accounts. Free exports are 720p with a watermark." : "Three-day web trial, then a paid plan. Bring your own footage."}
                 </p>
               </div>
             )}
-            <p className="mt-4 text-[13px] text-[var(--foreground-subtle)]">
+            <p className="entry-author">
               By{" "}
-              <Link href="/author/sulan" className="underline underline-offset-2 hover:text-[var(--foreground)]">
+              <IntentLink href="/author/sulan" className="underline underline-offset-2 hover:text-[var(--foreground)]">
                 Sulan Zhang
-              </Link>
-              , co-founder of Vyra · Updated {entry.updated}
+              </IntentLink>
+              , co-founder of Vyra · <span className="whitespace-nowrap">Updated <time dateTime={entry.updated}>{entry.updated}</time></span>
               {entry.example && (
                 <>
                   {" "}
@@ -258,7 +268,7 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
           </header>
 
           {entry.facts.length > 0 && (
-            <dl className="mb-10 grid gap-x-6 gap-y-3 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-6 sm:grid-cols-2">
+            <dl className="facts">
               {entry.facts.map((f) => {
                 const i = f.indexOf(":");
                 const label = i > 0 ? f.slice(0, i).trim() : "";
@@ -266,9 +276,9 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
                 return (
                   <div key={f} className="min-w-0">
                     {label && (
-                      <dt className="text-[11px] font-semibold tracking-wide text-[var(--foreground-subtle)] uppercase">{label}</dt>
+                      <dt>{label}</dt>
                     )}
-                    <dd className="text-[14px] leading-relaxed text-[var(--foreground)]">{value}</dd>
+                    <dd>{value}</dd>
                   </div>
                 );
               })}
@@ -302,19 +312,17 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
 
         {children.map((g) => (
           <aside key={g.heading} className="mt-16 border-t border-[var(--surface-border)] pt-10">
-            <h2 className="mb-4 text-[13px] font-semibold tracking-wide text-[var(--foreground-subtle)] uppercase">
-              {g.heading}
-            </h2>
+            <h2 className="mb-4">{g.heading}</h2>
             <ul className="flex flex-wrap gap-2">
               {g.links.map((l) => (
                 <li key={l.url}>
-                  <Link
+                  <IntentLink
                     href={l.url}
                     title={l.description}
-                    className="inline-block rounded-full border border-[var(--surface-border)] bg-white px-4 py-2 text-[13px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--surface-border-hover)] hover:text-[var(--brand-blue)]"
+                    className="inline-block rounded-full border border-[var(--surface-border)] bg-white px-4 py-2 text-[15px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--surface-border-hover)] hover:text-[var(--brand-blue)]"
                   >
                     {l.title}
-                  </Link>
+                  </IntentLink>
                 </li>
               ))}
             </ul>
@@ -323,23 +331,21 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
 
         {related.length > 0 && (
           <aside className="mt-16 border-t border-[var(--surface-border)] pt-10">
-            <h2 className="mb-4 text-[13px] font-semibold tracking-wide text-[var(--foreground-subtle)] uppercase">
-              Related
-            </h2>
+            <h2 className="mb-4">Related</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {related.map((r) => (
-                <Link
+                <IntentLink
                   key={r.url}
                   href={r.url}
-                  className="group block rounded-xl border border-[var(--surface-border)] bg-white p-5 transition-all duration-200 hover:border-[var(--surface-border-hover)] hover:shadow-md hover:shadow-black/[0.03]"
+                  className="group block site-card p-5"
                 >
-                  <h3 className="mb-1 text-[15px] font-semibold text-[var(--foreground)] group-hover:text-[var(--brand-blue)]">
+                  <h3 className="mb-1 group-hover:text-[var(--brand-blue)]">
                     {r.title}
                   </h3>
                   {r.description && (
                     <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">{r.description}</p>
                   )}
-                </Link>
+                </IntentLink>
               ))}
             </div>
           </aside>
@@ -347,7 +353,7 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
 
         {isApiPage ? (
           <aside className="mt-12 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-8">
-            <h2 className="mb-2 text-2xl font-bold tracking-tight text-[var(--foreground)]">Build with the Vyra API</h2>
+            <h2 className="mb-2">Build with the Vyra API</h2>
             <p className="mb-4 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
               API access requires approval. Check the current setup, limits and API pricing before submitting footage.
             </p>
@@ -357,7 +363,7 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
           </aside>
         ) : isSupportPage ? (
           <aside className="mt-12 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-8">
-            <h2 className="mb-2 text-2xl font-bold tracking-tight text-[var(--foreground)]">Still need help?</h2>
+            <h2 className="mb-2">Still need help?</h2>
             <p className="mb-4 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
               Keep your project and original footage. Tell us what you were trying to do, the step that stopped,
               your app version and any message shown. Crop personal details from screenshots.
@@ -367,7 +373,7 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
             </Link>
           </aside>
         ) : <div className="mt-12 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-8 text-center">
-          <h2 className="mb-2 text-2xl font-bold tracking-tight text-[var(--foreground)]">
+          <h2 className="mb-2">
             {isIphonePage ? "Edit your footage on iPhone" : "Try it on your own footage"}
           </h2>
           <p className="mb-5 text-[15px] text-[var(--foreground-muted)]">
@@ -377,17 +383,16 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
           </p>
           {isIphonePage ? (
             <>
-              <IosAppButton sourcePage={entry.url} placement="footer" />
-              <p className="mt-4 text-[13px] text-[var(--foreground-muted)]">
+              <SitePlate label="Download Vyra on iOS" size="pearl" action={{ kind: "ios" }} placement="footer" />
+              <p className="mt-4 text-[14px] text-[var(--foreground-muted)]">
                 Editing on a computer? <Link href="/ai-video-editor-online" className="underline underline-offset-2">Try the web editor</Link> with a 3-day free trial.
               </p>
             </>
           ) : (
-            <WebSignupButton sourcePage={entry.url} placement="footer">Start editing with Vyra</WebSignupButton>
+            <SitePlate label="Start editing with Vyra" size="long" placement="footer" />
           )}
         </div>}
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

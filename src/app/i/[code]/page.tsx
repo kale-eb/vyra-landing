@@ -1,3 +1,5 @@
+import SitePlate from "@/components/SitePlate";
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
@@ -12,8 +14,6 @@ import CodeActions, { type Device } from "./CodeActions";
 export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ code: string }> };
-
-const display = { fontFamily: "'Cabinet Grotesk', sans-serif" };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const link = await resolveCodeLink((await params).code);
@@ -55,21 +55,13 @@ export default async function CodePage({ params }: Props) {
 
   return (
     <>
-      <nav className="fixed top-0 right-0 left-0 z-50 border-b border-[var(--surface-border)] bg-white/80 backdrop-blur-2xl backdrop-saturate-150">
-        <div className="mx-auto flex h-[64px] max-w-6xl items-center px-6">
-          <Link href="/" className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]" style={display}>
-            Vyra
-          </Link>
-        </div>
-      </nav>
-
-      <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center px-5 pt-24 pb-16">
+      <SitePage sourcePage="/i/[code]" className="invite">
         {link && offer ? (
           <>
-            <h1 className="text-[34px] leading-[1.08] font-bold tracking-tight text-[var(--foreground)] sm:text-5xl" style={display}>
+            <h1 className="leading-[1.08]">
               {offer.headline}
             </h1>
-            <p className="mt-4 text-[16px] leading-[1.6] text-[var(--foreground-muted)]">{offer.detail}</p>
+            <p className="lead">{offer.detail}</p>
             <CodeActions
               device={device}
               code={link.code}
@@ -88,30 +80,20 @@ export default async function CodePage({ params }: Props) {
           </>
         ) : (
           <>
-            <h1 className="text-[34px] leading-[1.08] font-bold tracking-tight text-[var(--foreground)] sm:text-5xl" style={display}>
+            <h1 className="leading-[1.08]">
               This code isn&apos;t active
             </h1>
-            <p className="mt-4 text-[16px] leading-[1.6] text-[var(--foreground-muted)]">
+            <p className="lead">
               {code ? `${code} has ended or was mistyped.` : "That link doesn't hold a Vyra code."} You can still try Vyra
               without one.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={appStoreUrl()}
-                className="inline-flex h-[52px] items-center justify-center rounded-full bg-[var(--foreground)] px-7 text-[15px] font-semibold text-white"
-              >
-                Get the iPhone app
-              </a>
-              <a
-                href={WEB_SIGNUP_URL}
-                className="inline-flex h-[52px] items-center justify-center rounded-full border border-black/15 bg-white px-7 text-[15px] font-semibold text-[var(--foreground)]"
-              >
-                Use Vyra on the web
-              </a>
+            <div className="mt-8 flex flex-col items-center gap-3">
+              <SitePlate label="Get the iPhone app" size="long" action={{ kind: "link", href: appStoreUrl() }} />
+              <SitePlate label="Use Vyra on the web" size="pearl" action={{ kind: "link", href: WEB_SIGNUP_URL }} />
             </div>
           </>
         )}
-      </main>
+      </SitePage>
     </>
   );
 }

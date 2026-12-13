@@ -1,3 +1,4 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/content";
@@ -12,34 +13,16 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <>
-      {/* Minimal nav - just the logo */}
-      <nav className="fixed top-0 right-0 left-0 z-50 border-b border-[var(--surface-border)] bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] backdrop-blur-2xl backdrop-saturate-150">
-        <div className="mx-auto flex h-[72px] max-w-6xl items-center px-6">
-          <Link
-            href="/"
-            className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-          >
-            Vyra
-          </Link>
-        </div>
-      </nav>
-
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-2 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
-          Terms of Service
-        </h1>
+      <SitePage sourcePage="/terms" className="legal">
+        <h1>Terms of Service</h1>
         <p className="mb-12 text-[15px] text-[var(--foreground-subtle)]">
           Effective Date: December 12, 2026
         </p>
 
-        <div className="space-y-10 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+        <div className="space-y-10 text-[var(--foreground-muted)]">
           {/* 1 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               1. Acceptance of Terms
             </h2>
             <p>
@@ -52,7 +35,7 @@ export default function TermsPage() {
 
           {/* 2 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               2. Description of Service
             </h2>
             <p>
@@ -76,7 +59,7 @@ export default function TermsPage() {
 
           {/* 3 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               3. Account Registration
             </h2>
             <ul className="list-disc space-y-1 pl-6">
@@ -98,7 +81,7 @@ export default function TermsPage() {
 
           {/* 4 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               4. Your Content
             </h2>
             <p className="mb-3">
@@ -121,7 +104,7 @@ export default function TermsPage() {
 
           {/* 5 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               5. AI-Generated Content
             </h2>
             <p className="mb-3">
@@ -138,7 +121,7 @@ export default function TermsPage() {
 
           {/* 6 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               6. Subscription &amp; Billing
             </h2>
             <ul className="list-disc space-y-1 pl-6">
@@ -167,7 +150,7 @@ export default function TermsPage() {
 
           {/* 7 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               7. Acceptable Use
             </h2>
             <p className="mb-2">You agree not to:</p>
@@ -193,7 +176,7 @@ export default function TermsPage() {
 
           {/* 8 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               8. Intellectual Property
             </h2>
             <p>
@@ -206,7 +189,7 @@ export default function TermsPage() {
 
           {/* 9 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               9. Termination
             </h2>
             <p className="mb-3">
@@ -222,7 +205,7 @@ export default function TermsPage() {
 
           {/* 10 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               10. Disclaimer of Warranties
             </h2>
             <p>
@@ -236,7 +219,7 @@ export default function TermsPage() {
 
           {/* 11 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               11. Limitation of Liability
             </h2>
             <p>
@@ -251,7 +234,7 @@ export default function TermsPage() {
 
           {/* 12 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               12. Changes to These Terms
             </h2>
             <p>
@@ -264,7 +247,7 @@ export default function TermsPage() {
 
           {/* 13 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               13. Governing Law
             </h2>
             <p>
@@ -288,7 +271,7 @@ export default function TermsPage() {
 
           {/* 14 */}
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               14. Contact Us
             </h2>
             <p>
@@ -315,7 +298,7 @@ export default function TermsPage() {
             &larr; Back to home
           </Link>
         </div>
-      </main>
+      </SitePage>
     </>
   );
 }

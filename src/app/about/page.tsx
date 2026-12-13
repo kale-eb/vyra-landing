@@ -1,7 +1,7 @@
+import SitePlate from "@/components/SitePlate";
+import SitePage, { PageTitle } from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
-import DirectoryNav from "@/components/directory/DirectoryNav";
-import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { SHARE_IMAGE } from "@/lib/share-image";
 
@@ -100,18 +100,11 @@ export default function AboutPage() {
       {jsonLd.map((o, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(o) }} />
       ))}
-      <DirectoryNav crumbs={[{ label: "About", href: "/about" }]} />
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-        <p className="mb-3 text-[13px] font-medium tracking-wide text-[var(--foreground-subtle)] uppercase">About</p>
-        <h1
-          className="mb-6 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
-          We built Vyra because we were tired of editing at 3 a.m.
-        </h1>
-        <p className="text-[17px] leading-relaxed text-[var(--foreground-muted)]">{DESCRIPTION}</p>
+      <SitePage sourcePage="/about" className="story">
+        <PageTitle label="About" charm="tile">We built Vyra because we were tired of editing at 3 a.m.</PageTitle>
+        <p className="lead">{DESCRIPTION}</p>
 
-        <section className="mt-12 space-y-5 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+        <section className="mt-12 space-y-5 text-[var(--foreground-muted)]">
           <p>
             Sulan began with posting her paintings at{" "}
             <a href="https://www.instagram.com/sulansart" target="_blank" rel="noopener noreferrer" className="text-[var(--brand-blue)] underline underline-offset-2">
@@ -134,20 +127,20 @@ export default function AboutPage() {
         </section>
 
         <section className="mt-14">
-          <h2 className="mb-6 text-2xl font-semibold tracking-tight text-[var(--foreground)]">How we got here</h2>
-          <ol className="space-y-4">
+          <h2 className="mb-6">How we got here</h2>
+          <ol className="story-dates">
             {TIMELINE.map((t) => (
-              <li key={t.when} className="rounded-xl border border-[var(--surface-border)] bg-white p-5">
-                <p className="mb-1 text-[12px] font-semibold tracking-wide text-[var(--brand-blue)] uppercase">{t.when}</p>
-                <h3 className="mb-2 text-[16px] font-semibold text-[var(--foreground)]">{t.what}</h3>
-                <p className="text-[14px] leading-relaxed text-[var(--foreground-muted)]">{t.detail}</p>
+              <li key={t.when}>
+                <p>{t.when}</p>
+                <h3 className="mb-2">{t.what}</h3>
+                <p>{t.detail}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        <section className="mt-14 space-y-4 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
-          <h2 className="text-2xl font-semibold tracking-tight text-[var(--foreground)]">A few things we hold to</h2>
+        <section className="mt-14 space-y-4 text-[var(--foreground-muted)]">
+          <h2>A few things we hold to</h2>
           <ul className="list-disc space-y-2 pl-6 marker:text-[var(--foreground-subtle)]">
             <li>
               <strong className="text-[var(--foreground)]">We don&apos;t generate video.</strong> Vyra edits the footage
@@ -169,7 +162,7 @@ export default function AboutPage() {
         </section>
 
         <section className="mt-14 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-8">
-          <h2 className="mb-2 text-xl font-semibold tracking-tight text-[var(--foreground)]">Who we are</h2>
+          <h2 className="mb-2">Who we are</h2>
           <p className="text-[15px] leading-relaxed text-[var(--foreground-muted)]">
             <Link href="/author/sulan" className="text-[var(--brand-blue)] underline underline-offset-2">
               Sulan Zhang
@@ -195,15 +188,9 @@ export default function AboutPage() {
         </section>
 
         <div className="mt-12 text-center">
-          <a
-            href="https://app.usevyra.com/signup"
-            className="inline-block rounded-full bg-[var(--foreground)] px-6 py-3 text-[14px] font-semibold text-white"
-          >
-            Try it on your footage
-          </a>
+          <SitePlate label="Try it on your footage" size="long" placement="footer" />
         </div>
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

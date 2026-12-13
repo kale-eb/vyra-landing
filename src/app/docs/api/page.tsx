@@ -1,3 +1,4 @@
+import SitePage, { Breadcrumbs } from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { API_BASE, API_DOCS_URL, API_MARKDOWN_URL, BANDS, OPENAPI_URL, SHARE } from "@/lib/vyra-api";
@@ -75,33 +76,9 @@ const SECTIONS = [
 export default function ApiDocsPage() {
   return (
     <>
-      <nav className="fixed top-0 right-0 left-0 z-50 border-b border-[var(--surface-border)] bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] backdrop-blur-2xl backdrop-saturate-150">
-        <div className="mx-auto flex h-[72px] max-w-6xl items-center gap-4 px-6">
-          <Link
-            href="/"
-            className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-          >
-            Vyra
-          </Link>
-          <span className="text-[var(--foreground-subtle)]">/</span>
-          <Link
-            href="/docs"
-            className="text-[13px] font-medium text-[var(--foreground-muted)] hover:text-[var(--foreground)]"
-          >
-            Docs
-          </Link>
-        </div>
-      </nav>
-
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
-          Vyra API
-        </h1>
-        <p className="mb-4 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
+      <SitePage sourcePage="/docs/api" className="docs docs-api" trail={<Breadcrumbs items={[{ href: "/docs", label: "Docs" }]} />}>
+        <h1>Vyra API</h1>
+        <p className="mb-4 lead">
           Send footage and say what you want. Get a finished video back. The API runs the same
           editor agent as the Vyra app: you send clips, images or audio with a prompt or a reference
           video, and the agent cuts, captions, reframes and exports it. Most videos finish in 7 to
@@ -118,22 +95,18 @@ export default function ApiDocsPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(WEB_API_JSON_LD) }}
         />
 
-        <div className="mb-12 rounded-xl border border-[var(--surface-border)] bg-white p-5">
-          <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.2em] text-[var(--foreground-subtle)]">
-            On this page
-          </p>
-          <ul className="space-y-1.5 text-[14px] sm:columns-2 sm:gap-x-6">
+        <nav className="doc-contents" aria-label="On this page">
+          <p>On this page</p>
+          <ul>
             {SECTIONS.map(([id, label]) => (
               <li key={id}>
-                <a href={`#${id}`} className="text-[var(--brand-blue)] underline-offset-2 hover:underline">
-                  {label}
-                </a>
+                <a href={`#${id}`}>{label}</a>
               </li>
             ))}
           </ul>
-        </div>
+        </nav>
 
-        <div className="space-y-14 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+        <div className="space-y-14 text-[var(--foreground-muted)]">
           {/* Get a key */}
           <section>
             <H2 id="get-a-key">Get a key</H2>
@@ -969,7 +942,7 @@ share = 0.10 for portion, 0.75 for full`}</Code>
             &larr; Back to docs
           </Link>
         </div>
-      </main>
+      </SitePage>
     </>
   );
 }
@@ -978,7 +951,7 @@ share = 0.10 for portion, 0.75 for full`}</Code>
 
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="mb-4 scroll-mt-24 text-xl font-semibold text-[var(--foreground)]">
+    <h2 id={id} className="mb-4 scroll-mt-24">
       {children}
     </h2>
   );
@@ -1001,11 +974,7 @@ function A({ href, children }: { href: string; children: React.ReactNode }) {
 }
 
 function C({ children }: { children: React.ReactNode }) {
-  return (
-    <code className="rounded bg-[var(--surface)] px-1.5 py-0.5 text-[13px] text-[var(--foreground)]">
-      {children}
-    </code>
-  );
+  return <code>{children}</code>;
 }
 
 function Codes({ list }: { list: string[] }) {
@@ -1020,7 +989,7 @@ function Codes({ list }: { list: string[] }) {
 
 function Code({ children }: { children: React.ReactNode }) {
   return (
-    <pre className="mt-2 overflow-x-auto rounded-lg border border-[var(--surface-border)] bg-[#1a1a2e] px-4 py-3 text-[13px] leading-relaxed text-[#e2e8f0]">
+    <pre className="doc-code" tabIndex={0}>
       <code>{children}</code>
     </pre>
   );
@@ -1028,12 +997,12 @@ function Code({ children }: { children: React.ReactNode }) {
 
 function Table({ head, rows }: { head: React.ReactNode[]; rows: React.ReactNode[][] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-[var(--surface-border)] bg-white">
-      <table className="w-full border-collapse text-left text-[14px] leading-relaxed">
+    <div tabIndex={0} className="overflow-x-auto rounded-xl border border-[var(--surface-border)] bg-white">
+      <table className="api-table border-collapse text-left">
         <thead>
-          <tr className="border-b border-[var(--surface-border)] bg-[var(--surface)]">
+          <tr>
             {head.map((cell, index) => (
-              <th key={index} className="px-3 py-2.5 text-[13px] sm:px-4 font-semibold text-[var(--foreground)]">
+              <th scope="col" key={index}>
                 {cell}
               </th>
             ))}
@@ -1041,14 +1010,9 @@ function Table({ head, rows }: { head: React.ReactNode[]; rows: React.ReactNode[
         </thead>
         <tbody>
           {rows.map((row, rowIndex) => (
-            <tr key={rowIndex} className="border-b border-[var(--surface-border)] last:border-b-0">
+            <tr key={rowIndex}>
               {row.map((cell, index) => (
-                <td
-                  key={index}
-                  className={`px-3 py-2.5 align-top sm:px-4 ${index === 0 ? "text-[var(--foreground)]" : ""}`}
-                >
-                  {cell}
-                </td>
+                <td key={index}>{cell}</td>
               ))}
             </tr>
           ))}
@@ -1073,7 +1037,7 @@ function Example({
   return (
     <div className="rounded-xl border border-[var(--surface-border)] bg-white p-5">
       <div className="mb-1 flex items-baseline justify-between gap-4">
-        <h3 className="text-[15px] font-semibold text-[var(--foreground)]">{title}</h3>
+        <h3>{title}</h3>
         <span className="shrink-0 text-[15px] font-semibold tabular-nums text-[var(--foreground)]">
           {usd(total)}
         </span>

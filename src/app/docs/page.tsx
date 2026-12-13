@@ -1,3 +1,4 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/content";
@@ -77,26 +78,9 @@ const guides = [
 export default function DocsPage() {
   return (
     <>
-      <nav className="fixed top-0 right-0 left-0 z-50 border-b border-[var(--surface-border)] bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] backdrop-blur-2xl backdrop-saturate-150">
-        <div className="mx-auto flex h-[72px] max-w-6xl items-center px-6">
-          <Link
-            href="/"
-            className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-          >
-            Vyra
-          </Link>
-        </div>
-      </nav>
-
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
-          Documentation
-        </h1>
-        <p className="mb-12 text-[15px] text-[var(--foreground-muted)]">
+      <SitePage sourcePage="/docs" className="docs-index">
+        <h1>Documentation</h1>
+        <p className="mb-12 lead">
           Guides and resources for getting the most out of Vyra.
         </p>
 
@@ -105,13 +89,13 @@ export default function DocsPage() {
             <Link
               key={guide.href}
               href={guide.href}
-              className="group flex items-start gap-4 rounded-xl border border-[var(--surface-border)] bg-white p-5 transition-all duration-200 hover:border-[var(--surface-border-hover)] hover:shadow-md hover:shadow-black/[0.03]"
+              className="group flex items-start gap-4 site-card p-5"
             >
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--surface-border)] bg-[var(--surface)]">
                 <guide.icon className="h-5 w-5 text-[var(--foreground-muted)]" />
               </div>
               <div>
-                <h2 className="mb-1 text-[15px] font-semibold text-[var(--foreground)] group-hover:text-[var(--brand-blue)]">
+                <h2 className="mb-1 group-hover:text-[var(--brand-blue)]">
                   {guide.title}
                 </h2>
                 <p className="text-[13px] leading-relaxed text-[var(--foreground-muted)]">
@@ -123,7 +107,7 @@ export default function DocsPage() {
         </div>
 
         <section className="mt-12">
-          <h2 className="mb-4 text-xl font-semibold text-[var(--foreground)]">Finish your edit</h2>
+          <h2 className="mb-4">Finish your edit</h2>
           <ul className="grid gap-4 sm:grid-cols-2">
             {[
               ["/features/ai-captions", "Choose and correct captions", "Pick the audio source, word grouping and style, then fix the words that need it."],
@@ -132,8 +116,8 @@ export default function DocsPage() {
               ["/tools/beat-sync-video-editor", "Cut your clips to music", "Describe the cut rhythm and where it changes, then listen back to the draft."],
             ].map(([href, title, description]) => (
               <li key={href}>
-                <Link href={href} className="block h-full rounded-xl border border-[var(--surface-border)] bg-white p-5 hover:border-[var(--surface-border-hover)]">
-                  <h3 className="font-semibold text-[var(--foreground)]">{title}</h3>
+                <Link href={href} className="site-card block h-full p-5">
+                  <h3>{title}</h3>
                   <p className="mt-2 text-[13px] leading-relaxed text-[var(--foreground-muted)]">{description}</p>
                 </Link>
               </li>
@@ -149,7 +133,7 @@ export default function DocsPage() {
             &larr; Back to home
           </Link>
         </div>
-      </main>
+      </SitePage>
     </>
   );
 }

@@ -1,8 +1,6 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
-import NavPill from "@/components/home/NavPill";
-import HomeCtas from "@/components/home/client/HomeCtas";
-import Footer from "@/components/Footer";
 import { SITE_URL } from "@/lib/content";
 import { KIND_LABEL, formatDate, getListedPosts } from "@/lib/blog";
 import { SHARE_IMAGE } from "@/lib/share-image";
@@ -46,16 +44,9 @@ export default async function BlogIndexPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <NavPill />
-      <HomeCtas sourcePage="/blog" />
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
-          {TITLE}
-        </h1>
-        <p className="mb-12 text-[16px] leading-relaxed text-[var(--foreground-muted)]">{DESCRIPTION}</p>
+      <SitePage sourcePage="/blog" className="blog-index">
+        <h1>{TITLE}</h1>
+        <p className="mb-12 lead">{DESCRIPTION}</p>
 
         {posts.length > 0 ? (
           <div className="space-y-4">
@@ -63,7 +54,7 @@ export default async function BlogIndexPage() {
               <Link
                 key={p.slug}
                 href={p.url}
-                className="group flex flex-col gap-5 rounded-2xl border border-[var(--surface-border)] bg-white p-5 transition-all duration-200 hover:border-[var(--surface-border-hover)] hover:shadow-md hover:shadow-black/[0.03] sm:flex-row sm:items-center"
+                className="group flex flex-col gap-5 site-card p-5 sm:flex-row sm:items-center"
               >
                 {p.cover && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -76,13 +67,13 @@ export default async function BlogIndexPage() {
                 )}
                 <div className="min-w-0">
                   <p className="mb-2 text-[12px] text-[var(--foreground-muted)]">
-                    <span className="font-semibold tracking-wide text-[var(--brand-blue)] uppercase">
+                    <span className="font-semibold tracking-wide text-[var(--brand-blue)]">
                       {KIND_LABEL[p.kind]}
                     </span>
                     <span className="mx-1.5 text-[var(--foreground-subtle)]">·</span>
                     <time dateTime={p.date}>{formatDate(p.date)}</time>
                   </p>
-                  <h2 className="mb-1.5 text-[18px] leading-snug font-semibold text-[var(--foreground)] group-hover:text-[var(--brand-blue)]">
+                  <h2 className="mb-1.5 group-hover:text-[var(--brand-blue)]">
                     {p.title}
                   </h2>
                   <p className="text-[14px] leading-relaxed text-[var(--foreground-muted)]">{p.description}</p>
@@ -93,8 +84,7 @@ export default async function BlogIndexPage() {
         ) : (
           <p className="text-[15px] text-[var(--foreground-muted)]">No posts yet.</p>
         )}
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

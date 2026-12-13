@@ -1,3 +1,4 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/content";
@@ -15,33 +16,16 @@ const linkClass =
 export default function DeleteAccountPage() {
   return (
     <>
-      <nav className="fixed top-0 right-0 left-0 z-50 border-b border-[var(--surface-border)] bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] backdrop-blur-2xl backdrop-saturate-150">
-        <div className="mx-auto flex h-[72px] max-w-6xl items-center px-6">
-          <Link
-            href="/"
-            className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-          >
-            Vyra
-          </Link>
-        </div>
-      </nav>
-
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
-          Delete your Vyra account
-        </h1>
-        <p className="mb-12 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+      <SitePage sourcePage="/delete-account" className="legal">
+        <h1>Delete your Vyra account</h1>
+        <p className="mb-12 lead">
           You can delete your Vyra account and its data at any time, whether you
           use Vyra on Android, iPhone, or the web.
         </p>
 
-        <div className="space-y-10 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+        <div className="space-y-10 text-[var(--foreground-muted)]">
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               In the app
             </h2>
             <ol className="list-decimal space-y-1 pl-6">
@@ -52,14 +36,14 @@ export default function DeleteAccountPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               On the web
             </h2>
             <p>Sign in to Vyra, open Settings, and choose Delete account.</p>
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               If you can&apos;t open Vyra
             </h2>
             <p>
@@ -75,7 +59,7 @@ export default function DeleteAccountPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               Cancel your subscription first
             </h2>
             <p>
@@ -101,7 +85,7 @@ export default function DeleteAccountPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               What gets deleted
             </h2>
             <ul className="list-disc space-y-1 pl-6">
@@ -118,7 +102,7 @@ export default function DeleteAccountPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               What we keep
             </h2>
             <ul className="list-disc space-y-1 pl-6">
@@ -137,7 +121,7 @@ export default function DeleteAccountPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               Delete only some of your data
             </h2>
             <p>
@@ -150,7 +134,7 @@ export default function DeleteAccountPage() {
             </p>
           </section>
         </div>
-      </main>
+      </SitePage>
     </>
   );
 }

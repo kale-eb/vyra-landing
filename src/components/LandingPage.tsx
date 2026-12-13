@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar";
+import SitePage from "@/components/SitePage";
 import Hero from "@/components/Hero";
 import Steps from "@/components/Steps";
 import HowItWorks from "@/components/HowItWorks";
@@ -11,7 +11,6 @@ import FAQ from "@/components/FAQ";
 import Pricing from "@/components/Pricing";
 import FinalCTA from "@/components/FinalCTA";
 import { HOME_FAQS } from "@/components/faq-data";
-import Footer from "@/components/Footer";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "@/lib/supabase";
 
 async function fetchUserCount(): Promise<number | null> {
@@ -56,8 +55,16 @@ export default async function LandingPage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <Navbar />
-      <main>
+      <SitePage
+        sourcePage="/web"
+        className="web-page"
+        trail={
+          <nav className="site-trail" aria-label="On this page">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+          </nav>
+        }
+      >
         <Hero userCount={userCount} showMobileDownload={showMobileDownload} />
         <Steps />
         <Features />
@@ -69,8 +76,7 @@ export default async function LandingPage({
         <Pricing />
         <FAQ />
         <FinalCTA showMobileDownload={showMobileDownload} />
-      </main>
-      <Footer />
+      </SitePage>
     </>
   );
 }

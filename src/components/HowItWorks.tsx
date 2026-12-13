@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import Image from "next/image";
 
@@ -192,13 +191,9 @@ export default function HowItWorks() {
         {/* Section heading */}
         <Reveal
           y={24}
-          blur={8}
           className="mb-12 text-center md:mb-16"
         >
-          <h2
-            className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-          >
+          <h2 className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
             One editor, <span className="serif-italic font-normal">every interface</span>
           </h2>
           <p className="mx-auto max-w-lg text-[16px] leading-relaxed text-[var(--foreground-muted)] md:text-[17px]">
@@ -211,26 +206,26 @@ export default function HowItWorks() {
         <div className="grid gap-6 md:grid-cols-3">
           {/* In Vyra */}
           <Reveal y={32} duration={0.6} delay={0} className="h-full">
-            <motion.div whileHover={{ y: -6 }} transition={{ duration: 0.3 }} className="glow-card flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-white">
+            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-white">
             <WebAppMock />
             <div className="border-t border-[var(--surface-border)] p-5">
-              <h3 className="text-[15px] font-bold text-[var(--foreground)]" style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}>
+              <h3 className="text-[15px] font-bold text-[var(--foreground)]">
                 In Vyra
               </h3>
               <p className="text-[12px] text-[var(--foreground-subtle)]">
                 Built-in AI chat, no external AI needed
               </p>
             </div>
-            </motion.div>
+            </div>
           </Reveal>
 
           {/* Terminal */}
           <Reveal y={32} duration={0.6} delay={0.15} className="h-full">
-            <motion.div whileHover={{ y: -6 }} transition={{ duration: 0.3 }} className="glow-card flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-white">
+            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-white">
             <TerminalMock />
             <div className="border-t border-[var(--surface-border)] p-5">
               <div className="flex items-center">
-                <h3 className="text-[15px] font-bold text-[var(--foreground)]" style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}>
+                <h3 className="text-[15px] font-bold text-[var(--foreground)]">
                   Terminal
                 </h3>
                 <LogoRow
@@ -245,16 +240,16 @@ export default function HowItWorks() {
                 Claude Code, Codex CLI, any MCP client
               </p>
             </div>
-            </motion.div>
+            </div>
           </Reveal>
 
           {/* Desktop App */}
           <Reveal y={32} duration={0.6} delay={0.3} className="h-full">
-            <motion.div whileHover={{ y: -6 }} transition={{ duration: 0.3 }} className="glow-card flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-white">
+            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--surface-border)] bg-white">
             <DesktopMock />
             <div className="border-t border-[var(--surface-border)] p-5">
               <div className="flex items-center">
-                <h3 className="text-[15px] font-bold text-[var(--foreground)]" style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}>
+                <h3 className="text-[15px] font-bold text-[var(--foreground)]">
                   Desktop App
                 </h3>
                 <LogoRow
@@ -269,7 +264,7 @@ export default function HowItWorks() {
                 Claude Desktop, ChatGPT app, Cursor
               </p>
             </div>
-            </motion.div>
+            </div>
           </Reveal>
         </div>
       </div>

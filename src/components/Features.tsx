@@ -7,8 +7,6 @@ import LazyVideo from "./LazyVideo";
 
 const STORAGE_BASE =
   "https://pub-afda0198369e4e9d96b647ae8d8f963e.r2.dev/showcase";
-const LANDING_BASE =
-  "https://pub-afda0198369e4e9d96b647ae8d8f963e.r2.dev/landing";
 
 /** Poster frames live alongside the videos, named after the file. */
 function posterFor(src: string) {
@@ -48,10 +46,10 @@ function AnalysisMedia() {
           {["vlog", "indoors", "speech"].map((t, i) => (
             <motion.span
               key={t}
-              initial={{ opacity: 0, y: -6 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: -6 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.4 + i * 0.25, duration: 0.4 }}
+              transition={{ type: "spring", stiffness: 260, damping: 22, delay: 0.4 + i * 0.25 }}
               className="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-medium text-[var(--foreground)] shadow-sm backdrop-blur-sm"
             >
               {t}
@@ -60,22 +58,15 @@ function AnalysisMedia() {
         </div>
         {/* Subject detection box */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.85 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ scale: 0.85 }}
+          whileInView={{ scale: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.9, type: "spring", stiffness: 260, damping: 20 }}
           /* Starts lower on phones so its "person" label clears the tag chips,
              which sit much closer to the box in a narrow frame. */
           className="absolute left-[30%] top-[17%] h-[74%] w-[40%] md:top-[4%] md:h-[92%]"
         >
-          {/* Gentle drift sells the box as live tracking on the talking head */}
-          <motion.div
-            whileInView={{
-              opacity: [1, 0.55, 1],
-              x: [0, 4, -3, 2, 0],
-              y: [0, 3, -2, 4, 0],
-            }}
-            transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+          <div
             className="h-full w-full rounded-md border-2 border-[var(--brand-blue)]"
           />
           <span className="absolute -top-5 left-0 rounded bg-[var(--brand-blue)] px-1.5 py-0.5 text-[9px] font-semibold text-white">
@@ -105,10 +96,10 @@ function AnalysisMedia() {
         {["scene-1", "scene-2", "scene-3"].map((f, i) => (
           <motion.div
             key={f}
-            initial={{ opacity: 0, x: 10 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ x: 10 }}
+            whileInView={{ x: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.5 + i * 0.2, duration: 0.4 }}
+            transition={{ type: "spring", stiffness: 260, damping: 22, delay: 0.5 + i * 0.2 }}
             className="relative flex-1 overflow-hidden rounded-lg"
           >
             <img src={`/images/boston/${f}.jpg`} alt="" className="h-full w-full object-cover" />
@@ -254,10 +245,10 @@ function CaptionsMedia() {
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-2 md:w-[240px] md:flex-none">
         <motion.span
-          initial={{ opacity: 0, y: -6 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ y: -6 }}
+          whileInView={{ y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
+          transition={{ type: "spring", stiffness: 260, damping: 22, delay: 0.3 }}
           className="inline-flex items-center gap-1.5 self-start rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-emerald-600 shadow-sm"
         >
           <svg width="9" height="9" viewBox="0 0 16 16" fill="none">
@@ -268,10 +259,10 @@ function CaptionsMedia() {
         {CAPTION_LINES.map((line, i) => (
           <motion.div
             key={line.t}
-            initial={{ opacity: 0, x: 12 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ x: 12 }}
+            whileInView={{ x: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.5 + i * 0.35, duration: 0.4 }}
+            transition={{ type: "spring", stiffness: 260, damping: 22, delay: 0.5 + i * 0.35 }}
             className="flex items-baseline gap-2 rounded-lg border border-[var(--surface-border)] bg-white px-3 py-2 shadow-sm"
           >
             <span className="text-[9px] font-medium tabular-nums text-[var(--foreground-subtle)]">
@@ -346,13 +337,13 @@ const FEATURES: {
       <div className="grid grid-cols-2 bg-black">
         <div className="relative aspect-[4/5]">
           <AutoVideo src={`${STORAGE_BASE}/reference-style-original.mp4`} />
-          <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-white/80">
+          <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-medium text-white/80">
             Reference
           </span>
         </div>
         <div className="relative aspect-[4/5]">
           <AutoVideo src={`${STORAGE_BASE}/reference-style-result.mp4`} />
-          <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-white/80">
+          <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-medium text-white/80">
             Your footage
           </span>
         </div>
@@ -407,13 +398,9 @@ export default function Features() {
         {/* Section heading */}
         <Reveal
           y={24}
-          blur={8}
           className="mb-12 text-center md:mb-0"
         >
-          <h2
-            className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-          >
+          <h2 className="mb-5 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl">
             What your AI <span className="serif-italic font-normal">can do</span>
           </h2>
           <p className="mx-auto max-w-lg text-[16px] leading-relaxed text-[var(--foreground-muted)] md:text-[17px]">
@@ -430,12 +417,7 @@ export default function Features() {
                 {FEATURES.map((f, i) => (
                   <h3
                     key={f.id}
-                    className={`text-3xl font-bold tracking-tight transition-colors duration-300 lg:text-4xl ${
-                      i === active
-                        ? "text-[var(--foreground)]"
-                        : "text-[var(--foreground)]/[0.22]"
-                    }`}
-                    style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
+                    className={i === active ? "web-step web-step-active" : "web-step"}
                   >
                     <span className="mr-3 text-[14px] font-medium tabular-nums align-middle opacity-40">0{i + 1}</span>
                     {f.title}
@@ -449,9 +431,9 @@ export default function Features() {
                   {FEATURES.map((f, i) => (
                     <div
                       key={f.id}
-                      className="absolute inset-0 flex items-center transition-opacity duration-400"
+                      className="absolute inset-0 flex items-center"
                       style={{
-                        opacity: i === active ? 1 : 0,
+                        visibility: i === active ? "visible" : "hidden",
                         pointerEvents: i === active ? "auto" : "none",
                       }}
                     >
@@ -489,10 +471,7 @@ export default function Features() {
         <div className="flex flex-col gap-12 md:hidden">
           {FEATURES.map((feature) => (
             <div key={feature.id}>
-              <h3
-                className="text-2xl font-bold tracking-tight text-[var(--foreground)]"
-                style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-              >
+              <h3 className="text-2xl font-bold tracking-tight text-[var(--foreground)]">
                 {feature.title}
               </h3>
               <p className="mt-2 text-[15px] leading-relaxed text-[var(--foreground-muted)]">

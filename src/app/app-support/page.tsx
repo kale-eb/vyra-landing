@@ -1,3 +1,4 @@
+import SitePage from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/content";
@@ -12,33 +13,16 @@ export const metadata: Metadata = {
 export default function SupportPage() {
   return (
     <>
-      <nav className="fixed top-0 right-0 left-0 z-50 border-b border-[var(--surface-border)] bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] backdrop-blur-2xl backdrop-saturate-150">
-        <div className="mx-auto flex h-[72px] max-w-6xl items-center px-6">
-          <Link
-            href="/"
-            className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-          >
-            Vyra
-          </Link>
-        </div>
-      </nav>
-
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
-          Vyra support
-        </h1>
-        <p className="mb-12 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+      <SitePage sourcePage="/app-support" className="support">
+        <h1>Vyra support</h1>
+        <p className="mb-12 lead">
           Get help with your footage, edit or finished video. Choose the problem
           below, or contact us if you need help with your project or account.
         </p>
 
-        <div className="space-y-10 text-[15px] leading-[1.8] text-[var(--foreground-muted)]">
+        <div className="space-y-10 text-[var(--foreground-muted)]">
           <section aria-labelledby="troubleshooting-heading">
-            <h2 id="troubleshooting-heading" className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 id="troubleshooting-heading" className="mb-3">
               Help with your video
             </h2>
             <ul className="grid gap-3 sm:grid-cols-2">
@@ -51,7 +35,7 @@ export default function SupportPage() {
                 { href: "/answers/why-does-my-exported-video-look-blurry", label: "My exported video looks blurry" },
               ].map((guide) => (
                 <li key={guide.href}>
-                  <Link href={guide.href} className="block rounded-xl border border-[var(--surface-border)] p-4 font-medium text-[var(--foreground)] hover:text-[var(--brand-blue)]">
+                  <Link href={guide.href} className="site-card block h-full p-5 font-medium text-[var(--foreground)] hover:text-[var(--brand-blue)]">
                     {guide.label}
                   </Link>
                 </li>
@@ -59,7 +43,7 @@ export default function SupportPage() {
             </ul>
           </section>
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               Contact us
             </h2>
             <p>
@@ -87,7 +71,7 @@ export default function SupportPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               App Store subscriptions
             </h2>
             <p>
@@ -106,7 +90,7 @@ export default function SupportPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-[var(--foreground)]">
+            <h2 className="mb-3">
               Your account and privacy
             </h2>
             <p>
@@ -138,7 +122,7 @@ export default function SupportPage() {
             &larr; Back to home
           </Link>
         </div>
-      </main>
+      </SitePage>
     </>
   );
 }

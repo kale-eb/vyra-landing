@@ -1,8 +1,10 @@
+import type { CSSProperties } from "react";
+import { REVIEW_COLUMNS, TINTS } from "./home/content";
 import MobileAppButton from "./MobileAppButton";
 import Reveal from "./Reveal";
 import reviews from "@/content/reviews.json";
 
-/* Testimonial wall on the homepage. Reads src/content/reviews.json, the same
+/* Testimonial wall on /web. Reads src/content/reviews.json, the same
    file /reviews uses, so a quote only ever lives in one place. Each entry
    carries the original review text and attribution. */
 
@@ -22,17 +24,9 @@ type Review = {
   disclosure?: string;
 };
 
-// Pastel title bars, cycled card by card.
-const BARS = [
-  "from-[#cfe7d3] to-[#e9f4ea]",
-  "from-[#cddcf2] to-[#e8eff9]",
-  "from-[#f2d6d6] to-[#f9eaea]",
-  "from-[#f1e6c9] to-[#f8f2e3]",
-  "from-[#d6e4ea] to-[#ebf2f5]",
-  "from-[#ead9cc] to-[#f5ece5]",
-];
+const creators = REVIEW_COLUMNS.flat();
 
-// Initial avatars for people without a photo, in the same pastels as the title bars.
+// Initial avatars for reviews that have no photo.
 const DOTS = [
   "bg-[#cfe7d3] text-[#3f6b47]",
   "bg-[#cddcf2] text-[#3c5a86]",
@@ -43,40 +37,35 @@ const DOTS = [
 ];
 
 function Card({ r, i }: { r: Review; i: number }) {
+  const tint = TINTS[creators.find((c) => c.name === r.name)?.tint ?? "purple"];
   const body = (
-    <article className="overflow-hidden rounded-2xl border border-black/15 bg-white shadow-[0_8px_24px_rgba(35,45,65,0.08)] transition-colors duration-200 hover:border-black/25">
-      <div className={`flex min-h-9 items-center border-b border-black/[0.06] bg-gradient-to-r px-4 py-2.5 ${BARS[i % BARS.length]}`}>
-        <span className="flex gap-1.5" aria-hidden>
-          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-        </span>
-      </div>
-      <div className="p-5">
-        <div className="mb-3 flex items-center gap-3">
-          {r.avatar ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={r.avatar} alt="" className="h-10 w-10 rounded-full object-cover" loading="lazy" />
-          ) : (
-            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[15px] font-bold ${DOTS[i % DOTS.length]}`}>
-              {r.name.charAt(0).toUpperCase()}
-            </span>
-          )}
-          <div className="min-w-0">
-            <p className="truncate text-[15px] font-semibold text-[var(--foreground)]">{r.name}</p>
-            <p className="text-[13px] leading-snug text-[var(--foreground-subtle)]">{r.handle ?? r.role}</p>
-            {r.followers && <p className="text-[13px] leading-snug text-[var(--foreground-subtle)]">{r.followers}</p>}
-          </div>
+    <article
+      className="review-card"
+      style={{ "--tint": tint.top, "--line": tint.line, "--base": tint.base } as CSSProperties}
+    >
+      <div className="mb-3 flex items-center gap-3">
+        {r.avatar ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={r.avatar} alt="" className="h-10 w-10 rounded-full object-cover" loading="lazy" />
+        ) : (
+          <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[15px] font-bold ${DOTS[i % DOTS.length]}`}>
+            {r.name.charAt(0).toUpperCase()}
+          </span>
+        )}
+        <div className="min-w-0">
+          <p className="truncate text-[15px] font-semibold text-[var(--foreground)]">{r.name}</p>
+          <p className="text-[14px] leading-snug text-[var(--foreground-subtle)]">{r.handle ?? r.role}</p>
+          {r.followers && <p className="text-[14px] leading-snug text-[var(--foreground-subtle)]">{r.followers}</p>}
         </div>
-        {r.title && <p className="mb-1.5 text-[15px] font-semibold text-[var(--foreground)]">{r.title}</p>}
-        <p className="text-[15px] leading-[1.6] text-[var(--foreground-muted)]">{r.quote}</p>
-        {r.format && <p className="mt-4 text-[12px] text-[var(--foreground-subtle)]">{r.format}</p>}
-        {r.disclosure && <p className="mt-2 text-[12px] italic text-[var(--foreground-subtle)]">{r.disclosure}</p>}
       </div>
+      {r.title && <p className="mb-1.5 text-[15px] font-semibold text-[var(--foreground)]">{r.title}</p>}
+      <p className="text-[16px] leading-[1.5] text-[var(--foreground-muted)]">{r.quote}</p>
+      {r.format && <p className="mt-4 text-[12px] text-[var(--foreground-subtle)]">{r.format}</p>}
+      {r.disclosure && <p className="mt-2 text-[12px] italic text-[var(--foreground-subtle)]">{r.disclosure}</p>}
     </article>
   );
   return (
-    <div className="mb-5 break-inside-avoid">
+    <div className="mb-6 break-inside-avoid">
       {r.url ? (
         <a href={r.url} target="_blank" rel="noopener noreferrer" className="block">
           {body}
@@ -101,7 +90,6 @@ export default function Testimonials({ showMobileDownload = true }: { showMobile
           <h2
             id="testimonials-title"
             className="mb-4 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
           >
             What creators say about Vyra
           </h2>
@@ -116,11 +104,11 @@ export default function Testimonials({ showMobileDownload = true }: { showMobile
               <Card key={`${r.name}-${r.date}`} r={r} i={i} />
             ))}
             {showMobileDownload && (
-            <aside className="relative z-20 mb-5 break-inside-avoid rounded-2xl border border-[var(--brand-blue)]/15 bg-[#f2f3f8] p-6">
+            <aside className="relative z-20 mb-6 break-inside-avoid rounded-2xl border border-[var(--brand-blue)]/15 bg-[#f2f3f8] p-6">
               <h3 className="text-xl font-semibold tracking-tight text-[var(--foreground)]">
                 Try Vyra on mobile
               </h3>
-              <p className="mt-2 mb-5 text-[15px] leading-[1.6] text-[var(--foreground-muted)]">
+              <p className="mt-2 mb-5 text-[16px] leading-[1.5] text-[var(--foreground-muted)]">
                 Edit clips straight from your camera roll.
               </p>
               <MobileAppButton />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import SitePlate from "@/components/SitePlate";
 import { track } from "@vercel/analytics";
 import { trackLead } from "@/components/MetaPixel";
 import { marketingAnalytics } from "@/lib/marketing-analytics";
@@ -40,10 +41,6 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
-const primary =
-  "inline-flex h-[54px] w-full items-center justify-center rounded-full bg-[var(--foreground)] px-7 text-[16px] font-semibold text-white transition-colors hover:bg-[#222] focus-visible:outline-2 focus-visible:outline-offset-4";
-const secondary =
-  "inline-flex h-[54px] w-full items-center justify-center rounded-full border border-black/15 bg-white px-7 text-[16px] font-semibold text-[var(--foreground)] transition-colors hover:border-black/30 focus-visible:outline-2 focus-visible:outline-offset-4";
 const note = "mt-2 text-center text-[13px] leading-[1.5] text-[var(--foreground-muted)]";
 
 export default function CodeActions({ device, code, kind, web, appStoreUrl, webUrl, qr }: Props) {
@@ -70,37 +67,40 @@ export default function CodeActions({ device, code, kind, web, appStoreUrl, webU
 
   // The App Store drops the code on the way to a new install, so the button
   // copies it first and setup's code step has a Paste button.
-  const app = (className: string) => (
-    <div>
-      <a
-        href={appStoreUrl}
-        data-testid="code-app"
-        className={className}
-        onClick={() => {
+  const app = (
+    <div className="text-center">
+      <SitePlate
+        label="Get the iPhone app"
+        size="long"
+        testId="code-app"
+        action={{ kind: "link", href: appStoreUrl }}
+        onActivate={() => {
           clicked("app");
           void copy(code);
         }}
-      >
-        Get the iPhone app
-      </a>
+      />
       <p className={note}>We copy your code. Paste it when setup asks for one.</p>
     </div>
   );
-  const onWeb = (className: string) => (
-    <div>
-      <a href={webUrl} data-testid="code-web" className={className} onClick={() => clicked("web")}>
-        Use Vyra on the web
-      </a>
+  const onWeb = (
+    <div className="text-center">
+      <SitePlate
+        label="Use Vyra on the web"
+        testId="code-web"
+        size={device === "iphone" ? "pearl" : "long"}
+        action={{ kind: "link", href: webUrl }}
+        onActivate={() => clicked("web")}
+      />
       <p className={note}>Your code is added when you sign up.</p>
     </div>
   );
 
   return (
     <div className="mt-8" data-device={device}>
-      <div className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--surface-border)] bg-white py-3 pr-3 pl-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--surface-border)] bg-white py-3 pr-3 pl-5">
         <div className="min-w-0">
-          <p className="text-[12px] font-semibold tracking-[0.08em] text-[var(--foreground-muted)] uppercase">Your code</p>
-          <p ref={codeText} data-testid="code-value" className="truncate font-mono select-all text-[24px] font-bold tracking-[0.06em] text-[var(--foreground)]">
+          <p className="text-[14px] text-[var(--foreground-muted)]">Your code</p>
+          <p ref={codeText} data-testid="code-value" className={`font-mono select-all font-bold tracking-[0.06em] text-[var(--foreground)] ${code.length > 12 ? "text-[16px] sm:text-[20px]" : "text-[24px]"}`}>
             {code}
           </p>
         </div>
@@ -109,7 +109,7 @@ export default function CodeActions({ device, code, kind, web, appStoreUrl, webU
           onClick={copyCode}
           data-testid="code-copy"
           aria-live="polite"
-          className="h-[44px] shrink-0 rounded-full border border-black/15 px-5 text-[15px] font-semibold text-[var(--foreground)] transition-colors hover:border-black/30 focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="ml-auto h-[44px] shrink-0 rounded-full border border-black/15 px-5 text-[15px] font-semibold text-[var(--foreground)] transition-colors hover:border-black/30 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           {copied ? "Copied" : "Copy"}
         </button>
@@ -118,14 +118,14 @@ export default function CodeActions({ device, code, kind, web, appStoreUrl, webU
       <div className="mt-6 flex flex-col gap-5">
         {device === "iphone" && (
           <>
-            {app(primary)}
-            {web && onWeb(secondary)}
+            {app}
+            {web && onWeb}
           </>
         )}
         {device === "android" &&
           (web ? (
             <>
-              {onWeb(primary)}
+              {onWeb}
               <p className={note}>Vyra&apos;s app is on iPhone. On Android, Vyra runs in your browser.</p>
             </>
           ) : (
@@ -135,7 +135,7 @@ export default function CodeActions({ device, code, kind, web, appStoreUrl, webU
           ))}
         {device === "computer" && (
           <>
-            {web && onWeb(primary)}
+            {web && onWeb}
             <div className="flex items-center gap-5 rounded-2xl border border-[var(--surface-border)] bg-white p-4">
               {qr && (
                 <svg

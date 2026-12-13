@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
+import SitePlate from "./SitePlate";
 import { trackLead } from "./MetaPixel";
 
 // Public, rounded reel-grid counts observed on @sulansart, September 25, 2026.
@@ -138,10 +139,12 @@ export default function CreatorCaseStudy() {
         </Reveal>
         <p role="status" className="text-center text-xs text-[var(--foreground-muted)]">{copyStatus}</p>
         <div className="mt-5 text-center">
-          <a href="https://app.usevyra.com/signup" onClick={() => trackLead("Creator Case Study CTA")}
-            className="inline-flex rounded-full bg-[#292b31] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#41444d] focus-visible:outline-2 focus-visible:outline-offset-4">
-            Try it with your footage ↗
-          </a>
+          <SitePlate
+            label="Try it with your footage ↗"
+            action={{ kind: "link", href: "https://app.usevyra.com/signup" }}
+            size="long"
+            onActivate={() => trackLead("Creator Case Study CTA")}
+          />
         </div>
       </div>
     </section>

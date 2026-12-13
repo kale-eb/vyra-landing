@@ -1,3 +1,4 @@
+import SitePage, { Breadcrumbs } from "@/components/SitePage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/content";
@@ -18,40 +19,9 @@ export default function McpToolsPage() {
   const readOnly = catalog.tools.filter((tool) => tool.readOnly).length;
   return (
     <>
-      <nav className="fixed top-0 right-0 left-0 z-50 border-b border-[var(--surface-border)] bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] backdrop-blur-2xl backdrop-saturate-150">
-        <div className="mx-auto flex h-[72px] max-w-6xl items-center gap-4 px-6">
-          <Link
-            href="/"
-            className="text-[22px] font-extrabold tracking-tight text-[var(--foreground)]"
-            style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-          >
-            Vyra
-          </Link>
-          <span className="text-[var(--foreground-subtle)]">/</span>
-          <Link
-            href="/docs"
-            className="text-[13px] font-medium text-[var(--foreground-muted)] hover:text-[var(--foreground)]"
-          >
-            Docs
-          </Link>
-          <span className="text-[var(--foreground-subtle)]">/</span>
-          <Link
-            href="/docs/mcp"
-            className="text-[13px] font-medium text-[var(--foreground-muted)] hover:text-[var(--foreground)]"
-          >
-            MCP
-          </Link>
-        </div>
-      </nav>
-
-      <main className="mx-auto max-w-4xl px-6 pt-32 pb-24">
-        <h1
-          className="mb-3 text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl"
-          style={{ fontFamily: "'Cabinet Grotesk', sans-serif" }}
-        >
-          MCP Tools
-        </h1>
-        <div className="mb-12 space-y-3 text-[15px] leading-relaxed text-[var(--foreground-muted)]">
+      <SitePage sourcePage="/docs/mcp/tools" className="docs tool-index" trail={<Breadcrumbs items={[{ href: "/docs", label: "Docs" }, { href: "/docs/mcp", label: "MCP" }]} />}>
+        <h1>MCP Tools</h1>
+        <div className="mb-12 space-y-4 text-[var(--foreground-muted)]">
           <p>
             These are the {catalog.tools.length} tools Vyra&apos;s MCP server at{" "}
             <code className="rounded bg-[var(--surface)] px-1.5 py-0.5 text-[13px]">https://api.usevyra.com/mcp</code>{" "}
@@ -78,7 +48,7 @@ export default function McpToolsPage() {
         <div className="space-y-12">
           {categories.map((category) => (
             <section key={category}>
-              <h2 className="mb-4 text-xl font-semibold text-[var(--foreground)]">{category}</h2>
+              <h2 className="mb-4">{category}</h2>
               <div className="overflow-hidden rounded-xl border border-[var(--surface-border)] bg-white">
                 {catalog.tools
                   .filter((tool) => tool.category === category)
@@ -98,7 +68,7 @@ export default function McpToolsPage() {
             &larr; Back to MCP Server
           </Link>
         </div>
-      </main>
+      </SitePage>
     </>
   );
 }
