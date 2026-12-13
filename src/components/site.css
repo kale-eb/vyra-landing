@@ -48,6 +48,12 @@ body > .site-page { order: -1; }
 .site-footer .foot-links { border-top: 1px solid var(--edge); padding-top: 56px; }
 .site-footer .lnk:hover { color: var(--brand-blue); }
 
+/* At the desktop breakpoint a scrollbar can leave clientWidth just below 1000.
+   The homepage boot script then returns phone zoom for a desktop-width board. */
+@media (min-width: 1000px) and (max-width: 1019.98px) {
+  .site-page { --vh-zoom: .69; }
+}
+
 @media (max-width: 999.98px) {
   .site-page { padding-top: 104px; --measure: 680px; }
   .site-footer .foot-links { padding-top: 0; border: 0; }
