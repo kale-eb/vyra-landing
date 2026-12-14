@@ -86,6 +86,12 @@ Yes. Attach the reference, point at the frame with Add to chat, and ask.
 **Is it editable after?**
 Plain text, yes, on the canvas. Motion graphics change by asking.
 
+## Titles in a complete edit
+
+- [Print release announcement plan](/templates/print-drop-announcement-edit-plan)
+- [Event invitation plan](/templates/event-invitation-edit-plan)
+- [Service price explanation plan](/templates/service-price-explainer-edit-plan)
+
 ## Related
 
 - /tools/lower-third-generator

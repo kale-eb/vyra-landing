@@ -54,6 +54,10 @@ Yes. Ask for exact wording and timing, or add text on the timeline. Keep the lab
 
 The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes the native editing and export features. [Caleb's mobile post](/blog/vyra-mobile) explains the background and reference workflows. Checked November 9, 2026.
 
+## Timed edit plans
+
+- [Room reset comparison video edit plan](/templates/room-reset-comparison-edit-plan)
+
 ## Related
 
 - /how-to/add-transitions-to-videos-on-iphone

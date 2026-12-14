@@ -58,6 +58,10 @@ Checked November 21, 2026. The [official App Store listing](https://apps.apple.c
 - [bookbinding video ideas](/ideas/bookbinding-video-ideas)
 - [reuse project video ideas](/ideas/reuse-project-video-ideas)
 
+## Timed edit plans
+
+- [Repair diagnosis video edit plan](/templates/repair-diagnosis-edit-plan)
+
 ## Related
 
 - /ideas/youtube-shorts-ideas

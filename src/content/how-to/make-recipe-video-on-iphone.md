@@ -69,6 +69,10 @@ The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/
 
 - [Prompt for keeping a recipe video in the right order](/prompts/keep-recipe-video-steps-in-order)
 
+## Timed edit plans
+
+- [Recipe texture check video edit plan](/templates/recipe-texture-check-edit-plan)
+
 ## Related
 
 - /how-to/add-step-labels-to-video-on-iphone

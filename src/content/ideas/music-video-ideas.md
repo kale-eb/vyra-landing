@@ -280,6 +280,10 @@ Make both. Use 16:9 for the full video on YouTube and 9:16 for TikTok, Reels, an
 **How long should a music video clip be for social?**
 Use 15 to 30 seconds of the chorus for short clips. Post the full song on YouTube.
 
+## Timed edit plans
+
+- [Music practice progress video edit plan](/templates/music-practice-progress-edit-plan)
+
 ## Related
 
 - /formats/beat-synced-edit

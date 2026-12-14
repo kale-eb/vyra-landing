@@ -59,6 +59,10 @@ Checked November 22, 2026. The [official App Store listing](https://apps.apple.c
 - [prop making video ideas](/ideas/prop-making-video-ideas)
 - [science project video ideas](/ideas/science-project-video-ideas)
 
+## Timed edit plans
+
+- [Material comparison video edit plan](/templates/material-comparison-edit-plan)
+
 ## Related
 
 - /ideas/artist-content-ideas

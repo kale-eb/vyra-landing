@@ -53,6 +53,10 @@ Show the packing choices you actually made. A short recording does not establish
 
 Checked November 22, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts, prompts and review criteria are original editorial suggestions, not measured customer results. The related creator reel illustrates storytelling with filmed material.
 
+## Timed edit plans
+
+- [Print release announcement video edit plan](/templates/print-drop-announcement-edit-plan)
+
 ## Related
 
 - /ideas/artist-content-ideas

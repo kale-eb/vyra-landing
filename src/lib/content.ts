@@ -204,9 +204,9 @@ export const SECTIONS: Record<SectionKey, SectionMeta> = {
     label: "Templates",
     title: "Vyra templates and styles",
     description:
-      "Templates give the agent a structure. Styles set the fonts and colors.",
+      "Video templates and written edit plans for your footage, with shot order, timing and prompts to adapt.",
     schema: "WebPage",
-    intro: "Templates give the agent a structure to follow. Styles set the fonts and colors. Pick one when you start a project, or ask the agent to switch.",
+    intro: "Use these guides to choose a structure or copy a written edit plan into chat. Add the footage the plan needs, then review the result. Styles set fonts and colors.",
   },
   glossary: {
     key: "glossary",

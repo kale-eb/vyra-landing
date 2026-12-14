@@ -91,6 +91,10 @@ A detail, yes. The full thing, no.
 **Can Vyra keep it hidden in process clips?**
 Yes. Ask it to crop or mask the process clips so the full canvas never shows before the reveal.
 
+## Timed edit plans
+
+- [Commission handoff video edit plan](/templates/commission-handoff-edit-plan)
+
 ## Related
 
 - [Before and after transformation](/formats/before-after-transformation)

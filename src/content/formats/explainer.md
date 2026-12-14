@@ -86,6 +86,12 @@ No. Describe the graphic in plain words and Vyra builds it. Shapes, arrows, one 
 **Face or voiceover?**
 Face for trust, voiceover for clarity. A lot of explainers use face just for the hook and the summary.
 
+## Timed edit plans
+
+- [Small event invitation video edit plan](/templates/event-invitation-edit-plan)
+- [Class project presentation video edit plan](/templates/class-project-presentation-edit-plan)
+- [Service price explainer video edit plan](/templates/service-price-explainer-edit-plan)
+
 ## Related
 
 - [Tutorial](/formats/tutorial)

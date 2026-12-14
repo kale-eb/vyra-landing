@@ -57,6 +57,8 @@ Follow the [clips, reference and audio guide](/how-to/match-a-reference-video-on
 
 You can share a video from Instagram or TikTok to Vyra, then save the reference or start a project. Add the clips you filmed and say which parts of the style to follow. [Caleb's mobile walkthrough](/blog/vyra-mobile) explains the reference-sharing workflow.
 
+For the current native controls, caption sources and export actions, use the [iPhone editing reference](/docs/iphone).
+
 ## More iPhone editing guides
 
 Start with the task you need to finish. You can use the built-in chat or adjust the timeline yourself.

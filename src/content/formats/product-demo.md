@@ -88,6 +88,10 @@ Five to eight. More than that, split it into two demos.
 **Can Vyra reframe a horizontal recording to vertical?**
 Yes. Ask it to follow the cursor or a named region and it crops and tracks.
 
+## Timed edit plans
+
+- [Secondhand item condition video edit plan](/templates/secondhand-condition-edit-plan)
+
 ## Related
 
 - [App walkthrough](/formats/app-walkthrough)

@@ -1,7 +1,7 @@
 ---
 title: "Video ideas for answering a question about your creative work"
 description: "Choose one question you can answer with footage."
-updated: '2026-11-23'
+updated: '2026-12-14'
 category: ideas
 platform: iphone
 facts: []
@@ -43,6 +43,9 @@ The [official iPhone listing](https://apps.apple.com/us/app/vyra-ai-video-editor
 
 ## FAQ
 
+**Does a demonstration prove every part of my answer?**
+Check what the recorded action actually shows. Keep broader claims and exceptions clear, rather than treating an attractive related shot as proof of the whole explanation.
+
 **Do I have to display a viewer’s message?**
 You can summarize a public or permitted question in your own words. Do not invent a message or imply a private question was approved for publication.
 
@@ -52,6 +55,10 @@ Choose the one question your footage can explain. Link a follow-up topic separat
 ## Sources
 
 Checked November 23, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts and briefs are original editorial suggestions. The related creator reel is an existing edit, not a test of these briefs.
+
+## Timed edit plans
+
+- [Question and demonstration video edit plan](/templates/question-and-demo-edit-plan)
 
 ## Related
 

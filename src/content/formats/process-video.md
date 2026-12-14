@@ -3,7 +3,7 @@ title: 'Process video: how to shoot, edit, and prompt it'
 description: >-
   A process video shows how a piece gets made at a pace you can follow, mixing
   real-time close-ups with sped-up stretches and a short voiceover.
-updated: '2026-09-24'
+updated: '2026-12-14'
 category: formats
 subcategory: art-and-process
 platforms:
@@ -79,6 +79,9 @@ My "forest" video with the preserved flowers is one. Open on the weirdest step.
 
 ## FAQ
 
+**Can I use a timed written plan with my iPhone clips?**
+Yes. Add the footage the written plan needs and copy its brief into Vyra chat. Adjust the suggested timing to the action you recorded, then review the draft and exported file.
+
 **Voiceover or captions only?**
 Voiceover if you can record it cleanly after. Captions only if the sound of the process is the appeal.
 
@@ -87,6 +90,14 @@ Three or four.
 
 **Can Vyra find the detail shots?**
 Yes. "Cut to the shot where the brush touches the gold leaf" works without timestamps.
+
+## Timed edit plans
+
+- [Thirty-second artist process Reel edit plan](/templates/artist-process-reel-edit-plan)
+
+## Sources
+
+Checked December 14, 2026. The [iPhone editing reference](/docs/iphone) documents the native clip, caption, audio and export controls used when adapting a written plan. The suggested narrative structure is editorial guidance, not a reported product test.
 
 ## Related
 

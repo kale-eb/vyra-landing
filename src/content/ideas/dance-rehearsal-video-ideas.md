@@ -53,6 +53,10 @@ Check your rights and the platform’s rules for the recording. Owning the rehea
 
 Checked November 21, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts, examples and review guidance are original editorial suggestions. They do not claim a measured audience result. The related creator reel illustrates storytelling with supplied footage.
 
+## Timed edit plans
+
+- [Dance rehearsal correction video edit plan](/templates/dance-correction-edit-plan)
+
 ## Related
 
 - /ideas/youtube-shorts-ideas
