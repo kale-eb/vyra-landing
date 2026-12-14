@@ -87,6 +87,10 @@ Four to six.
 **Should I show the whole room first?**
 No. Start with the one object, end with the wide.
 
+## Timed edit plans
+
+- [Open studio preview video edit plan](/templates/open-studio-preview-edit-plan)
+
 ## Related
 
 - [Day in the life story](/formats/day-in-the-life-story)

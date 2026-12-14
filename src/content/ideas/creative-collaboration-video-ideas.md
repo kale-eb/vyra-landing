@@ -53,6 +53,10 @@ Make time or location changes clear when they matter. Do not imply a continuous 
 
 Checked November 23, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts and briefs are original editorial suggestions. The related creator reel is an existing edit, not a test of these briefs.
 
+## Timed edit plans
+
+- [Community thank-you video edit plan](/templates/community-thank-you-edit-plan)
+
 ## Related
 
 - /ideas/artist-content-ideas

@@ -45,6 +45,7 @@ function RocketIcon({ className }: { className?: string }) {
 }
 
 const guides = [
+  { title: "iPhone editing reference", description: "Native tools, caption sources, audio controls and export actions.", href: "/docs/iphone", icon: BookIcon },
   {
     title: "Your First Project",
     description:

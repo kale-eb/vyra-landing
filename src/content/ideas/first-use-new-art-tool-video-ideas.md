@@ -53,6 +53,10 @@ Describe the experience you recorded. A broad comparison needs more evidence tha
 
 Checked November 23, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts and briefs are original editorial suggestions. The related creator reel is an existing edit, not a test of these briefs.
 
+## Timed edit plans
+
+- [Product first-use video edit plan](/templates/product-first-use-edit-plan)
+
 ## Related
 
 - /ideas/artist-content-ideas

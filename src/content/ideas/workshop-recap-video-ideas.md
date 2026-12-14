@@ -57,6 +57,10 @@ Checked November 22, 2026. The [official App Store listing](https://apps.apple.c
 
 - [campus club video ideas](/ideas/campus-club-video-ideas)
 
+## Timed edit plans
+
+- [Workshop skill recap video edit plan](/templates/workshop-skill-recap-edit-plan)
+
 ## Related
 
 - /ideas/artist-content-ideas

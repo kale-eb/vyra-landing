@@ -83,6 +83,10 @@ Describe the label once and ask Vyra to put it on each item when you say its nam
 **Should I show the price?**
 If it's affiliate, yes, and say so. Price cards get saves.
 
+## Timed edit plans
+
+- [Packing and unboxing instruction video edit plan](/templates/packing-instructions-edit-plan)
+
 ## Related
 
 - [Product demo](/formats/product-demo)

@@ -1,0 +1,358 @@
+[
+  {
+    "url": "/templates/product-first-use-edit-plan",
+    "file": "src/content/templates/product-first-use-edit-plan.md",
+    "parent": "/ideas/first-use-new-art-tool-video-ideas",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Can I include a later attempt?",
+      "Should I call this a full product review?"
+    ],
+    "reader": "For creators recording a genuine first attempt with a product.",
+    "job": "Product first-use video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/artist-process-reel-edit-plan",
+    "file": "src/content/templates/artist-process-reel-edit-plan.md",
+    "parent": "/formats/process-video",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Do I need footage of every brush stroke?",
+      "Why reserve seven seconds for the finished work?"
+    ],
+    "reader": "For artists with process clips and a clear finished-piece shot.",
+    "job": "Thirty-second artist process Reel edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/print-drop-announcement-edit-plan",
+    "file": "src/content/templates/print-drop-announcement-edit-plan.md",
+    "parent": "/ideas/packing-art-orders-video-ideas",
+    "platform": "iphone",
+    "length": 24,
+    "questions": [
+      "Should I include an edition size?",
+      "Can I announce before the shop page is live?"
+    ],
+    "reader": "For artists announcing a real print release with confirmed details.",
+    "job": "Print release announcement video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/commission-handoff-edit-plan",
+    "file": "src/content/templates/commission-handoff-edit-plan.md",
+    "parent": "/formats/commission-reveal",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Can I finish with packing if I did not film delivery?",
+      "Should a customer message appear in the video?"
+    ],
+    "reader": "For makers documenting the transition from finished work to delivery.",
+    "job": "Commission handoff video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/event-invitation-edit-plan",
+    "file": "src/content/templates/event-invitation-edit-plan.md",
+    "parent": "/formats/explainer",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Should all event details appear in the first second?",
+      "What if the location is still unconfirmed?"
+    ],
+    "reader": "For organizers with real venue footage and confirmed event information.",
+    "job": "Small event invitation video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/workshop-skill-recap-edit-plan",
+    "file": "src/content/templates/workshop-skill-recap-edit-plan.md",
+    "parent": "/ideas/workshop-recap-video-ideas",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Should I cover every workshop activity?",
+      "Can I use the teacher’s footage as my result?"
+    ],
+    "reader": "For learners summarizing one thing they actually practiced.",
+    "job": "Workshop skill recap video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/open-studio-preview-edit-plan",
+    "file": "src/content/templates/open-studio-preview-edit-plan.md",
+    "parent": "/formats/studio-tour",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Do I need a crowd shot?",
+      "Can I show the route from the street?"
+    ],
+    "reader": "For artists helping visitors understand what an open studio will feel like.",
+    "job": "Open studio preview video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/packing-instructions-edit-plan",
+    "file": "src/content/templates/packing-instructions-edit-plan.md",
+    "parent": "/formats/unboxing",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Can I reuse this for every product I ship?",
+      "Should I speed up the careful removal?"
+    ],
+    "reader": "For makers explaining how a recipient should open a particular package.",
+    "job": "Packing and unboxing instruction video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/secondhand-condition-edit-plan",
+    "file": "src/content/templates/secondhand-condition-edit-plan.md",
+    "parent": "/formats/product-demo",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Should I leave a defect out because it looks distracting?",
+      "Does one working demonstration establish full reliability?"
+    ],
+    "reader": "For sellers showing the actual condition of one used item.",
+    "job": "Secondhand item condition video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/repair-diagnosis-edit-plan",
+    "file": "src/content/templates/repair-diagnosis-edit-plan.md",
+    "parent": "/ideas/repair-video-ideas",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Can the edit identify the cause from my footage?",
+      "What if the attempt did not solve the issue?"
+    ],
+    "reader": "For documenting a specific fault, the check you made and the observed result.",
+    "job": "Repair diagnosis video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/recipe-texture-check-edit-plan",
+    "file": "src/content/templates/recipe-texture-check-edit-plan.md",
+    "parent": "/how-to/make-recipe-video-on-iphone",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Should I replace my recipe instructions with a visual guess?",
+      "Can I make the texture look more dramatic with a grade?"
+    ],
+    "reader": "For cooks showing what a particular stage of their own recipe looks like.",
+    "job": "Recipe texture check video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/dance-correction-edit-plan",
+    "file": "src/content/templates/dance-correction-edit-plan.md",
+    "parent": "/ideas/dance-rehearsal-video-ideas",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Can I slow the movement for explanation?",
+      "Should both takes use the same camera angle?"
+    ],
+    "reader": "For dancers showing one correction they actually practiced.",
+    "job": "Dance rehearsal correction video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/music-practice-progress-edit-plan",
+    "file": "src/content/templates/music-practice-progress-edit-plan.md",
+    "parent": "/ideas/music-video-ideas",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Should I add music under the demonstration?",
+      "Can the video claim general improvement from one phrase?"
+    ],
+    "reader": "For musicians comparing one recorded phrase across practice takes.",
+    "job": "Music practice progress video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/class-project-presentation-edit-plan",
+    "file": "src/content/templates/class-project-presentation-edit-plan.md",
+    "parent": "/formats/explainer",
+    "platform": "iphone",
+    "length": 45,
+    "questions": [
+      "Should the video list every stage of the project?",
+      "Can I use a placeholder result while waiting for the real one?"
+    ],
+    "reader": "For students introducing a completed project and explaining one important decision.",
+    "job": "Class project presentation video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/material-comparison-edit-plan",
+    "file": "src/content/templates/material-comparison-edit-plan.md",
+    "parent": "/ideas/material-test-video-ideas",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Does a side-by-side layout make the comparison fair?",
+      "Can I rank the materials from this one recording?"
+    ],
+    "reader": "For makers showing a limited comparison they actually recorded.",
+    "job": "Material comparison video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/service-price-explainer-edit-plan",
+    "file": "src/content/templates/service-price-explainer-edit-plan.md",
+    "parent": "/formats/explainer",
+    "platform": "iphone",
+    "length": 36,
+    "questions": [
+      "Should the exclusions be removed to keep the video short?",
+      "Can the editor choose a more attractive price?"
+    ],
+    "reader": "For creators or small businesses explaining a real service offer.",
+    "job": "Service price explainer video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/question-and-demo-edit-plan",
+    "file": "src/content/templates/question-and-demo-edit-plan.md",
+    "parent": "/ideas/answer-audience-question-video-ideas",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Can I combine several unrelated questions?",
+      "Should I display the original person’s name?"
+    ],
+    "reader": "For answering one real audience question with footage that supports the answer.",
+    "job": "Question and demonstration video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/room-reset-comparison-edit-plan",
+    "file": "src/content/templates/room-reset-comparison-edit-plan.md",
+    "parent": "/how-to/make-before-after-video-on-iphone",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Can I use a different angle for the final view?",
+      "Does asking for privacy mean every private detail is guaranteed hidden?"
+    ],
+    "reader": "For showing a practical change in a room without hiding the original conditions.",
+    "job": "Room reset comparison video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/portfolio-case-study-edit-plan",
+    "file": "src/content/templates/portfolio-case-study-edit-plan.md",
+    "parent": "/how-to/make-portfolio-video-on-iphone",
+    "platform": "iphone",
+    "length": 40,
+    "questions": [
+      "Can I claim an outcome I intended but did not measure?",
+      "What if the project involved a team?"
+    ],
+    "reader": "For introducing one project to a viewer who has not seen the brief.",
+    "job": "Portfolio project case study video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/templates/community-thank-you-edit-plan",
+    "file": "src/content/templates/community-thank-you-edit-plan.md",
+    "parent": "/ideas/creative-collaboration-video-ideas",
+    "platform": "iphone",
+    "length": 30,
+    "questions": [
+      "Do I need to show everyone’s face?",
+      "Can I add a quote that sums up the mood?"
+    ],
+    "reader": "For recognizing real contributions after a shared project or event.",
+    "job": "Community thank-you video edit plan",
+    "intent": "Copy a concrete timed edit plan, rather than learn the general controls or browse topic ideas.",
+    "demand": "Bounded discovery hypothesis; no query-volume estimate, completed test or conversion lift claimed.",
+    "source": "Current native help and App Store listing; original shot sequence.",
+    "kind": "written-plan"
+  },
+  {
+    "url": "/docs/iphone",
+    "file": "src/app/docs/iphone/page.tsx",
+    "parent": "/docs",
+    "platform": "iphone",
+    "kind": "reference",
+    "questions": [
+      "Where are captions in the iPhone editor?",
+      "Can I close the app during every export?"
+    ],
+    "reader": "Someone looking for the current native controls, including an agent checking a product claim.",
+    "job": "iPhone editing reference",
+    "intent": "A public source reference for native controls, distinct from narrative how-tos and proposed edit plans.",
+    "demand": "Observed generic camera-roll recommendation gap; inclusion in AI answers is not guaranteed.",
+    "source": "Current in-app Editing tools on iPhone, Captions, Audio features and Exporting on iPhone help."
+  }
+]

@@ -65,6 +65,10 @@ No. Start with a clear source and check the available export settings and plan.
 
 The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing operations and saving the result to Photos. Checked November 13, 2026. The sample brief is a starting point for your own footage.
 
+## Timed edit plans
+
+- [Portfolio project case study video edit plan](/templates/portfolio-case-study-edit-plan)
+
 ## Related
 
 - /how-to/mix-photos-and-videos-on-iphone
