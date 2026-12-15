@@ -46,6 +46,11 @@ Yes, ask separately. See /prompts/talking-head-cleanup for the combined prompt.
 **How do I know it did it?**
 Ask for the timestamped list. Users have caught it claiming a cleanup it didn't finish. The list shows it in seconds.
 
+
+## Specific draft revisions
+
+- [Prompt to keep an intentional pause before a reaction](/prompts/keep-pause-before-reaction-in-video)
+
 ## Related
 
 - /prompts/talking-head-cleanup

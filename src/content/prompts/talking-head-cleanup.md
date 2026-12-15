@@ -42,6 +42,11 @@ It might. Name the sections to leave alone, with timestamps.
 **Can I do fillers and retakes in one prompt?**
 Yes, the full prompt above does both. Check the list after.
 
+
+## Specific draft revisions
+
+- [Prompt to trim camera setup without clipping the first word](/prompts/trim-camera-setup-before-first-word)
+
 ## Related
 
 - /prompts/remove-filler

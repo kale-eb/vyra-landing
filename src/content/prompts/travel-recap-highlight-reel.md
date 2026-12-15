@@ -41,6 +41,11 @@ Chronological for a recap. The trip is the story.
 **Can it find the peaks?**
 Ask it to list the ten most striking moments with timestamps, then pick one per day.
 
+
+## Specific draft revisions
+
+- [Prompt to order travel clips by the route you took](/prompts/sequence-travel-clips-by-route)
+
 ## Related
 
 - /formats/travel-recap

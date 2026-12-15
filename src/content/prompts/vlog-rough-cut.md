@@ -45,6 +45,11 @@ Yes, in one line. "Day four of the sprint, we ended with a Waymo ride." It has t
 **How do I keep it from being all talking head?**
 Give a ratio. "One third talking, two thirds b-roll." Or a cap. "No talking clip longer than 6 seconds."
 
+
+## Specific draft revisions
+
+- [Prompt to keep two projects separate in a camera-roll edit](/prompts/separate-two-projects-in-one-camera-roll)
+
 ## Related
 
 - /prompts/vlog-music-and-pacing

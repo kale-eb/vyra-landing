@@ -44,6 +44,11 @@ No. Phrases. Tutorials are read, not felt.
 **Can callouts follow the cursor?**
 Ask for it. "Track the cursor with the circle for 2 seconds." Static circles are safer if the cursor jumps around.
 
+
+## Specific draft revisions
+
+- [Prompt to keep spoken instructions aligned with B-roll](/prompts/keep-instructions-in-order-under-b-roll)
+
 ## Related
 
 - /formats/tutorial

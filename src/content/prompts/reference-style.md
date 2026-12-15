@@ -43,6 +43,12 @@ It can see it, but it won't apply it unless you say what to take from it.
 **Can I reference one moment instead of the whole video?**
 Yes. Scrub the reference to that frame, click "Add to chat," and say what you like about it.
 
+
+## Specific draft revisions
+
+- [Prompt to borrow reference pacing while keeping your own colors](/prompts/use-reference-pacing-keep-own-colors)
+- [Prompt to borrow reference titles without copying its story](/prompts/use-reference-text-style-keep-own-story)
+
 ## Related
 
 - /prompts/captions

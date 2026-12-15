@@ -22,7 +22,7 @@ const CORE_STATIC: SitemapUrl[] = [
   { loc: "/about", lastmod: STATIC_LASTMOD },
   ...((reviews as unknown[]).length ? [{ loc: "/reviews", lastmod: STATIC_LASTMOD }] : []),
   { loc: "/docs", lastmod: "2026-12-14" },
-  { loc: "/docs/iphone", lastmod: "2026-12-14" },
+  { loc: "/docs/iphone", lastmod: "2026-12-15" },
   { loc: "/docs/guide", lastmod: "2026-05-26" },
   { loc: "/docs/first-project", lastmod: "2026-05-26" },
   { loc: "/docs/mcp", lastmod: "2026-12-11" },

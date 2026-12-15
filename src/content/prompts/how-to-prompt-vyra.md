@@ -71,6 +71,10 @@ No. "Show the product while I'm still talking about it" works the same.
 **Should I write the prompt with ChatGPT first?**
 You can, but long generic prompts do worse than five plain sentences about your video.
 
+## Example corrections for a draft
+
+After the first cut, [keep two similar projects separate](/prompts/separate-two-projects-in-one-camera-roll), [add one late recording](/prompts/add-late-footage-to-existing-edit) or [remove effects while keeping the chosen cuts](/prompts/remove-effects-preserve-video-cuts). Each example explains what to protect and how to judge the change. See the [native chat reference](/docs/iphone#chat-revisions) for the underlying workflow.
+
 ## Related
 
 - /prompts/rough-cut

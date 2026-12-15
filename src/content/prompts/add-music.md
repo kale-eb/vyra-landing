@@ -46,6 +46,12 @@ Yes. Upload it and name the file. Licensing is on you.
 **What percentages sound right?**
 15 to 25% under speech, 50 to 70% over b-roll. Check on phone speakers.
 
+
+## Specific draft revisions
+
+- [Prompt to keep one real sound inside a music montage](/prompts/protect-original-sound-during-one-action)
+- [Prompt to start music after the spoken opening](/prompts/hold-music-until-spoken-hook-finishes)
+
 ## Related
 
 - /prompts/beat-sync

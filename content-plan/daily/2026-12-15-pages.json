@@ -1,0 +1,302 @@
+[
+  {
+    "url": "/prompts/shorten-middle-keep-approved-opening",
+    "file": "src/content/prompts/shorten-middle-keep-approved-opening.md",
+    "parent": "/prompts/rough-cut",
+    "platform": "iphone",
+    "questions": [
+      "Should I demand the old ending timestamp?",
+      "What if the target duration removes essential context?"
+    ],
+    "reader": "A creator likes the opening and ending of a draft but needs a shorter middle.",
+    "job": "Prompt to shorten the middle while keeping an approved opening",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/restore-missing-shot-in-video-draft",
+    "file": "src/content/prompts/restore-missing-shot-in-video-draft.md",
+    "parent": "/prompts/rough-cut",
+    "platform": "iphone",
+    "questions": [
+      "Can a missing shot be recreated from the brief?",
+      "Should I name the replacement shot too?"
+    ],
+    "reader": "A required shot disappeared from an otherwise useful first cut.",
+    "job": "Prompt to restore a missing shot without rebuilding the video",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/add-late-footage-to-existing-edit",
+    "file": "src/content/prompts/add-late-footage-to-existing-edit.md",
+    "parent": "/prompts/rough-cut",
+    "platform": "iphone",
+    "questions": [
+      "Should I upload before sending this request?",
+      "Can the old close-up stay as an extra ending?"
+    ],
+    "reader": "A finished draft needs one new recording after the rest has been approved.",
+    "job": "Prompt to add a late clip to an existing edit",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/remove-duplicate-action-from-montage",
+    "file": "src/content/prompts/remove-duplicate-action-from-montage.md",
+    "parent": "/prompts/highlight-reel",
+    "platform": "iphone",
+    "questions": [
+      "Does the same object make two shots duplicates?",
+      "Should every action appear only once?"
+    ],
+    "reader": "A montage repeats the same action from different camera angles.",
+    "job": "Prompt to remove repeated actions from a montage",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/replace-one-b-roll-shot-under-speech",
+    "file": "src/content/prompts/replace-one-b-roll-shot-under-speech.md",
+    "parent": "/prompts/b-roll",
+    "platform": "iphone",
+    "questions": [
+      "What if the replacement is shorter than the narration?",
+      "Do I have to know the exact timestamp?"
+    ],
+    "reader": "A voiceover is right but one illustration shows the wrong object.",
+    "job": "Prompt to replace one B-roll shot under an existing voiceover",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/trim-camera-setup-before-first-word",
+    "file": "src/content/prompts/trim-camera-setup-before-first-word.md",
+    "parent": "/prompts/talking-head-cleanup",
+    "platform": "iphone",
+    "questions": [
+      "Should every breath be removed?",
+      "Can I choose a different first line instead?"
+    ],
+    "reader": "A talking clip starts with the creator reaching for the phone.",
+    "job": "Prompt to trim camera setup without clipping the first word",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/sequence-travel-clips-by-route",
+    "file": "src/content/prompts/sequence-travel-clips-by-route.md",
+    "parent": "/prompts/travel-recap-highlight-reel",
+    "platform": "iphone",
+    "questions": [
+      "Can file order establish the route?",
+      "Should I include a stop I did not film?"
+    ],
+    "reader": "A camera-roll collection was uploaded in a different order from the trip.",
+    "job": "Prompt to order travel clips by the route you took",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/separate-two-projects-in-one-camera-roll",
+    "file": "src/content/prompts/separate-two-projects-in-one-camera-roll.md",
+    "parent": "/prompts/vlog-rough-cut",
+    "platform": "iphone",
+    "questions": [
+      "Should I keep an ambiguous close-up for variety?",
+      "Can I show both artworks?"
+    ],
+    "reader": "Clips of two similar artworks have ended up in the same project.",
+    "job": "Prompt to keep two projects separate in a camera-roll edit",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/protect-original-sound-during-one-action",
+    "file": "src/content/prompts/protect-original-sound-during-one-action.md",
+    "parent": "/prompts/add-music",
+    "platform": "iphone",
+    "questions": [
+      "What if the original recording has no usable tear sound?",
+      "Should the entire montage be quiet?"
+    ],
+    "reader": "A soundtrack covers the sound that makes a filmed action satisfying.",
+    "job": "Prompt to keep one real sound inside a music montage",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/hold-music-until-spoken-hook-finishes",
+    "file": "src/content/prompts/hold-music-until-spoken-hook-finishes.md",
+    "parent": "/prompts/add-music",
+    "platform": "iphone",
+    "questions": [
+      "Is delayed music the same as lower music?",
+      "Can I keep a quiet ambient sound under the opening?"
+    ],
+    "reader": "The first sentence is getting lost under the start of the soundtrack.",
+    "job": "Prompt to start music after the spoken opening",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/caption-only-selected-spoken-answer",
+    "file": "src/content/prompts/caption-only-selected-spoken-answer.md",
+    "parent": "/prompts/captions",
+    "platform": "iphone",
+    "questions": [
+      "Does choosing an audio source also choose the time range?",
+      "Should I rewrite a messy spoken sentence in captions?"
+    ],
+    "reader": "A montage contains one spoken answer and several music-only sections.",
+    "job": "Prompt to caption one answer in a mixed video",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/correct-product-name-throughout-captions",
+    "file": "src/content/prompts/correct-product-name-throughout-captions.md",
+    "parent": "/prompts/captions",
+    "platform": "iphone",
+    "questions": [
+      "Will this change the recorded pronunciation?",
+      "Can I provide several names?"
+    ],
+    "reader": "A recurring product name is spelled differently in several captions.",
+    "job": "Prompt to correct a product name across video captions",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/keep-captions-out-of-demonstration-detail",
+    "file": "src/content/prompts/keep-captions-out-of-demonstration-detail.md",
+    "parent": "/prompts/captions",
+    "platform": "iphone",
+    "questions": [
+      "Should every caption move with this one?",
+      "Does an empty first frame prove placement is safe?"
+    ],
+    "reader": "Caption text covers the part of a demonstration the audience needs to see.",
+    "job": "Prompt to move captions away from a small demonstration detail",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/use-reference-pacing-keep-own-colors",
+    "file": "src/content/prompts/use-reference-pacing-keep-own-colors.md",
+    "parent": "/prompts/reference-style",
+    "platform": "iphone",
+    "questions": [
+      "Can I request only one part of a reference?",
+      "Must my edit have the reference cut count?"
+    ],
+    "reader": "A useful reference has the right rhythm but the wrong color treatment.",
+    "job": "Prompt to borrow reference pacing while keeping your own colors",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/use-reference-text-style-keep-own-story",
+    "file": "src/content/prompts/use-reference-text-style-keep-own-story.md",
+    "parent": "/prompts/reference-style",
+    "platform": "iphone",
+    "questions": [
+      "Can the exact reference font be guaranteed?",
+      "Should the reference decide my title wording?"
+    ],
+    "reader": "A reference has helpful typography but an unrelated narrative.",
+    "job": "Prompt to borrow reference titles without copying its story",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/preserve-one-unbroken-demonstration",
+    "file": "src/content/prompts/preserve-one-unbroken-demonstration.md",
+    "parent": "/prompts/rough-cut",
+    "platform": "iphone",
+    "questions": [
+      "Does a continuous shot prove long-term reliability?",
+      "Can the rest of the edit still be short?"
+    ],
+    "reader": "A short cut hides a crucial action by jumping across it.",
+    "job": "Prompt to keep a demonstration continuous inside a short edit",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/keep-pause-before-reaction-in-video",
+    "file": "src/content/prompts/keep-pause-before-reaction-in-video.md",
+    "parent": "/prompts/remove-filler",
+    "platform": "iphone",
+    "questions": [
+      "Is every pause worth keeping?",
+      "Should I specify an exact duration?"
+    ],
+    "reader": "Automatic cleanup removes a pause that makes the reaction understandable.",
+    "job": "Prompt to keep an intentional pause before a reaction",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/make-loop-with-recorded-start-and-end",
+    "file": "src/content/prompts/make-loop-with-recorded-start-and-end.md",
+    "parent": "/prompts/highlight-reel",
+    "platform": "iphone",
+    "questions": [
+      "Can any footage become an invisible loop?",
+      "Should the audio loop too?"
+    ],
+    "reader": "A repeating clip needs a join that uses movements actually present in the files.",
+    "job": "Prompt to join a loop using matching recorded moments",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/keep-instructions-in-order-under-b-roll",
+    "file": "src/content/prompts/keep-instructions-in-order-under-b-roll.md",
+    "parent": "/prompts/tutorial-captions-and-callouts",
+    "platform": "iphone",
+    "questions": [
+      "Can the finished result still appear at the start?",
+      "What if I did not film one step?"
+    ],
+    "reader": "The spoken steps are correct but the pictures show later steps too early.",
+    "job": "Prompt to keep spoken instructions aligned with B-roll",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  },
+  {
+    "url": "/prompts/remove-effects-preserve-video-cuts",
+    "file": "src/content/prompts/remove-effects-preserve-video-cuts.md",
+    "parent": "/prompts/troubleshooting",
+    "platform": "iphone",
+    "questions": [
+      "Will a plain join always look better?",
+      "Should I ask to remove every effect?"
+    ],
+    "reader": "The selected shots work but added flashes and zooms distract from the footage.",
+    "job": "Prompt to remove added effects while preserving the chosen cuts",
+    "kind": "scoped-revision",
+    "demand": "Experimental brief; recurring aggregate themes support the family, not measured demand for this exact query.",
+    "overlap": "Parent supplies general first-draft guidance; this page supplies one concrete correction with protected elements and acceptance checks."
+  }
+]
