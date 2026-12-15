@@ -47,6 +47,13 @@ Word-by-word for fast talking and hooks. Phrases for anything calmer. If you're 
 **Can it fix spelling of names?**
 Yes. List them in the prompt. "Spell these as Vyra, sulansart, gesso."
 
+
+## Specific draft revisions
+
+- [Prompt to caption one answer in a mixed video](/prompts/caption-only-selected-spoken-answer)
+- [Prompt to correct a product name across video captions](/prompts/correct-product-name-throughout-captions)
+- [Prompt to move captions away from a small demonstration detail](/prompts/keep-captions-out-of-demonstration-detail)
+
 ## Related
 
 - /prompts/rough-cut

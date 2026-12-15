@@ -45,6 +45,14 @@ No. Get the cut right first. Captions shift if you re-cut after.
 **It picked the wrong take.**
 Point at it. "Around 2:10 there is a take where I don't stumble. Use that one."
 
+
+## Specific draft revisions
+
+- [Prompt to shorten the middle while keeping an approved opening](/prompts/shorten-middle-keep-approved-opening)
+- [Prompt to restore a missing shot without rebuilding the video](/prompts/restore-missing-shot-in-video-draft)
+- [Prompt to add a late clip to an existing edit](/prompts/add-late-footage-to-existing-edit)
+- [Prompt to keep a demonstration continuous inside a short edit](/prompts/preserve-one-unbroken-demonstration)
+
 ## Related
 
 - /prompts/captions

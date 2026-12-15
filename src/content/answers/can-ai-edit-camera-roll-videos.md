@@ -1,7 +1,7 @@
 ---
 title: "Can AI edit videos from my iPhone camera roll?"
 description: "Yes. Add your own footage from Photos to Vyra on iPhone, describe the edit and review the result in chat or on the timeline."
-updated: '2026-11-26'
+updated: '2026-12-15'
 category: answers
 platform: iphone
 facts:
@@ -15,6 +15,12 @@ reels:
 
 The useful part is the footage you already have. A clear brief tells the editor which moments matter and what to leave alone. It helps to name the result, the order and any spoken line you want kept.
 
+## Add the recordings you already have
+
+In Vyra’s iPhone Library, tap + for Add assets, then Gallery or Files. In an existing edit, Add opens Add to your edit and Gallery is one of its choices. These paths are documented in the [current native reference](/docs/iphone#imports), checked against Uploading assets help.
+
+Give each input a role. Your camera-roll clips supply the picture. A reference shows the pacing or style you want. An audio file supplies the soundtrack. Say which parts of the reference to borrow and which parts of your own recording should stay. A reference is not a request to replace your video with someone else's footage.
+
 ## Give the app a job
 
 For a day out, ask for a short sequence that follows the day. For a tutorial, preserve the order of the instructions. For an art video, keep the moments where the work visibly changes and leave room for the finished piece.
@@ -24,6 +30,12 @@ Use the clips I added from Photos to make a short studio vlog. Keep the clips in
 ```
 
 Review the draft before adding more requests. If the wrong take was kept, correct that first. A shorter second prompt is easier to assess than changing the take, music, captions and ending at the same time.
+
+## Correct one part of the draft
+
+If you like most of the result, describe the specific change and what to protect. You can [restore a missing shot](/prompts/restore-missing-shot-in-video-draft), [replace one B-roll view under speech](/prompts/replace-one-b-roll-shot-under-speech) or [shorten the middle while keeping the opening](/prompts/shorten-middle-keep-approved-opening). These are example briefs to adapt, not reports of completed customer edits.
+
+Use a spoken line, a distinctive object or a timestamp from the current draft to identify the section. A trim can move the later timestamps. Watch the changed section and its joins before exporting.
 
 ## What to check before choosing an app
 
@@ -54,17 +66,18 @@ Yes. The app includes a timeline for trimming, splitting, rearranging and other 
 **Can I use the same workflow offline?**
 AI analysis and editing require an internet connection. Do not assume the AI can work offline because the clips are stored on your phone.
 
+**How do I change one part without asking for a new edit?**
+Name the section and the correction, then state what should stay. Use the current draft’s timestamps and review the changed section before sending another request.
+
 ## Sources
 
-The three-input workflow was checked November 26, 2026, against Vyra’s current Uploading assets, Reference videos and Audio features help. The [official iPhone listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) corroborates native supplied-media editing.
+Checked December 15, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) documents supplied footage, chat refinements, manual timeline tools and saving the export. The [public iPhone reference](/docs/iphone#imports) publishes the current Uploading assets and Reference videos help paths. Its [chat revision section](/docs/iphone#chat-revisions) draws on Getting the best AI results help. These first-party sources support product actions, not independent reliability or speed claims.
 
-The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes the native editing and export features. [Caleb's mobile post](/blog/vyra-mobile) explains the background and reference workflows. Checked November 9, 2026.
+[Caleb’s mobile release post](/blog/vyra-mobile) explains background AI editing and sharing reference videos. Follow the current export message for the separate local export route. Example prompts are editorial suggestions, not guaranteed outputs. The credit and free-export facts follow the current founder-confirmed product terms.
 
 ## Related
 
 - /how-to/match-a-reference-video-on-iphone
-
 - /ai-video-editor-app
 - /how-to/combine-videos-on-iphone
 - /how-to/edit-vlog-on-iphone
-- /how-to/match-a-reference-video-on-iphone

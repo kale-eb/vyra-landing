@@ -48,6 +48,12 @@ From the scene analysis. Movement, faces, variety. Your rules override that, so 
 **What length works?**
 15 to 30 seconds for Reels and TikTok. 60 for a Short if there's enough variety.
 
+
+## Specific draft revisions
+
+- [Prompt to remove repeated actions from a montage](/prompts/remove-duplicate-action-from-montage)
+- [Prompt to join a loop using matching recorded moments](/prompts/make-loop-with-recorded-start-and-end)
+
 ## Related
 
 - /prompts/travel-recap-highlight-reel

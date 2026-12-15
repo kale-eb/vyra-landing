@@ -76,6 +76,11 @@ Remove all zooms, transitions, and effects. Straight cuts only. Do not add anyth
 
 "When this guy is talking about a prompt, show a UI of ChatGPT and the prompt being written." It names the trigger, the thing to show, and what it should be doing. Copy that shape.
 
+
+## Specific draft revisions
+
+- [Prompt to remove added effects while preserving the chosen cuts](/prompts/remove-effects-preserve-video-cuts)
+
 ## Related
 
 - /prompts/how-to-prompt-vyra

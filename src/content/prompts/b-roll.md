@@ -56,6 +56,11 @@ Yes. Every clip gets a scene description on upload. If two clips match, name a d
 **Can b-roll hide a jump cut?**
 Yes. "Cover the cut at 0:34 with 2 seconds of the palette shot."
 
+
+## Specific draft revisions
+
+- [Prompt to replace one B-roll shot under an existing voiceover](/prompts/replace-one-b-roll-shot-under-speech)
+
 ## Related
 
 - /prompts/product-demo-b-roll
