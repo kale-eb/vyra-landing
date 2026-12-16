@@ -1,7 +1,7 @@
 ---
 title: "Faceless YouTube channel ideas: 27 channels you can film without showing your face"
 description: "27 faceless YouTube channel ideas you film yourself with your hands, your screen, objects, and places, each with an edit prompt for Vyra."
-updated: 2026-10-28
+updated: '2026-12-16'
 category: ideas
 facts:
   - "Ideas: 27 channels in 5 groups"
@@ -17,6 +17,18 @@ reels:
 **A faceless YouTube channel points the camera at your hands, your screen, your things, or the places you go, and your face never appears. The faceless channels that last film something real every week and give it a voice, either a voiceover or the sound of the work itself. Here are 27 faceless YouTube channel ideas in five groups, all things you film or record yourself. Each one has a sample line, the format it fits, and a prompt that edits the footage in Vyra.**
 
 Some of my best clips never show my face. My faceless process clip "The hand vs what it created" got 160K views, and a craft clip of a flower book for Mother Goose got 90.1K.
+
+## Try one episode before you choose a channel
+
+Start with something you can show again next week. If you’ve already filmed the build, look in your camera roll for a small part of it you can explain without talking to the camera.
+
+- [Build a miniature room](/ideas/miniature-building-video-ideas) and wait until the last shot to show how small it is.
+- [Fix a spreadsheet total](/ideas/spreadsheet-tutorial-video-ideas) on a practice sheet with three rows.
+- [Tell a family story over one photograph](/ideas/family-photo-video-ideas) using a recorded memory you have permission to share.
+- [Change one part of a flat lay](/ideas/flat-lay-outfit-video-ideas) while keeping the rest of the outfit in the same place.
+- [Compare keyboard sounds](/ideas/keyboard-sound-test-video-ideas) with a short line you can type the same way each time.
+
+Each example has three episode ideas and a prompt you can use with [your own iPhone clips](/docs/iphone#imports).
 
 ## How to use this list
 
@@ -280,6 +292,9 @@ Keep the clips in recording order with the time in small text in the top right. 
 
 ## FAQ
 
+**How do I start a faceless channel with clips I already have?**
+Pick two recordings that show a change someone can follow. Give the viewer a detail to look for in the first and show what happened to it in the second. See if you have another pair that could be the next episode.
+
 **Do faceless channels work on YouTube?**
 Yes. Process, tutorial, walk, and ambience channels are common on YouTube, and many run for years without the creator on camera.
 
@@ -291,6 +306,13 @@ You can skip it. ASMR, ambience, walk, and timelapse channels run on natural sou
 
 **Can I use clips from other channels?**
 Film or record your own footage. Vyra edits what you upload, and original footage is what keeps a channel yours.
+
+## Sources
+
+Checked December 16, 2026.
+
+- [Vyra on the App Store](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes using your own clips and editing their order and audio.
+- [The editing guide](/docs/guide) explains how to describe a cut and review it on the timeline. The episode examples are filming suggestions. The individual reel results do not predict results for a new channel.
 
 ## Related
 

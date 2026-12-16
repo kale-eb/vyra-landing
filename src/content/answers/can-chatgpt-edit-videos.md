@@ -1,11 +1,13 @@
 ---
-title: "Can ChatGPT edit videos? Yes, with a video editor connected"
-description: "Yes. ChatGPT has no video timeline of its own, but connected to Vyra over MCP it cuts your footage, adds captions and music, and exports. Setup takes five steps."
-updated: '2026-12-07'
+title: "Can ChatGPT edit videos? What the connector does"
+description: "Connect ChatGPT to Vyra over MCP to cut your own clips, add captions and export a finished video. See what the editor handles and how to review the cut."
+updated: '2026-12-16'
 category: answers
 ---
 
-**Yes, ChatGPT can edit videos once it is connected to a video editor. ChatGPT alone has no timeline and no way to export a finished edit. Add Vyra as a ChatGPT connector (built on MCP, the same protocol Claude uses) and ChatGPT reads your footage's transcripts and scene descriptions, builds the cut, captions it, syncs music, and exports, all on a timeline you can open and adjust. Setup takes a few minutes and uses the ChatGPT plan you already pay for.**
+**Yes. Connect ChatGPT to an editor such as Vyra and it can make cuts, add captions and export a video from your footage. The connected editor supplies the timeline and editing tools.**
+
+The [MCP setup guide](/docs/mcp) lists the tools ChatGPT can use. [Vyra runs the edit on its servers](/blog/vyra-mcp-v2), so you can close the editor tab.
 
 ## What ChatGPT can and can't do with video
 
@@ -15,7 +17,6 @@ category: answers
 | Cut and trim clips | No | Yes, on a multi-track timeline |
 | Captions | Script text only | Styled, word-timed captions on the video |
 | Music and beat sync | Suggestions only | Adds tracks and cuts to the beat |
-| Generate a video from text (Sora) | Synthetic clips | No, Vyra edits the footage you filmed |
 | Export a finished video | No | Yes, up to 4K |
 
 ## How to edit a video with ChatGPT in 5 steps
@@ -34,11 +35,11 @@ category: answers
 
 The longer walkthrough is in [how to connect ChatGPT to Vyra](/tutorials/connect-chatgpt), and prompts to paste are on the [ChatGPT video editor page](/chatgpt).
 
-## ChatGPT, Sora, or an AI editor
+## Which footage to bring
 
 - **You filmed footage and need it edited.** Use ChatGPT with Vyra, or Vyra's built-in chat.
-- **You need footage you never filmed**, like b-roll, product shots, or concepts. Use a generator like Sora or Runway.
-- **You want both.** Generate the b-roll, then edit it together with your real footage in an editor. Generators make clips. Editors cut them.
+- **You’re missing a shot.** Ask ChatGPT to list gaps in the edit. Film the missing close-up or choose footage you have permission to use.
+- **You have a reference.** Say what to borrow, like the length of the opening shot. Tell the editor which clips belong in the final cut.
 
 ## Do it in Vyra
 
@@ -56,15 +57,24 @@ Build the one I picked. Remove pauses over half a second, filler words, and reta
 Yes. Vyra's MCP plans are for people who bring their own ChatGPT, Claude, or Cursor subscription.
 
 **Does this work with Claude too?**
-Yes. It's the same protocol and the same editor. See [can Claude edit videos](/answers/can-claude-edit-videos).
+Yes. It's the same protocol and the same editor.
 
 **Is this the same as CapCut's AI or Descript's assistant?**
 Those assistants live inside their own apps. With a connector, the AI you already use is the one editing, so you don't learn a second assistant.
 
 **What does it cost?**
-The web app has a 3-day free trial. Connector (MCP) plans start at $24 a month on top of the ChatGPT plan you already have. See [pricing](/pricing).
+The web app has a 3-day free trial. Connector (MCP) plans start at $24 a month on top of the ChatGPT plan you already have.
+
+## Sources
+
+Checked December 16, 2026.
+
+- [Vyra’s MCP documentation](/docs/mcp) lists ChatGPT as a client and covers clip timing, text, captions and export.
+- [Caleb’s server update](/blog/vyra-mcp-v2) explains how an agent can open a project and edit it without a browser tab staying open.
+- [Web pricing](/pricing) lists the trial and the monthly price of MCP Starter.
 
 ## Related
+- [Can Claude edit videos?](/answers/can-claude-edit-videos)
 - [ChatGPT video editor, setup and prompts](/chatgpt)
 - [How to connect ChatGPT to Vyra](/tutorials/connect-chatgpt)
 - [Vyra for ChatGPT users](/for/chatgpt-users)

@@ -1,7 +1,7 @@
 ---
-title: "Claude video editor for your own footage"
+title: "Claude video editor for your own footage via MCP"
 description: Edit videos with Claude by connecting Vyra to Claude Desktop, Claude Code, or claude.ai over MCP. Claude sees your clips, cuts the timeline, and exports.
-updated: '2026-12-04'
+updated: '2026-12-16'
 category: product
 example: https://www.instagram.com/reel/DZumPohtfW8/
 reels:
@@ -11,7 +11,9 @@ newsletter:
   - vyra-is-live
 ---
 
-**Claude can edit your videos once you connect it to Vyra over MCP. It reads your transcripts and scene descriptions, builds the timeline, adds captions and graphics, and exports, from the Claude chat you already use. Works in Claude Desktop, Claude Code, and claude.ai.**
+**Connect Claude to Vyra over MCP to edit your own footage in chat. Ask it to cut a take, add captions or export a draft. You can open the timeline in Vyra to check the result.**
+
+The [MCP setup guide](/docs/mcp) lists the tools Claude can use. [Vyra runs the edit on its servers](/blog/vyra-mcp-v2), so you can close the editor tab.
 
 Claude on its own can't open a video file. Vyra gives it a video editor to work in. We shipped the connector in May 2026.
 
@@ -107,6 +109,13 @@ It sees the transcript, the scene descriptions, and any frames you ask it to cap
 
 **Do I still need a Vyra AI plan?**
 No. MCP plans are for people bringing their own Claude. Vyra AI plans include a built-in agent.
+
+## Sources
+
+Checked December 16, 2026.
+
+- [Vyra’s MCP documentation](/docs/mcp) lists Claude as a client and covers clip timing, text, captions and export.
+- [Caleb’s server update](/blog/vyra-mcp-v2) explains how an agent can open a project and edit it without a browser tab staying open.
 
 ## Related
 
