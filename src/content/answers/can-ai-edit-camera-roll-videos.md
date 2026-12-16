@@ -1,6 +1,7 @@
 ---
 title: "Can AI edit videos from my iPhone camera roll?"
 description: "Yes. Add your own footage from Photos to Vyra on iPhone, describe the edit and review the result in chat or on the timeline."
+published: '2026-11-09'
 updated: '2026-12-15'
 category: answers
 platform: iphone
@@ -30,6 +31,8 @@ Use the clips I added from Photos to make a short studio vlog. Keep the clips in
 ```
 
 Review the draft before adding more requests. If the wrong take was kept, correct that first. A shorter second prompt is easier to assess than changing the take, music, captions and ending at the same time.
+
+Once you like the cut, [add captions to your video on iPhone](/how-to/add-captions-to-videos-on-iphone). The guide shows Sulan’s prompt for a painting video and explains how to fix a misspelled name and check the saved copy in Photos.
 
 ## Correct one part of the draft
 

@@ -71,7 +71,7 @@ function buildJsonLd(entry: Entry) {
     headline: entry.title,
     description: entry.description,
     url,
-    datePublished: entry.updated,
+    datePublished: typeof entry.data.published === "string" ? entry.data.published : entry.updated,
     dateModified: entry.updated,
     author: AUTHOR,
     publisher: PUBLISHER,
@@ -165,6 +165,37 @@ function openingAnswer(body: string, description: string) {
   return match
     ? { intro: match[1], body: body.slice(match[0].length).trimStart() }
     : { intro: description, body };
+}
+
+function EntryVideo({ entry }: { entry: Entry }) {
+  if (!entry.video) return null;
+  const { video_title: title, video_caption: caption, video_poster: poster } = entry.data;
+  const described = typeof title === "string" && typeof caption === "string";
+  const player = (
+    <video
+      className={`w-full rounded-xl border border-[var(--surface-border)] ${described ? "mx-auto max-w-[260px] shrink-0 sm:w-2/5" : "mb-10"}`}
+      src={entry.video}
+      poster={typeof poster === "string" ? poster : undefined}
+      aria-labelledby={described ? "entry-video-title" : undefined}
+      aria-describedby={described ? "entry-video-caption" : undefined}
+      controls
+      playsInline
+      preload={poster ? "none" : "metadata"}
+    />
+  );
+  if (!described) return player;
+
+  return (
+    <figure className="mb-10 flex flex-col gap-5 rounded-2xl bg-[var(--surface)] p-[var(--panel)] sm:flex-row sm:items-center sm:gap-8">
+      <figcaption>
+        <h2 id="entry-video-title" className="mb-4">{title}</h2>
+        <div id="entry-video-caption">
+          <Markdown source={caption} />
+        </div>
+      </figcaption>
+      {player}
+    </figure>
+  );
 }
 
 function Meta({ entry }: { entry: Entry }) {
@@ -285,15 +316,7 @@ export default function DirectoryPage({ entry }: { entry: Entry }) {
             </dl>
           )}
 
-          {entry.video && (
-            <video
-              className="mb-10 w-full rounded-xl border border-[var(--surface-border)]"
-              src={entry.video}
-              controls
-              playsInline
-              preload="metadata"
-            />
-          )}
+          <EntryVideo entry={entry} />
 
           {faqBlock && mobileFaqs.length ? (
             <>
