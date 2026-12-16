@@ -1,7 +1,8 @@
 ---
 title: How to add captions to videos on iPhone
 description: "Generate captions from your footage in the Vyra iPhone app, check the words, style the track and save the captioned video to Photos."
-updated: '2026-11-26'
+published: '2026-11-09'
+updated: '2026-12-15'
 category: how-to
 platform: iphone
 level: beginner
@@ -11,23 +12,31 @@ facts:
   - "Input: Your video with spoken audio"
   - "Output: A captioned video saved to Photos or shared from iPhone"
   - "Free exports: 720p with a watermark"
+video: /videos/sulan-painting-caption-prompt.mp4
+video_poster: /images/posters/sulan-painting-caption-prompt.jpg
+video_title: Sulan’s caption prompt
+video_caption: |
+  In this silent excerpt from [Sulan’s reel](https://www.instagram.com/reels/Dg-5HFQBMuV/) (0:08–0:15), she selects clips in Photos and types “edit this painting all nighter video - show the progression of the piece and add captions” in **New project**.
+
+  A preview plays above the timeline. The large white words belong to the reel. The clip skips the iPhone Gallery menu, caption generation, word corrections and export.
 reels:
   - DdcjJBPva-m
   - DY_kJF4uI9-
 ---
 
-**To add captions to a video on iPhone with Vyra, add your footage and ask the app to caption the speech. Check the words, choose the style and position, then export the captioned video to Photos. You can move or style one caption and apply that change to the whole track.**
+**To add captions on iPhone, open your video in Vyra and tap Captions in the editor. Choose the audio and spoken language, then generate the captions. Tap a caption and choose Edit to fix a word. Export the video and tap Save to Gallery to save a captioned copy in Photos.**
 
-For a first edit, use a clip with one speaker and clear audio. Get the transcript right before spending time on animation. Names, numbers and specialist terms are worth checking closely.
+You can ask [Vyra on iPhone](/ai-video-editor-app) for captions in chat as part of a larger edit. If you already like the cut, use the [iPhone caption controls](/docs/iphone#captions) to caption the speech. AI features need an internet connection.
 
-## Caption a video in the iPhone app
+## From Gallery to a captioned video in Photos
 
-1. **Add the video.** Open [Vyra on iPhone](/ai-video-editor-app), start a project and pick your clip from Photos. AI features need an internet connection.
-2. **Ask for captions.** In chat, write "Add captions to the speech in this video. Use short phrases and keep the original audio."
-3. **Read along with the audio.** Play the video and compare the captions with what you said. Ask for corrections to names or other words that were transcribed incorrectly.
-4. **Set the style.** Choose a readable size and position. The current iPhone app lets you move or style one caption, then apply the change to the whole track.
-5. **Check the whole frame.** Keep captions away from your face, the object you are showing and the area where TikTok or Reels puts its buttons.
-6. **Export and check.** Save the video to Photos or share it from your iPhone. Watch it muted once to check readability, then with sound to check timing.
+1. **Add your clip.** In the editor, tap Add. Under Add to your edit, choose Gallery and select the recording from Photos. Skip this step if the clip is already on your timeline.
+2. **Choose the audio.** Tap Captions in the tool row. Under Generate from, choose Video only for speech recorded with the clip or Voiceover for narration you added separately.
+3. **Generate captions.** Set Spoken language to the language you hear. Pick a look under Styles, set Words per caption and tap Generate captions. For a spelling fix on an existing track, skip Replace captions and go to step 4.
+4. **Correct a word.** Play the clip and check names and numbers. For example, to change “Allie” to “Aly” in a caption, tap the caption, choose Edit and correct the spelling. Replay the line and check each mention of the name.
+5. **Check the placement.** Keep the words clear of faces, details you’re showing and the buttons in Reels or TikTok. You can move or style one caption and apply that change to the whole track.
+6. **Export and save.** Tap Export and check the quality. Free exports are 720p with a watermark. If you see “Keep Vyra open,” leave the app open. When “Your video is ready” appears, tap Save to Gallery.
+7. **Watch the copy in Photos.** Mute it and check that the corrected words are visible. Turn the sound back on and listen for the moment each caption appears.
 
 ## Choose the text workflow you need
 
@@ -55,6 +64,8 @@ For the words to stay visible when you share the file, review the exported video
 | Emphasis | One important word or number | The key point stands out without changing every caption |
 
 These are starting points. Check the result on your phone at its normal viewing size. A caption that looks readable while you zoom into the editor may still be too small in the exported video.
+
+The two videos under “Finished edits made in Vyra” show caption styling in the finished footage. They are not recordings of the mobile interface. For more examples, see [how to choose captions](/how-to/choose-captions).
 
 ## Prompts to try
 
@@ -87,8 +98,6 @@ If the recording is hard to hear, caption accuracy can suffer too. Listen before
 
 The iPhone app is free to download, and new mobile accounts currently get 100 free credits. Free exports are 720p with a watermark. Plus and Pro plans are sold in the App Store. The web app has a separate 3-day trial; it has no ongoing free tier.
 
-The examples above show captioned Vyra edits. They are not recordings of the mobile interface. For the choices behind the styling, see [how to choose captions](/how-to/choose-captions).
-
 ## FAQ
 
 **Can I choose whether the captions follow lyrics or voiceover?**
@@ -113,10 +122,10 @@ Yes. Add your video and ask for captions in chat. Vyra generates captions from t
 Yes. Move or style one caption and apply that change to the whole track in the current iPhone app.
 
 **Can I fix a word without changing the audio?**
-Yes. Ask for the spelling correction and say to leave the spoken audio unchanged. Check the corrected caption in the preview.
+Yes. Tap the caption, choose Edit and correct the text. In chat, give the exact spelling and ask Vyra to leave the spoken audio unchanged. Check the corrected line in the preview.
 
 **Can I save the captioned video to Photos?**
-Yes. Export the finished video to your photo library, or share it from your iPhone.
+Yes. Tap Export and follow the status message. When the video is ready, tap Save to Gallery. Open the saved copy in Photos to check the captions.
 
 **Does Vyra have an Android caption app?**
 These steps are for the native iPhone app. Vyra for Android is available on [Google Play](/answers/is-vyra-on-android).
@@ -132,7 +141,11 @@ No. Vyra's native iPhone app has built-in chat. External AI integrations are a s
 
 ## Sources
 
-The [Vyra App Store listing and release notes](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describe generated captions, styling and applying a caption change to the track. [Apple's Live Captions guide](https://support.apple.com/en-ae/guide/iphone/iphe0990f7bb/27/ios/27) describes the transcription displayed during listening. Apple guidance checked November 22, 2026. Vyra’s in-app Captions help checked November 26, 2026, also verifies the native audio-source choices. Apple’s linked Photos, iMovie and Clips support pages substantiate the workflow distinctions and availability note.
+Checked December 15, 2026. The steps above follow Vyra’s iPhone reference for [adding a clip from Gallery](/docs/iphone#imports), [generating and editing captions](/docs/iphone#captions) and [exporting and saving](/docs/iphone#export). The [App Store listing and release notes](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describe caption generation, track styling and saving to your photo library.
+
+[Sulan’s December 15 reel](https://www.instagram.com/reels/Dg-5HFQBMuV/) shows the painting clips, the request for captions and a project preview. The spelling correction above is a separate example.
+
+[Apple's Live Captions guide](https://support.apple.com/en-ae/guide/iphone/iphe0990f7bb/27/ios/27) describes the transcription displayed during listening. Apple guidance checked November 22, 2026. Apple’s linked Photos, iMovie and Clips support pages explain the other text options and availability.
 
 ## Related
 
