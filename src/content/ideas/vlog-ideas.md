@@ -1,7 +1,7 @@
 ---
 title: "Vlog ideas: 28 daily, travel, and study vlog ideas with edit prompts"
 description: "28 vlog ideas for daily, travel, and student vlogs, each with a line to open on, the format it fits, and a prompt that cuts your footage in Vyra."
-updated: 2026-10-28
+updated: '2026-12-16'
 category: ideas
 facts:
   - "Ideas: 28 vlogs in 5 groups"
@@ -17,6 +17,15 @@ reels:
 **A vlog is a video of your real life, filmed as it happens and cut down to the parts worth watching. The vlogs people finish have one thread running through them, like a deadline, a trip, a first day, or a question you answer by the end. Here are 28 vlog ideas in five groups, with daily vlogs, travel vlogs, and student and study vlogs each getting their own. Each one has a line to open on, the format it fits, and a prompt that turns your raw clips into a cut in Vyra.**
 
 My most watched vlog post was a demo of hours of vlog footage cut down in Vyra, and it got 2.9M views. My day one at Y Combinator vlog got 73.2K. Both had a clear start and a clear end, and the edit kept only what moved the day forward.
+
+## If you only filmed part of your day
+
+A vlog can start when the printer spits out a poster and end when you figure out how to get it home. You don’t have to film yourself waking up.
+
+- [Between classes](/ideas/college-vlog-ideas-between-classes), use the gap before your next class as the deadline.
+- [From a train window](/ideas/window-seat-travel-video-ideas), show a whole stop without getting out of your seat.
+
+If you have the clips already, [add them from Gallery](/docs/iphone#imports) and tell Vyra what you were trying to finish.
 
 ## How to use this list
 
@@ -304,6 +313,13 @@ Upload all of it to Vyra and describe the cut you want. It transcribes every wor
 ## More specific filming plans
 
 - [mini documentary video ideas](/ideas/mini-documentary-video-ideas)
+
+## Sources
+
+Checked December 16, 2026.
+
+- [Vyra on the App Store](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes using your own clips and editing their order and audio.
+- [The editing guide](/docs/guide) explains how to describe a cut and review it on the timeline. The two short outings are examples of structuring a vlog around part of a day.
 
 ## Related
 

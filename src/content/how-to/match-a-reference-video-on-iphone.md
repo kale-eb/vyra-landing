@@ -1,7 +1,7 @@
 ---
 title: "Edit your iPhone clips with a reference video and your own audio"
 description: "Give Vyra your clips, a reference video and your audio. Ask it to assemble your footage, follow the example’s pacing and sync the edit to your track."
-updated: '2026-11-26'
+updated: '2026-12-16'
 category: how-to
 platform: iphone
 level: beginner
@@ -72,6 +72,8 @@ Use my voiceover as the full explanation. Place my process clips under the match
 ```
 
 For audio without a steady beat, name a phrase, sound or timestamp to cut around. A quiet recording does not need a cut on every sound. The [music guide](/how-to/add-music-to-video-on-iphone) explains balancing a track with the sound already in your clips.
+
+If the bass comes in three seconds later in your song, [move the outfit change to the new beat](/how-to/match-a-reference-reel-to-a-different-song-on-iphone). The other cuts can follow the new section length.
 
 ## Fix the part that missed your idea
 

@@ -1,11 +1,13 @@
 ---
-title: "Can Claude edit videos? Yes, with a video editor connected"
-description: "Yes. Claude can't open a video file by itself, but connected to Vyra over MCP it cuts your footage, adds captions and music, and exports. Setup takes five steps."
-updated: '2026-12-07'
+title: "Can Claude edit videos? What the connector does"
+description: "Connect Claude to Vyra over MCP to cut your own clips, add captions and export a finished video. See what the editor handles and how to review the cut."
+updated: '2026-12-16'
 category: answers
 ---
 
-**Yes, Claude can edit videos once it is connected to a video editor. Claude alone has no timeline, no renderer, and no access to your footage. Connect it to Vyra over MCP (Model Context Protocol) and it reads your transcripts and scene descriptions, makes the cuts, adds captions, music and motion graphics, and exports, all on a timeline you can open and adjust. Setup takes a few minutes and uses the Claude plan you already pay for.**
+**Yes. Connect Claude to an editor such as Vyra and it can make cuts, add captions and export a video from your footage. The connected editor supplies the timeline and editing tools.**
+
+The [MCP setup guide](/docs/mcp) lists the tools Claude can use. [Vyra runs the edit on its servers](/blog/vyra-mcp-v2), so you can close the editor tab.
 
 ## What Claude can and can't do with video
 
@@ -65,15 +67,24 @@ Yes. Vyra's MCP server works from claude.ai, Claude Desktop, Claude Code, and Cu
 Claude doesn't watch the file. Vyra gives it the transcript, a description of every scene, and any frames you ask it to capture. That is enough to pick takes and check where text sits.
 
 **Can ChatGPT edit videos the same way?**
-Yes. Vyra connects to ChatGPT and Cursor over the same protocol. See [can ChatGPT edit videos](/answers/can-chatgpt-edit-videos).
+Yes. Vyra connects to ChatGPT and Cursor over the same protocol.
 
 **Is this text-to-video generation?**
-No. Generators like Runway and Sora make new footage from a prompt. Claude with Vyra edits the footage you filmed.
+No. Claude uses Vyra to edit the footage you supply. You can ask it to trim an existing shot or swap in another take.
 
 **What does it cost to try?**
-The web app has a 3-day free trial. MCP plans start at $24 a month. See [pricing](/pricing).
+The web app has a 3-day free trial. MCP plans start at $24 a month.
+
+## Sources
+
+Checked December 16, 2026.
+
+- [Vyra’s MCP documentation](/docs/mcp) lists Claude as a client and covers clip timing, text, captions and export.
+- [Caleb’s server update](/blog/vyra-mcp-v2) explains how an agent can open a project and edit it without a browser tab staying open.
+- [Web pricing](/pricing) lists the trial and the monthly price of MCP Starter.
 
 ## Related
+- [Can ChatGPT edit videos?](/answers/can-chatgpt-edit-videos)
 - [Claude video editor, setup and prompts](/claude)
 - [Vyra for Claude users](/for/claude-users)
 - [Set up the MCP connection](/docs/mcp)

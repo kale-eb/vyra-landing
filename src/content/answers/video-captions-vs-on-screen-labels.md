@@ -1,7 +1,7 @@
 ---
 title: "Should I use speech captions or a label in my iPhone video?"
 description: "Use speech captions when the viewer needs the spoken words."
-updated: '2026-11-26'
+updated: '2026-12-16'
 category: answers
 platform: iphone
 reels:
@@ -32,6 +32,8 @@ Try a brief such as this.
 Read the section with sound off, then listen to it. Check that the label does not repeat a caption or contradict the recording. If both compete for the same space, reduce the extra wording before shrinking everything.
 
 New iPhone accounts receive 100 free credits. Free exports are 720p with a watermark. Plus and Pro are sold through the App Store.
+
+If the doorbell explains why someone runs out of frame, include the sound as well. This [sound cue example](/how-to/caption-sound-effects-on-iphone) shows where the words go alongside speech.
 
 ## FAQ
 

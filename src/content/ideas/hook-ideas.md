@@ -1,7 +1,7 @@
 ---
 title: "Hook ideas: 30 video hooks for TikTok, Reels, and YouTube, with edit prompts"
 description: "30 hook ideas grouped by type, with real examples from reels that hit 8.7M views, and a prompt for each that cuts the opening in Vyra."
-updated: '2026-11-23'
+updated: '2026-12-16'
 category: ideas
 facts:
   - "Ideas: 30 hooks in 6 types"
@@ -17,6 +17,22 @@ reels:
 **A hook is the first one to three seconds of a video, the part that decides whether anyone watches the rest. The hooks that work show the payoff first, raise the stakes, or say something the viewer recognizes about themselves. Here are 30 hook ideas in six types. Each one has a line you can say, the format it fits, and a prompt that cuts the opening in Vyra once you have the footage.**
 
 The best hook I've posted was four words over a demo, "editors, are we cooked?" It hit 8.7M views. The second best was a complaint, "I just spent 6 hours editing this and got zero views." Neither is clever. Both say something true in under two seconds.
+
+## Pick a hook clip from your camera roll
+
+For a Short, try opening on the part you’d send a friend. Say you filmed a bag review. The zipper gets stuck with the laptop halfway in. That clip already explains what you’re trying to find out.
+
+| First shot | Words to put on it | What to show next |
+| --- | --- | --- |
+| The zipper stops | Will it close with the case on? | Try again with the case off |
+| The bag closes but the charger is on the table | What I had to leave out | Show everything that did fit |
+| You empty the bag to find your keys | The pocket I wish it had | Show which pocket you tried |
+
+Use the question your footage can actually answer. These [bag demo ideas](/ideas/what-fits-in-my-bag-video-ideas) show how to film and edit the rest. If you already have the shots, [bring them into Vyra](/docs/iphone#imports) and describe the moment you want to open on.
+
+```
+Open on the zipper stopping. Go back to the shot with all the items on the table, then show me removing the case and trying again. Keep both attempts at normal speed so the difference is clear.
+```
 
 ## How to use this list
 
@@ -309,6 +325,9 @@ Open on the question as large text over the first second of the demo. No music u
 
 ## FAQ
 
+**Can I make a hook for a Short without filming an intro?**
+Yes. Find the moment that raises the question, start there and follow it with enough of the original sequence to answer it. If the cut changes the order of events, make the jump back clear.
+
 **Can I test different openings from the same footage on iPhone?**
 Vyra’s current help documents Variations on iPhone version 0.1.8 and later. Make another version for the alternate opening, keep the rest comparable and preview both before choosing an export. Comparing two edits does not establish which will perform better with an audience.
 
@@ -324,7 +343,9 @@ Yes. Move a strong moment from later in the video to the front, then let the vid
 **What's the most common mistake?**
 Starting before the hook. A breath, a "hey guys", or a slow first shot loses people before the hook plays.
 
-## Sources for hook testing
+## Sources
+
+Checked December 16, 2026. The [iPhone import and chat reference](/docs/iphone) covers adding clips and requesting changes. The bag sequences are original examples. View counts above describe specific posts, with no claim about which opening caused them.
 
 Vyra’s in-app help, Variations, checked November 23, 2026, documents alternate native edits. The [official iPhone listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow.
 

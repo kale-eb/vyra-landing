@@ -10,7 +10,14 @@ for(const route of ['how-to/add-captions-to-videos-on-iphone','answers/why-is-my
  assert.ok(!/<script\b[^>]*\bsrc="https:\/\/api\.favente\.so/.test(html),'widget must not execute during initial parsing');
 }
 const faq=read('.next/server/app/how-to/add-captions-to-videos-on-iphone.html');
-assert.equal([...faq.matchAll(/<details\b/g)].length,8);
+// Check the whole current caption FAQ, including the five questions added after the original eight.
+const faqBody=read('src/content/how-to/add-captions-to-videos-on-iphone.md').split('## FAQ\n')[1].split('\n## ')[0];
+const questions=[...faqBody.matchAll(/^\*\*(.+?)\*\*$/gm)].map(m=>m[1]);
+assert.ok(questions.length>=13,'keep the expanded iPhone caption questions');
+assert.equal([...faq.matchAll(/<details\b/g)].length,questions.length);
+const faqSchema=[...faq.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+ .flatMap(m=>JSON.parse(m[1])).find(item=>item['@type']==='FAQPage');
+assert.deepEqual(faqSchema.mainEntity.map(item=>item.name),questions,'caption FAQ schema follows the article');
 assert.ok(faq.includes('Are Live Captions the same as captions saved in my video?'));
 assert.ok(faq.includes('/answers/why-are-my-captions-out-of-sync'));
 const home=read('.next/server/app/index.html');

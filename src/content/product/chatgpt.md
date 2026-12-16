@@ -1,14 +1,16 @@
 ---
-title: "ChatGPT video editor for your own footage"
+title: "ChatGPT video editor for your own footage via MCP"
 description: Edit videos with ChatGPT by connecting it to Vyra over MCP. ChatGPT reads your transcript, cuts the timeline, adds captions, and exports, all from the chat.
-updated: '2026-12-04'
+updated: '2026-12-16'
 category: product
 reels:
   - DajEylHSiz8
   - DY_kJF4uI9-
 ---
 
-**ChatGPT can edit your videos once you connect it to Vyra over MCP. It gets the editing tools, reads your transcripts and scene descriptions, and builds the timeline on Vyra's servers, with no browser tab to keep open. You use the ChatGPT plan you already pay for.**
+**Connect ChatGPT to Vyra over MCP to edit your own footage in chat. Ask it to cut a take, add captions or export a draft. You can open the timeline in Vyra to check the result.**
+
+The [MCP setup guide](/docs/mcp) lists the tools ChatGPT can use. [Vyra runs the edit on its servers](/blog/vyra-mcp-v2), so you can close the editor tab.
 
 ChatGPT is good at planning and writing. It has no timeline to cut on. Vyra is the video editor it drives.
 
@@ -24,7 +26,7 @@ Yes, when it is connected to a video editor. ChatGPT alone can write a script or
 | Music | Suggestions only | Adds a track and cuts to the beat |
 | Exports a finished video | No | Yes, up to 4K |
 
-The longer answer, including when you want Sora instead, is in [can ChatGPT edit videos](/answers/can-chatgpt-edit-videos).
+See [what ChatGPT can do with your video](/answers/can-chatgpt-edit-videos) for a three-cut example and a checklist of footage to bring.
 
 ## How it works
 
@@ -100,6 +102,13 @@ No. That one only makes a draft inside CapCut. Vyra gives ChatGPT the full editi
 
 **Can I switch between ChatGPT and Vyra's built-in agent?**
 Yes. Same project, same timeline.
+
+## Sources
+
+Checked December 16, 2026.
+
+- [Vyra’s MCP documentation](/docs/mcp) lists ChatGPT as a client and covers clip timing, text, captions and export.
+- [Caleb’s server update](/blog/vyra-mcp-v2) explains how an agent can open a project and edit it without a browser tab staying open.
 
 ## Related
 

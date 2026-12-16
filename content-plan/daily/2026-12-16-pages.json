@@ -1,0 +1,262 @@
+[
+  {
+    "url": "/templates/short-film-opening-title",
+    "file": "src/content/templates/short-film-opening-title.md",
+    "parent": "/tools/title-card-maker",
+    "related": "/how-to/add-end-credits-to-video-on-iphone",
+    "job": "Put your short film’s title over a shot that gives someone time to read it before the first line. Keep the first sound of the scene if it helps explain what happens next.",
+    "example": "Use my hallway recording for the opening. Let the key sound come in before we see the hand. Show “The Spare Key” while the hallway is empty. Clear it before the first key goes in. Keep the door opening from inside and leave the dialogue intact.",
+    "faq": [
+      "Does the film title need a black screen?",
+      "Where do I put the director credit if the dialogue starts right away?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/episode-title-after-cold-open",
+    "file": "src/content/templates/episode-title-after-cold-open.md",
+    "parent": "/tools/title-card-maker",
+    "related": "/how-to/build-a-series",
+    "job": "Let the opening moment finish, then show the series name and one line about this episode. Cut back to the first thing the viewer needs to see to follow the story.",
+    "example": "Start on the table getting stuck and keep the laugh. After we back out, put “Weekend Workshop · 04” on the doorway shot. Add “Getting it upstairs” over the tape measure, then clear the title before I take the first leg off.",
+    "faq": [
+      "Do I have to show part one before the episode title?",
+      "Should every episode start with the same clip?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/silent-film-intertitle",
+    "file": "src/content/templates/silent-film-intertitle.md",
+    "parent": "/tools/title-card-maker",
+    "related": "/formats/skit",
+    "job": "Insert an intertitle between two shots when a few words can explain a change the camera missed. Leave the action on either side clear enough to read on its own.",
+    "example": "Use my cake, paper and empty plate clips in that order. Show “Save a slice for me” only over the paper. Give me time to read it, then cut to the empty plate. Keep the last shot still. Don’t add a line explaining the joke.",
+    "faq": [
+      "Can I use an intertitle for dialogue?",
+      "Can I use an intertitle without a blank shot?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/documentary-location-and-date-card",
+    "file": "src/content/templates/documentary-location-and-date-card.md",
+    "parent": "/tools/title-card-maker",
+    "related": "/how-to/edit-multi-day-video-diary-on-iphone",
+    "job": "Show the place and recording date on the first shot they describe. When you return to a location years later, label the new recording before cutting between the two visits.",
+    "example": "Keep my older market footage together first. Put “North Market · 2008” on the old wide shot and “North Market · May 2026” on the return visit. Keep the shop sign clear. Do not add dates to the other recordings.",
+    "faq": [
+      "What should I write if I only know the decade?",
+      "Do I need to show the exact address?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/tutorial-chapter-title-cards",
+    "file": "src/content/templates/tutorial-chapter-title-cards.md",
+    "parent": "/tools/title-card-maker",
+    "related": "/prompts/keep-instructions-in-order-under-b-roll",
+    "job": "Put each chapter title on the frame that shows what the viewer needs before the next step. Clear the words when the hands start moving.",
+    "example": "Label the three starting shots “1 · Fold the pages”, “2 · Mark the holes” and “3 · Start the stitch”. Show each label before the action. Keep the pencil marks clear, keep the instructions in order and leave the first stitch uncut.",
+    "faq": [
+      "Do these cards create clickable chapters?",
+      "What happens if I reorder a step?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/interview-name-and-role-card",
+    "file": "src/content/templates/interview-name-and-role-card.md",
+    "parent": "/tools/title-card-maker",
+    "related": "/how-to/caption-two-speakers-on-iphone",
+    "job": "Put a person’s name and role on their first clear shot. If their voice starts over another person’s face, wait until you see the speaker before showing the name.",
+    "example": "Add “Jo · Mechanic” only on the shot of Jo at the repair stand. Add “Rae · Builder” on the first clear shot of Rae by the bench. Keep the existing speech captions at the bottom. Remove each name when we leave that person.",
+    "faq": [
+      "Can I show a name when the speaker is off camera?",
+      "Should I repeat the card after every cutaway?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/ideas/miniature-building-video-ideas",
+    "file": "src/content/ideas/miniature-building-video-ideas.md",
+    "parent": "/ideas/faceless-youtube-channel-ideas",
+    "related": "/formats/before-after-transformation",
+    "job": "Open your miniature video at the height of the little room, then pull back far enough to show someone what it fits inside. You can film the whole thing on a desk without appearing in it.",
+    "example": "Start inside the bedroom, close the matchbox in one continuous shot and end on the label beside my thumb. Take out the wide desk shot at the start. Keep the sound of the drawer sliding shut.",
+    "faq": [
+      "How do I show scale if the room is fixed to a base?",
+      "How can I film the room if the window is too small?"
+    ],
+    "kind": "ideas"
+  },
+  {
+    "url": "/ideas/spreadsheet-tutorial-video-ideas",
+    "file": "src/content/ideas/spreadsheet-tutorial-video-ideas.md",
+    "parent": "/ideas/faceless-youtube-channel-ideas",
+    "related": "/formats/app-walkthrough",
+    "job": "Build a tiny example spreadsheet and record one thing going wrong. Keep the row labels and the result in the same shot so someone watching on a phone can follow the fix.",
+    "example": "Open on the total of 10, then show my three rows and the highlighted two-row range. Keep the moment I extend the range and end on 13. Cut the tab switching. Leave row names and numbers visible together.",
+    "faq": [
+      "Do I need to show the entire spreadsheet?",
+      "Can I record the explanation afterward?"
+    ],
+    "kind": "ideas"
+  },
+  {
+    "url": "/ideas/family-photo-video-ideas",
+    "file": "src/content/ideas/family-photo-video-ideas.md",
+    "parent": "/ideas/faceless-youtube-channel-ideas",
+    "related": "/formats/story-time",
+    "job": "Pick one family photo with something in it you can ask about. Record the answer with permission and hold the photo long enough for someone to find the detail being described.",
+    "example": "Use the full family photo while the story starts. When the speaker says “blue car”, show the close-up I added. Return to the full picture for the laugh. Keep the original answer and don’t add a year.",
+    "faq": [
+      "How many photos do I need?",
+      "Do I need to include a year if nobody remembers it?"
+    ],
+    "kind": "ideas"
+  },
+  {
+    "url": "/ideas/flat-lay-outfit-video-ideas",
+    "file": "src/content/ideas/flat-lay-outfit-video-ideas.md",
+    "parent": "/ideas/faceless-youtube-channel-ideas",
+    "related": "/formats/montage",
+    "job": "Lay out one complete outfit and change one piece between shots. Leave the rest in place so someone can tell what the swap did without seeing you wear it.",
+    "example": "Keep the skirt and both shoes in frame. Cut between the three tops when my hands have cleared the picture. Hold the outfit with the striped shirt longest. Keep the colors from the recordings.",
+    "faq": [
+      "Can I use still photos instead of filming every change?",
+      "Should I call it a fit review?"
+    ],
+    "kind": "ideas"
+  },
+  {
+    "url": "/ideas/what-fits-in-my-bag-video-ideas",
+    "file": "src/content/ideas/what-fits-in-my-bag-video-ideas.md",
+    "parent": "/ideas/hook-ideas",
+    "related": "/formats/product-demo",
+    "job": "Show the items beside the empty bag, pack them in view and keep the part where you try to close it. The last inch of the zipper often tells someone more than the whole packing montage.",
+    "example": "Show all five items before I pack the bag. Keep the whole attempt to close it. When I take out the charger, add “Charger stayed out”. End wide enough to see the closed bag and the charger together.",
+    "faq": [
+      "Should I speed through the zipper part?",
+      "Can I answer whether a different laptop will fit?"
+    ],
+    "kind": "ideas"
+  },
+  {
+    "url": "/ideas/keyboard-sound-test-video-ideas",
+    "file": "src/content/ideas/keyboard-sound-test-video-ideas.md",
+    "parent": "/ideas/faceless-youtube-channel-ideas",
+    "related": "/formats/faceless-video",
+    "job": "Keep the microphone in one place and film the same short typing pattern for each take. Leave music off the comparison so the sound of the keys is easy to hear.",
+    "example": "Play the two typing samples back to back with the original audio. Put A over the first and B over the second. Leave out music and narration. Show the two wide shots with their labels after both samples finish.",
+    "faq": [
+      "How do I make this useful with the sound off?",
+      "Can I compare takes if a fan starts up halfway through?"
+    ],
+    "kind": "ideas"
+  },
+  {
+    "url": "/ideas/window-seat-travel-video-ideas",
+    "file": "src/content/ideas/window-seat-travel-video-ideas.md",
+    "parent": "/ideas/vlog-ideas",
+    "related": "/formats/travel-recap",
+    "job": "Choose one thing that changes outside the window and cut around it. You can tell the story of a trip even if every clip in your camera roll was filmed from the same seat.",
+    "example": "Open on the platform sliding past. Leave the shot still for two seconds after the train stops. Keep the sound of the doors closing and end as the platform starts moving out of frame. Use only clips from this stop.",
+    "faq": [
+      "Do I need a shot of the whole train?",
+      "Can I use a view from a different trip to fill the middle?"
+    ],
+    "kind": "ideas"
+  },
+  {
+    "url": "/ideas/college-vlog-ideas-between-classes",
+    "file": "src/content/ideas/college-vlog-ideas-between-classes.md",
+    "parent": "/ideas/vlog-ideas",
+    "related": "/formats/day-in-the-life-story",
+    "job": "Start the vlog with what you need to get done before the next class. End it when you pack up. You can leave the classroom, classmates and your own face entirely out of the video.",
+    "example": "Use the poster curling out of the printer as a preview, then go back to my sketch. Show the walk to the print shop once. Keep the moment I find the tube and end on the packed bag. Leave the lecture clips out.",
+    "faq": [
+      "Can I make a vlog with just the end of the break?",
+      "Do I need to put a clock in every shot?"
+    ],
+    "kind": "ideas"
+  },
+  {
+    "url": "/how-to/caption-sound-effects-on-iphone",
+    "file": "src/content/how-to/caption-sound-effects-on-iphone.md",
+    "parent": "/answers/video-captions-vs-on-screen-labels",
+    "related": "/how-to/keep-natural-sound-in-video-on-iphone",
+    "job": "For a sound that explains the action, like a doorbell, add a short timed description in Vyra on iPhone. Put it where the sound happens and check it alongside the speech captions.",
+    "example": "Add “[bicycle bell rings]” when the bell first sounds. Leave the spoken captions in place. Keep both lines away from the dog and clear the bell description before the door opens. Keep the original sound.",
+    "faq": [
+      "Do I have to describe every noise?",
+      "Should the cue say who made the noise?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/stop-captions-spoiling-a-punchline-on-iphone",
+    "file": "src/content/how-to/stop-captions-spoiling-a-punchline-on-iphone.md",
+    "parent": "/how-to/split-a-video-caption-on-iphone",
+    "related": "/prompts/keep-pause-before-reaction-in-video",
+    "job": "Split the speech caption just before the surprise word. Let the second part appear with the word in the recording. Leave the pause in the video.",
+    "example": "Keep the recording and the pause as they are. Split the final word “cat” from the setup and show it when I say it at 5.1 seconds. Keep the earlier captions in their current style. Let me review the cut.",
+    "faq": [
+      "Should I delay all the captions for a comedy clip?",
+      "Will a short caption always fit in the pause?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/avoid-double-captions-in-mixed-clips-on-iphone",
+    "file": "src/content/how-to/avoid-double-captions-in-mixed-clips-on-iphone.md",
+    "parent": "/answers/can-you-edit-burned-in-video-captions",
+    "related": "/how-to/remove-captions-from-one-section-on-iphone",
+    "job": "Find which clips already have visible words before generating new captions. In Vyra on iPhone, remove only the new lines that repeat speech already covered in the picture.",
+    "example": "My first clip already has “Here’s the sketch” in the picture. Keep the clip intact. Remove the duplicate editable line over it and keep the new captions starting with “Here’s the print”. Leave the audio unchanged.",
+    "faq": [
+      "Can I change the font of the old subtitles?",
+      "Do I need to separate the clips if the speaker is the same?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/sync-an-action-to-a-beat-on-iphone",
+    "file": "src/content/how-to/sync-an-action-to-a-beat-on-iphone.md",
+    "parent": "/tools/beat-sync-video-editor",
+    "related": "/how-to/slip-a-clip-on-iphone",
+    "job": "Find the frame where the action lands and line that moment up with the beat. In Vyra on iPhone you can try Slip on a trimmed clip if you want the surrounding cuts to stay where they are.",
+    "example": "Keep the music in place. Line up the moment the stamp touches the paper with the drum hit at 6 seconds. Leave the approach visible and hold until I lift the stamp. Keep the following wide shot where it is if the footage allows.",
+    "faq": [
+      "Should the clip start on the beat?",
+      "Why can’t I slide far enough?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/cut-three-clips-to-eight-beats-on-iphone",
+    "file": "src/content/how-to/cut-three-clips-to-eight-beats-on-iphone.md",
+    "parent": "/best/beat-sync-video-editors",
+    "related": "/formats/beat-synced-edit",
+    "job": "Give one shot four beats and the other two shots two beats each. In Vyra on iPhone, arrange the three recordings in order and try putting the longer hold where someone needs time to see a detail.",
+    "example": "Use the shop, roller and print once each. Give the shop two beats and the roller two. Let the print play for the last four beats. Leave the music running underneath the cuts. No repeats or extra shots.",
+    "faq": [
+      "Can I use a one-second shot for the ending?",
+      "How do I know whether I counted eight beats?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/match-a-reference-reel-to-a-different-song-on-iphone",
+    "file": "src/content/how-to/match-a-reference-reel-to-a-different-song-on-iphone.md",
+    "parent": "/how-to/match-a-reference-video-on-iphone",
+    "related": "/how-to/keep-original-audio-when-matching-reference-on-iphone",
+    "job": "Mark the change in pace in the reference Reel, then find the equivalent change in your own song. Ask Vyra on iPhone to use the reference for the order of the shots and your track for their timing.",
+    "example": "Use the saved Reel for the slow opening and the quick outfit changes. Use my clips and my attached song. Start the first outfit change when the bass comes in at 7 seconds. Use the sleeve detail before that. Finish on the wide shot. Leave out the reference audio.",
+    "faq": [
+      "Do both songs need the same tempo?",
+      "Should I stretch the opening to match a long intro?"
+    ],
+    "kind": "how-to"
+  }
+]

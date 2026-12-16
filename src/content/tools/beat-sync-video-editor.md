@@ -1,7 +1,7 @@
 ---
 title: "Beat sync video editor that cuts your footage to the music automatically"
 description: Vyra reads the BPM, beat positions, and onsets of any track you upload, then puts your cuts on the beat at whatever density you ask for.
-updated: '2026-12-04'
+updated: '2026-12-16'
 category: tools
 facts:
   - "Best for: Montages, travel recaps, hype reels, product cinematics, art timelapses"
@@ -56,6 +56,10 @@ Build a 20-second version for Reels that ends exactly on the drop at 0:19. Strai
 - You already have a beat template you like. Reusing it may be quicker than describing a new cut.
 - Your track has no clear beat. Cut to phrases instead, and say so.
 - You need licensed music. Vyra doesn't license music. Bring a track you have rights to.
+
+## When the cut is on time but the action is late
+
+If a stamp takes half a second to reach the paper, start the movement before the drum hit. [Time the contact on iPhone](/how-to/sync-an-action-to-a-beat-on-iphone) when you want the stamp itself to land on the beat. For a montage with only three good shots, try [two cuts across eight beats](/how-to/cut-three-clips-to-eight-beats-on-iphone).
 
 ## FAQ
 

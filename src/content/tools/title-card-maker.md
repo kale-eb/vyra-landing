@@ -1,7 +1,7 @@
 ---
 title: "Title card maker and generator: animated video titles from a sentence"
 description: "Make a title card for a video, an episode, or a chapter by describing it. Vyra builds plain or animated titles, timed to a beat or a line, styled like your project."
-updated: '2026-12-04'
+updated: '2026-12-16'
 category: tools
 facts:
   - "Best for: Video openers, chapter breaks, recaps, before-and-after reveals, event titles"
@@ -16,6 +16,21 @@ reels:
 **A title card is a big-type moment that names the video, a chapter, or a turn. Vyra makes one from a sentence. Plain text for a clean static card, or a motion graphic for an animated one, timed to a beat or a line.**
 
 The [Vyra motion-graphics documentation](/docs/guide#motion-graphics) covers title cards, animated overlays and revisions through chat.
+
+## Pick a title card for the shot you have
+
+If your opening already has a good line, try the card after it. Play the cut with the sound off once. You should have time to read the title and look back at the picture before the next important thing happens.
+
+| What you have | A written example to adapt |
+| --- | --- |
+| An empty hallway before the door opens | [Opening title for a short film](/templates/short-film-opening-title) |
+| A funny moment before the series name | [Episode card after a cold open](/templates/episode-title-after-cold-open) |
+| A line between two silent shots | [Silent film intertitle](/templates/silent-film-intertitle) |
+| Two visits to the same street | [Place and date cards](/templates/documentary-location-and-date-card) |
+| A lesson with several steps | [Chapter titles over the starting frames](/templates/tutorial-chapter-title-cards) |
+| Two people speaking over cutaways | [Interview names and roles](/templates/interview-name-and-role-card) |
+
+On iPhone, [add your clips from Gallery](/docs/iphone#imports), then use [Text](/docs/iphone#editing-tools) for a simple title. The examples include prompts you can change to fit your own footage.
 
 ## How it works
 
@@ -68,6 +83,9 @@ Make a cute vintage title card: substantial cursive lettering, soft butter yello
 
 ## FAQ
 
+**Should a title card come before or after the opening clip?**
+Put it first if the name or place explains what follows. If someone is already talking or an action is about to finish, try the title after that moment.
+
 **What is a title card?**
 A title card is a full-screen or large piece of text that names a video, an episode, or a chapter. It sits apart from captions, which follow speech.
 
@@ -101,7 +119,7 @@ Plain text, yes, on the canvas. Motion graphics change by asking.
 
 ## Sources
 
-Checked December 4, 2026.
+Checked December 16, 2026. The [native import and text examples](/docs/iphone) follow the documented iPhone controls. The web references below were checked December 4, 2026.
 
 - [Vyra motion-graphics documentation](/docs/guide#motion-graphics) documents title cards, animated overlays and revisions through chat.
 - Vyra in-app help, “Motion graphics” and “Tool panels,” documents title presets, editable fields and saved presets. Ask the editor for the named help sections to read the current instructions.

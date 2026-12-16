@@ -1,7 +1,7 @@
 ---
 title: "How to split a caption into two readable parts on iPhone"
 description: "In Vyra on iPhone, tap the caption on the timeline and use Split to divide it."
-updated: '2026-11-26'
+updated: '2026-12-16'
 category: how-to
 platform: iphone
 level: beginner
@@ -33,6 +33,8 @@ The [official iPhone listing](https://apps.apple.com/us/app/vyra-ai-video-editor
 The native Captions help lists Edit and Split for a selected caption. Inspect the resulting words rather than assuming the split chose the phrase break you meant. For words that are all late or early, use the separate timing troubleshooting guide.
 
 New iPhone accounts receive 100 free credits. Free exports are 720p with a watermark. Plus and Pro are sold through the App Store.
+
+For a setup with a long pause, [keep the punchline in the second caption](/how-to/stop-captions-spoiling-a-punchline-on-iphone) so the viewer reads it when you say it.
 
 ## FAQ
 

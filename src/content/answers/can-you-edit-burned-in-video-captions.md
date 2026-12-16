@@ -1,7 +1,7 @@
 ---
 title: "Can I change captions already burned into a video?"
 description: "Captions burned into a video are part of its image."
-updated: '2026-11-22'
+updated: '2026-12-16'
 category: answers
 platform: iphone
 facts: []
@@ -32,6 +32,8 @@ A useful instruction is specific about what should stay unchanged.
 > Correct the product name in the editable caption track. Leave the spoken audio and video cuts unchanged. Show the corrected sentence before exporting.
 
 Cropping or covering a word can also cover the object behind it. Those approaches do not restore the hidden image. No automatic removal of burned text is promised here.
+
+If only the intro already has lettering, [check for duplicate captions at the join](/how-to/avoid-double-captions-in-mixed-clips-on-iphone) before removing anything across the whole edit.
 
 ## FAQ
 
