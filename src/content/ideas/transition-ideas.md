@@ -1,7 +1,7 @@
 ---
 title: "Transition ideas: 28 video transitions for TikTok, Reels, and Shorts, with how to film each"
-description: "28 transition ideas, from hand covers and whip pans to match cuts and mask wipes. How to film each one, plus a Vyra prompt that cuts it."
-updated: 2026-10-28
+description: "28 transition ideas, from hand covers and whip pans to match cuts and mask wipes. How to film each one, plus a prompt for the edit."
+updated: '2026-12-18'
 category: ideas
 facts:
   - "Ideas: 28 transitions in 5 types"
@@ -14,13 +14,13 @@ reels:
   - DZCKNJiupPa
 ---
 
-**A transition is the cut between two shots that makes a change feel planned. The best ones are filmed, then trimmed. You end the first shot and start the second with the same motion, the same shape, or the same thing covering the lens, and the cut hides inside it. Here are 28 transition ideas in five types. Each one says how to film it, which format it fits, and gives a prompt that cuts it in Vyra.**
+**A transition is the cut between two shots that makes a change feel planned. For a filmed transition, plan both sides of the cut. You end the first shot and start the second with the same motion, the same shape, or the same thing covering the lens, and the cut hides inside it. Here are 28 transition ideas in five types. Each one says how to film it, which format it fits, and includes a brief to try with your footage.**
 
 The transition that did best for me was a plain hard cut. A blank canvas, then the finished painting on the beat, and that reel got 641K views. Where you put the cut matters more than how clever it is.
 
 ## How to use this list
 
-Editing on your phone? See [how to add transitions in the Vyra iPhone app](/how-to/add-transitions-to-videos-on-iphone) for the timeline steps. This list helps you plan and film the shots on either side of the cut.
+On your phone, see [how to add transitions in the Vyra iPhone app](/how-to/add-transitions-to-videos-on-iphone) for the timeline steps. This list helps you plan and film the shots on either side of the cut.
 
 1. Pick the transition before you film. Most of them need both shots planned.
 2. End shot one and start shot two in the same part of the frame, moving at the same speed.
@@ -237,7 +237,7 @@ Add "NEXT STOP" in large bold white text, centered, behind me using a person mas
 ```
 
 ### 25. Speed ramp
-Speed the end of one clip up to a blur, then slow the start of the next one back to normal. Works on any shot with motion.
+Speed the end of one clip up to a blur, then slow the start of the next one back to normal. Try it on a shot where the movement has a clear direction.
 
 Fits [beat-synced edit](/formats/beat-synced-edit) and [travel recap](/formats/travel-recap).
 ```
@@ -268,19 +268,34 @@ Fits [process video](/formats/process-video) and [storytelling video](/formats/s
 Place the next clip inside the phone screen in my hand, matched to its corners. After 1 second, scale it up to full screen over 12 frames so it becomes the main shot. Add a soft click sound when it reaches full size.
 ```
 
+## Choose a transition from the footage you have
+
+If you recorded two turns, watch which way a shelf or doorway moves across both shots. A pair that moves in the same direction can become [a whip pan](/how-to/whip-pan-transition-on-iphone). A surface that fills the whole frame gives you [a wall wipe](/how-to/wall-wipe-transition-on-iphone) or [a hand cover](/how-to/hand-cover-transition-on-iphone).
+
+When the camera stayed put, look for something that travels. Match the height of [an object passed between two people](/how-to/pass-an-object-between-clips-on-iphone), the hand in [a sleeve tug between outfits](/how-to/outfit-change-transition-on-iphone) or the top of [a jump between locations](/how-to/jump-transition-on-iphone). In Vyra you can [trim the two takes on iPhone](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012). Play the join once without music before you time it to a beat.
+
 ## FAQ
 
 **Do I need a gimbal for whip pans and spins?**
 No. A phone held in both hands works if both shots move at the same speed and in the same direction. Shoot a few takes and keep the pair that matches.
 
 **How long should a transition last?**
-Most hide inside 2 to 6 frames of blur or cover. If you can see the trick at full speed, trim a frame or two from each side.
+Try a short stretch of blur or cover. If you can see the trick at full speed, trim a frame or two from each side.
 
 **How many transitions should one video have?**
-One to three in a short video, placed where the place, outfit, or time changes. Plain cuts carry the rest.
+Start with one when the place, outfit or time changes. Plain cuts carry the rest.
 
 **Can I add a transition to footage I already filmed?**
-Edit transitions like mask wipes, zoom punches, and speed ramps work on any footage. In-camera ones like the hand cover need both shots planned before you film.
+Yes. Start with a shared shape, motion or sound. A hand cover needs a covered frame in both recordings. If you’re missing one, try a cut from a wide shot to a detail.
+
+**How do I make a transition video with two ordinary clips?**
+Find something that changes between shots and something that stays in place. A hand starting a drawing and the finished page can share the same desk edge. Trim to that edge and try a plain cut first.
+
+## Sources
+
+Checked December 18, 2026. [Vyra’s iPhone listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes trimming and ordering your own clips. The [native guide](/docs/iphone#editing-tools) covers clip tools and subject masks. The six linked exercises use filmed movement and cuts. More involved effects in the list are creative requests to review against your tools and material.
+
+The examples come from Sulan’s [painting reveal](https://www.instagram.com/reel/DL3dH-7sK9U/), [hand and finished piece](https://www.instagram.com/reel/DVzOIAIjjSs/) and [semester recap](https://www.instagram.com/reel/DZCKNJiupPa/). The counts reflect the original examples, not current totals.
 
 ## Related
 

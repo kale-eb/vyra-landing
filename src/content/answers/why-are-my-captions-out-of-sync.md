@@ -1,7 +1,7 @@
 ---
 title: "Why are my video captions out of sync?"
 description: "Check caption timing against the spoken audio in the preview and exported file. Separate wrong words, a late phrase and timing that drifts over the video."
-updated: '2026-11-10'
+updated: '2026-12-18'
 category: answers
 support: true
 facts:
@@ -45,6 +45,10 @@ The caption "three things changed" appears after I have finished saying it aroun
 
 Keep word corrections separate from timing corrections. For the ordinary workflow, see [captions on iPhone](/how-to/add-captions-to-videos-on-iphone) or the [caption tutorial](/tutorials/add-captions).
 
+## When the voice continues over a close-up
+
+Watch the last few words with the picture hidden. If you can still hear the end of the sentence after the shot changes, [follow the words through the cut](/how-to/keep-captions-in-sync-across-a-cut-on-iphone). In Vyra, use [the time in the current draft](/docs/iphone#chat-revisions) to identify the part you want to change.
+
 ## FAQ
 
 **Does correcting a spelling mistake fix timing?**
@@ -62,7 +66,12 @@ After a speed change, review the spoken audio and captions together in the edite
 **How do I check captions that differ in the saved video?**
 Confirm you opened the export made after your latest correction. If the difference remains, keep the project and report matching timestamps from the preview and saved file.
 
+**Should a caption end when the speaker goes off screen?**
+Keep the line with the audible words. If the speaker finishes over a different picture, check that the last words are still there and that the next line starts on time.
+
 ## Sources
+
+Checked December 18, 2026. The [iPhone caption reference](/docs/iphone#captions) covers choosing the audio source and editing, splitting, styling or moving a caption. The [chat guide](/docs/iphone#chat-revisions) explains why timestamps can change after a trim.
 
 The [iPhone caption guide](/how-to/add-captions-to-videos-on-iphone) describes caption review and correction. [Vyra support](/app-support) explains how to report a problem. Checked November 10, 2026.
 

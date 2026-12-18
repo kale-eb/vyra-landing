@@ -1,7 +1,7 @@
 ---
 title: "How to edit a screen-recording demo on iPhone"
 description: "To edit a screen-recording demo on iPhone, keep the action that proves the result and remove navigation that adds no explanation."
-updated: '2026-11-13'
+updated: '2026-12-18'
 category: how-to
 platform: iphone
 level: beginner
@@ -50,6 +50,10 @@ Save the finished edit to Photos and open that saved copy to review it. New mobi
 
 For phone controls and setup, start with the [iPhone app guide](/ai-video-editor-app). The related reel, "Describe your edit in plain language", is a creator example rather than an iPhone walkthrough.
 
+## Check which recording contains the instructions
+
+Play the screen recording on its own. If your voice is already there, choose Video only in [Captions](/docs/iphone#captions). If the instructions are on a voiceover you added later, choose Voiceover. Follow [one button tap with the captions on](/how-to/caption-a-screen-recording-on-iphone) before reviewing the whole demo.
+
 ## FAQ
 
 **Can I add an explanation after recording the screen?**
@@ -61,7 +65,12 @@ Shorten unhelpful waiting, but avoid making the edited demo imply an unmeasured 
 **Does this require an external AI account?**
 No. You can describe the edit in the native Vyra iPhone app.
 
+**Will captions show where I tapped if I recorded without speaking?**
+A silent tap gives a speech transcript nothing to follow. Hold the menu open long enough to read it and add a short label if the next step is hard to find.
+
 ## Sources
+
+Checked December 18, 2026. The [iPhone caption reference](/docs/iphone#captions) covers choosing the audio source and editing, splitting, styling or moving a caption. The [tool list](/docs/iphone#editing-tools) includes Text for labels.
 
 The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing operations and saving the result to Photos. Checked November 13, 2026. The sample brief is a starting point for your own footage.
 

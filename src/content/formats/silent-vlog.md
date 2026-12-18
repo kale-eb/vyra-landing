@@ -3,7 +3,7 @@ title: 'Silent vlog: how to shoot, edit, and prompt it'
 description: >-
   A silent vlog shows a day or an activity with no talking. Ambient sound,
   quiet music, and short text on screen do the narrating.
-updated: '2026-09-24'
+updated: '2026-12-18'
 category: formats
 subcategory: vlog
 platforms:
@@ -21,7 +21,7 @@ reels:
 
 **A silent vlog shows a day or an activity with no talking. Ambient sound, quiet music, and short text on screen do the narrating.**
 
-Tripod everything. Stillness is the whole look.
+Try resting the phone on a shelf. You can see the kettle start to shake when the rest of the room stays still.
 
 ## At a glance
 
@@ -56,7 +56,7 @@ Tripod everything. Stillness is the whole look.
 - 3-6 second cuts at the natural end of an action.
 - Ambient sound first, music quiet under it.
 - Lowercase text, one short line, on for 3 seconds.
-- No captions, no zooms, no transitions.
+- Keep cuts simple. Add a short cue if a sound explains the next shot.
 - One soft grade.
 - End on a still with the last line of text.
 
@@ -72,16 +72,29 @@ Tripod everything. Stillness is the whole look.
 - Cooking silent vlog, recipe steps as text.
 - Rainy day, ambient sound up, weather as the theme.
 
+## Three short cuts you can try
+
+Keep the sound of [your first few minutes awake](/templates/silent-morning-vlog), return to [one rainy window](/templates/rainy-day-silent-vlog) or end with [the last thing you do before bed](/templates/no-talking-night-routine). Each example includes a shot order and a point where the sound matters.
+
+On iPhone, [add the clips from Gallery](/docs/iphone#imports). Tap a clip for [Volume or Mute](/docs/iphone#audio). Listen to the whole sequence before you take out a sound you want to keep.
+
 ## FAQ
 
 **Do I need music?**
 No. Lots of silent vlogs are ambient only. If you add music, keep it under the room tone.
 
 **How much text?**
-Six to ten short lines in 90 seconds. Fewer is better.
+Try one line at the start. Add another only where the picture leaves you wondering what changed.
 
 **Can Vyra keep it slow?**
-Yes. Tell it the cut length and it holds shots instead of cutting fast.
+Ask for longer shots and say which actions to keep in full. Play the draft back and trim the pauses you don’t need.
+
+**How do I make a silent vlog easy to follow on mute?**
+Watch it with the volume off. If a sound explains why the next shot happens, show the cause or add a short description at that moment. Keep the rest of the picture clear.
+
+## Sources
+
+Checked December 18, 2026. [Vyra’s iPhone guide](/docs/iphone#audio) documents the sound controls. The [App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) covers timing requests and manual edits. The shot lengths are suggested starting points for these examples.
 
 ## Related
 
