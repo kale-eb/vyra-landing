@@ -1,7 +1,7 @@
 ---
 title: "How to edit a vlog on iPhone from the clips you filmed"
 description: "Turn a day of phone footage into a vlog in Vyra. Choose the story, keep the moments that explain it and leave room for the ending."
-updated: '2026-11-09'
+updated: '2026-12-18'
 category: how-to
 platform: iphone
 level: beginner
@@ -40,6 +40,13 @@ Three shots of opening a door might all look nice. Keep the one that explains wh
 
 Captions help with spoken sections. They do not need to describe every silent shot. If you want to follow a particular Reel's rhythm, use a [reference](/how-to/match-a-reference-video-on-iphone) and name the editing choices you like.
 
+## Start with the part you actually filmed
+
+- You left for one thing and came home with another. [Make the detour the story](/templates/errand-vlog-with-a-detour).
+- You missed the drive between apartments. [Follow one object into the next room](/templates/moving-day-two-rooms).
+- You worked all day on something you can’t share. [Use a practice piece to show one decision](/templates/studio-workday-vlog).
+- You saved a fast example, but the end of your vlog is someone talking. [Borrow the opening pace and protect the last line](/templates/vlog-reference-with-a-spoken-ending). Save the example [as a reference in Vyra](/docs/iphone#imports).
+
 ## FAQ
 
 **Do I need to arrange every clip first?**
@@ -51,7 +58,12 @@ Yes. Say which sounds and spoken lines to preserve in the edit.
 **Can I edit the footage after I have already filmed the whole day?**
 Yes. Add the existing clips from Photos. You do not need to record them inside Vyra.
 
+**Can I follow a reference Reel and still keep a long conversation?**
+Yes. Tell the editor which part should follow the example and where the conversation begins. Check the first and last words before shortening anything around them.
+
 ## Sources
+
+Checked December 18, 2026. [The iPhone reference guide](/docs/iphone#imports) covers Gallery and saved examples. [Chat revisions](/docs/iphone#chat-revisions) explains how to identify the clip and describe what to preserve.
 
 The [Vyra App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes the native editing and export features. [Caleb's mobile post](/blog/vyra-mobile) explains the background and reference workflows. Checked November 9, 2026.
 

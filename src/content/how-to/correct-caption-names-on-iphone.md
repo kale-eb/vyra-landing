@@ -1,7 +1,7 @@
 ---
 title: "How to correct names in video captions on iPhone"
 description: "To correct a name in video captions on iPhone, supply the exact spelling, fix each occurrence and compare the text with the spoken line."
-updated: '2026-11-14'
+updated: '2026-12-18'
 category: how-to
 platform: iphone
 level: beginner
@@ -50,6 +50,10 @@ Open the saved export in Photos and check the actual file before posting. New mo
 
 The related reel is an existing creator example. It is not a recording of this exact workflow or a verified test of the suggested brief.
 
+## Keep a product size with its unit
+
+Check the size in the same pass as the name. A shirt listed as “M” and the spoken measurement “eighteen inches” do different jobs. Read the [caption back against the actual number](/how-to/caption-numbers-and-measurements-on-iphone) before you export. In Vyra, tap a caption for [Edit](/docs/iphone#captions).
+
 ## FAQ
 
 **Should I regenerate the entire caption track for one name?**
@@ -61,7 +65,12 @@ Supply a spelling you have checked. Speech alone may not establish it.
 **Will correcting captions change what I said?**
 It changes the displayed words. Listen to the recording and keep the text faithful to it.
 
+**Should I change a product name that sounds like a number?**
+Check the label and the recording together. Keep a confirmed model number in the name, then put a separate price or measurement with its own unit.
+
 ## Sources
+
+Checked December 18, 2026. The [iPhone caption reference](/docs/iphone#captions) covers choosing the audio source and editing, splitting, styling or moving a caption. The shirt is an example of a proofreading check.
 
 The [Vyra App Store listing and version history](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) support the native controls described above. [Caleb’s mobile introduction](https://www.usevyra.com/blog/vyra-mobile) describes the native app and its chat workflow. Checked November 14, 2026. The example brief is a starting point to review with your own material.
 

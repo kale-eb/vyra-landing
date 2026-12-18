@@ -1,7 +1,7 @@
 ---
 title: "Study video ideas with a clear task and stopping point"
 description: "Show the task you started, the point where you checked your understanding and the work you actually finished."
-updated: '2026-11-21'
+updated: '2026-12-18'
 category: ideas
 platform: iphone
 facts: []
@@ -39,7 +39,11 @@ Compare your first notes with a clearer version and explain one change. Hold the
 
 > Use the original notes, the short practice clip and the revised page. Keep my explanation of what I still do not understand. Do not add a study-time number I did not record.
 
-The [official Vyra iPhone listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes editing your own footage with chat and a timeline, captions, audio and export. New iPhone accounts receive 100 free credits. Free iPhone exports are 720p with a watermark. Check the App Store’s Plus and Pro options for paid limits.
+The [official Vyra iPhone listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) describes editing your own footage with chat and a timeline, captions, audio and export. [New iPhone accounts receive 100 free credits](/docs/iphone). Free iPhone exports are 720p with a watermark. Check the App Store’s Plus and Pro options for paid limits.
+
+## Pick an edit for the session you filmed
+
+A viewer who wants to work alongside you needs [a continuous study block](/templates/study-with-me-real-time). If you filmed over several days, try [an exam countdown](/templates/study-vlog-exam-countdown). With a friend, keep [the question that changed your explanation](/templates/group-study-vlog). Each plan gives you a sample cut and a brief you can adapt to your recordings.
 
 ## FAQ
 
@@ -49,7 +53,12 @@ Use the real sequence and any times you actually recorded. The useful part is ex
 **How can I avoid exposing private information?**
 Inspect screens, papers and notifications before importing or sharing footage. Remove sensitive material from the source or keep it outside the published frame.
 
+**How do I turn a short study session into a vlog?**
+Show what you were trying to finish, one point where you changed course and the work at the end. Keep the full stretch only if you want someone to study alongside you.
+
 ## Sources
+
+Checked December 18, 2026. [Vyra’s iPhone guide](/docs/iphone) covers the free credits and export terms. The [timeline tools](/docs/iphone#editing-tools) include Text for the short labels in these examples.
 
 Checked November 21, 2026. The [official App Store listing](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) supports the native editing workflow. The filming concepts, examples and review guidance are original editorial suggestions. They do not claim a measured audience result. The related creator reel illustrates storytelling with supplied footage.
 

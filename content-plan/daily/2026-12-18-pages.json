@@ -1,0 +1,262 @@
+[
+  {
+    "url": "/how-to/whip-pan-transition-on-iphone",
+    "file": "src/content/how-to/whip-pan-transition-on-iphone.md",
+    "parent": "/ideas/transition-ideas",
+    "related": "/how-to/add-transitions-to-videos-on-iphone",
+    "job": "To make a whip pan on iPhone, end the first clip with a fast sideways turn and start the second in the same turn. Join the two where most of the picture is blurry.",
+    "example": "Start on my pencil drawing. Cut during the fast rightward pan and come out of the same movement at the printer. Take out the pause on the white wall. Keep the sound of the printer once the paper appears.",
+    "faq": [
+      "Can I use two clips filmed in opposite directions?",
+      "Can I make a whip pan with blur in only the first shot?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/hand-cover-transition-on-iphone",
+    "file": "src/content/how-to/hand-cover-transition-on-iphone.md",
+    "parent": "/ideas/transition-ideas",
+    "related": "/how-to/trim-video-on-iphone",
+    "job": "Cut from the last fully covered frame of the first shot to the first fully covered frame just before your hand lifts in the second. Shorten the pause until it looks like one gesture.",
+    "example": "Join my bathroom shot to the one in my coat while my hand fills the screen. Keep one quick blink of darkness. Leave the second shot up until I’ve picked up my bag. Use only those two takes.",
+    "faq": [
+      "Does the cover have to be black?",
+      "Can I fix a gap between my fingers?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/pass-an-object-between-clips-on-iphone",
+    "file": "src/content/how-to/pass-an-object-between-clips-on-iphone.md",
+    "parent": "/ideas/transition-ideas",
+    "related": "/how-to/cut-on-action-video-on-iphone",
+    "job": "Let the object leave the right edge of one clip and enter the left edge of the next at the same height. Keep it moving right through the cut.",
+    "example": "Pass the blue sketchbook from the painter to the printmaker. Use the takes where the bookmark stays at the top. Cut out the empty frames between rooms. Keep the receiving hand and the thump on the desk.",
+    "faq": [
+      "How do I stop the book from looking like it came back?",
+      "Should both hands be visible at the cut?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/outfit-change-transition-on-iphone",
+    "file": "src/content/how-to/outfit-change-transition-on-iphone.md",
+    "parent": "/ideas/transition-ideas",
+    "related": "/how-to/make-before-after-video-on-iphone",
+    "job": "Use a fixed camera, mark where you stand and repeat one small movement in both outfits. Cut halfway through that movement while your body lines up.",
+    "example": "Change from denim to the long coat on one downward sleeve tug. Use the two takes with the doorframe in the same place. Keep my feet visible. Leave the turn at the end so we see the back of the coat.",
+    "faq": [
+      "Can I change into a sleeveless outfit?",
+      "Do I have to change on a beat?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/wall-wipe-transition-on-iphone",
+    "file": "src/content/how-to/wall-wipe-transition-on-iphone.md",
+    "parent": "/ideas/transition-ideas",
+    "related": "/how-to/make-match-cut-on-iphone",
+    "job": "Move the camera past an edge close enough to hide the entire view. Start your next shot behind a similar surface, keep walking the same way and join the covered frames.",
+    "example": "Leave the kitchen through the cream wall and reveal the desk at the studio. Join the two moving wall shots where the frame is full. Trim the part where I stopped moving. Keep the studio sound as the desk appears.",
+    "faq": [
+      "Can I do this with a still camera?",
+      "Is this a mask wipe?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/jump-transition-on-iphone",
+    "file": "src/content/how-to/jump-transition-on-iphone.md",
+    "parent": "/ideas/transition-ideas",
+    "related": "/how-to/sync-an-action-to-a-beat-on-iphone",
+    "job": "Keep the takeoff from the first recording and the landing from the second. Cut near the top of the jump, where the change in height is smallest.",
+    "example": "Use the takeoff in the empty rehearsal room and the landing in costume. Drop the second bend and takeoff. Keep one short moment at the top and the real sound of the landing. Hold for the next pose.",
+    "faq": [
+      "Which part should hit the music?",
+      "How do I keep the feet from sliding sideways?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/caption-numbers-and-measurements-on-iphone",
+    "file": "src/content/how-to/caption-numbers-and-measurements-on-iphone.md",
+    "parent": "/how-to/correct-caption-names-on-iphone",
+    "related": "/how-to/shorten-caption-lines-on-iphone",
+    "job": "Listen to the number and the unit together. Edit the caption to match the recording, then check that the whole measurement is readable before the next one appears.",
+    "example": "Review the caption when I lay the ruler across the print. I say fifteen by twenty inches. Show “15 by 20 inches” together if that matches the audio. Leave the price and the next measurement alone.",
+    "faq": [
+      "Should I change a number I said wrong?",
+      "Should I spell out every number?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/keep-captions-in-sync-across-a-cut-on-iphone",
+    "file": "src/content/how-to/keep-captions-in-sync-across-a-cut-on-iphone.md",
+    "parent": "/answers/why-are-my-captions-out-of-sync",
+    "related": "/how-to/make-an-l-cut-on-iphone",
+    "job": "Follow the voice through the cut. If the picture changes while the person is still speaking, let the caption finish with the sentence. Check one phrase before and one after the change.",
+    "example": "My voice continues after the cut to the red latch. Keep “until you hear it click” with my voice through the close-up. Preserve the real click afterward and leave the next sentence where it is.",
+    "faq": [
+      "Should I split the caption at every cut?",
+      "Should I move every caption if this one is early?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/make-captions-readable-on-changing-backgrounds-on-iphone",
+    "file": "src/content/how-to/make-captions-readable-on-changing-backgrounds-on-iphone.md",
+    "parent": "/how-to/keep-captions-clear-of-subject-on-iphone",
+    "related": "/how-to/style-all-captions-on-iphone",
+    "job": "On iPhone, pause on the lightest and darkest parts of the shot while the same caption is visible. Try a style that separates the words from both backgrounds and play the move again.",
+    "example": "Keep the captions readable as I lift the white plate against my apron. Try a dark backing if available. Keep the ingredients visible and leave the words and timing alone. Check the last line as the plate goes down.",
+    "faq": [
+      "Will larger letters fix the problem?",
+      "Should the caption follow the plate?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/how-to/caption-a-screen-recording-on-iphone",
+    "file": "src/content/how-to/caption-a-screen-recording-on-iphone.md",
+    "parent": "/how-to/edit-screen-recording-demo-on-iphone",
+    "related": "/how-to/caption-only-voiceover-on-iphone",
+    "job": "If your voice is in the screen recording, choose Video only under Generate from. For a separate narration you added as a voiceover, choose Voiceover. Review the first instruction before styling the rest.",
+    "example": "Caption the instructions I recorded over the screen demo. Keep “tap Duplicate” above the bottom menu. Let the new copy appear before we cut away. Don’t turn the words in my document into extra captions.",
+    "faq": [
+      "Does Video only separate two voices in the same clip?",
+      "Will generating captions label silent taps?"
+    ],
+    "kind": "how-to"
+  },
+  {
+    "url": "/templates/study-with-me-real-time",
+    "file": "src/content/templates/study-with-me-real-time.md",
+    "parent": "/ideas/study-video-ideas",
+    "related": "/how-to/trim-video-on-iphone",
+    "job": "Use one continuous recording for the part someone will study along with. Put your intro before that stretch and show how far you got afterward.",
+    "example": "Put the hand study title over my blank page for six seconds. Leave all five minutes of drawing intact at original speed, including the time I spend looking at my thumb. Show the unfinished wrist at the end. Keep the pencil sounds.",
+    "faq": [
+      "Can I speed up the quiet part?",
+      "Can I use a recording that starts partway through?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/study-vlog-exam-countdown",
+    "file": "src/content/templates/study-vlog-exam-countdown.md",
+    "parent": "/ideas/study-video-ideas",
+    "related": "/how-to/edit-multi-day-video-diary-on-iphone",
+    "job": "Build your exam vlog around one thing you’re trying to get right. Cut from the first attempt to a specific change the next day, then show what happened when you tried it again.",
+    "example": "Use my three map recordings in order. Start on the blank label. Cut to my finger tracing the river and then the sketch from memory. Hold the final fork long enough to compare. Keep the exam paper and scores out.",
+    "faq": [
+      "Do I have to include a grade?",
+      "What can I use instead of the actual test?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/group-study-vlog",
+    "file": "src/content/templates/group-study-vlog.md",
+    "parent": "/ideas/study-video-ideas",
+    "related": "/how-to/caption-two-speakers-on-iphone",
+    "job": "Keep one exchange in your group study vlog. Let a classmate ask the question that changed your explanation and stay on the drawing while the answer becomes clear.",
+    "example": "Open on my paper bus route. Keep the approved question about direction and the shot where I draw two arrows. Caption the exchange away from the stops. Finish on my finger tracing the route. Exclude the other tables.",
+    "faq": [
+      "How do I show a group session without faces?",
+      "Can I cut a long answer short?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/silent-morning-vlog",
+    "file": "src/content/templates/silent-morning-vlog.md",
+    "parent": "/formats/silent-vlog",
+    "related": "/how-to/keep-natural-sound-in-video-on-iphone",
+    "job": "Choose three sounds that take you from waking up to leaving home. Keep the end of each action and let one quiet shot sit between the louder ones.",
+    "example": "Open on my alarm stopping. Keep the whole pour and the last drop. Use tying my shoes as a quiet beat before the door shuts. Leave out music and narration. Keep just the early train title.",
+    "faq": [
+      "Can a silent vlog have sound?",
+      "How do I leave a private conversation out of the kettle shot?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/rainy-day-silent-vlog",
+    "file": "src/content/templates/rainy-day-silent-vlog.md",
+    "parent": "/formats/silent-vlog",
+    "related": "/how-to/make-match-cut-on-iphone",
+    "job": "Return to the same window three times. Pick one thing outside that visibly changes, then show what you did inside while you waited.",
+    "example": "Use the balcony chair as the subject in both window clips. Keep the first raindrops and the book opening at the kitchen table. End with the drawing beside the wet chair through the glass. Leave the scene without narration.",
+    "faq": [
+      "How do I show rain that barely shows up on camera?",
+      "Do I need to wait for it to stop raining?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/no-talking-night-routine",
+    "file": "src/content/templates/no-talking-night-routine.md",
+    "parent": "/formats/silent-vlog",
+    "related": "/how-to/fade-video-to-black-on-iphone",
+    "job": "Start with the last thing you need to finish tonight. Show it getting done and use one change in the room, like a lamp turning off, to end the vlog.",
+    "example": "Start with the last unwrapped corner. Keep the sound of tape before we see the cat. Show the finished parcel with the others before I turn the lamp off. Cut after the switch clicks, before the room brightens again.",
+    "faq": [
+      "Can I use this without a light switch shot?",
+      "How do I keep a dark scene easy to follow?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/errand-vlog-with-a-detour",
+    "file": "src/content/templates/errand-vlog-with-a-detour.md",
+    "parent": "/how-to/edit-vlog-on-iphone",
+    "related": "/how-to/structure-a-storytelling-video",
+    "job": "Start the errand vlog with what you need. Show the moment you had to change plans, then let us see what you brought home and whether it worked.",
+    "example": "Open on the string against my print and keep the shot where it hangs over the edge of the frame. Show the rails at the second shop. End on the print on my wall. Use just one train shot if the change of place is confusing.",
+    "faq": [
+      "Can I make the vlog if I came home empty-handed?",
+      "Does the vlog need footage inside the store?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/moving-day-two-rooms",
+    "file": "src/content/templates/moving-day-two-rooms.md",
+    "parent": "/how-to/edit-vlog-on-iphone",
+    "related": "/how-to/edit-continuity-errors-on-iphone",
+    "job": "Use one object to connect the two rooms. Film it in its old spot, packed away and finally in use in the new place. Let the empty space show what changed.",
+    "example": "Follow the yellow lamp from the old desk to the new room. Keep the corner empty for a moment. Cut straight from there to the shade going back on. Finish with the wider shot when I switch it on. Skip the address labels.",
+    "faq": [
+      "Can I cut from morning to night without travel footage?",
+      "Can I do this with only the unpacking footage?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/studio-workday-vlog",
+    "file": "src/content/templates/studio-workday-vlog.md",
+    "parent": "/how-to/edit-vlog-on-iphone",
+    "related": "/how-to/edit-art-process-video-on-iphone",
+    "job": "Choose one decision you can show from your workday. Film a sample you own, the problem you spotted and the adjustment you made. End with both versions in view.",
+    "example": "Use my two practice prints and the drawing of the cat. Start with the missing whiskers. Keep the close shot of the heavier line, then hold both samples under the same light. Use only the clips of my example.",
+    "faq": [
+      "Can I film this without showing the finished job?",
+      "Should I include a screen recording of the client feedback?"
+    ],
+    "kind": "templates"
+  },
+  {
+    "url": "/templates/vlog-reference-with-a-spoken-ending",
+    "file": "src/content/templates/vlog-reference-with-a-spoken-ending.md",
+    "parent": "/how-to/edit-vlog-on-iphone",
+    "related": "/how-to/match-a-reference-reel-to-a-different-song-on-iphone",
+    "job": "Borrow the pace of the opening from your reference. Count how long your own last line takes and give it that much room before you decide how many quick shots fit.",
+    "example": "Use the reference only for the rhythm of the first two shots. Use my clips and the track I supplied. Lower the track before my sister starts speaking. Keep her whole sentence and the turn to the six chairs. Don’t show the chairs early.",
+    "faq": [
+      "Can the edit run longer than the example?",
+      "Can I lower music that’s already mixed with the voice?"
+    ],
+    "kind": "templates"
+  }
+]

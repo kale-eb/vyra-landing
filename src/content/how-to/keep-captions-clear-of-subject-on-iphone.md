@@ -1,7 +1,7 @@
 ---
 title: "How to keep video captions clear of your subject on iPhone"
 description: "To keep captions clear of your subject in Vyra on iPhone, find where the important action happens, place the words outside that area and review every shot."
-updated: '2026-11-15'
+updated: '2026-12-18'
 category: how-to
 platform: iphone
 level: beginner
@@ -50,6 +50,10 @@ New mobile accounts currently get 100 free credits. Free exports are 720p with a
 
 The related reel is an existing creator example, not a screen recording or a test of this exact workflow.
 
+## Check what moves behind the words
+
+Some captions clear the subject and still disappear halfway through a shot. Check the frame where a pale object crosses the words. Try [Style or Move](/docs/iphone#captions) on that line and [compare the lightest and darkest frames](/how-to/make-captions-readable-on-changing-backgrounds-on-iphone).
+
 ## FAQ
 
 **Does applying a style check every shot for me?**
@@ -61,7 +65,12 @@ Use the part of the frame that leaves the important subject visible. Bottom plac
 **Can I fix placement after generating captions?**
 The native release notes describe moving a caption and applying its position or style to the track.
 
+**Where should captions go if someone walks across the frame?**
+Play the whole walk. Pick a strip that stays clear from beginning to end. If the background changes there, check that you can still read the letters as the person passes.
+
 ## Sources
+
+Checked December 18, 2026. The [iPhone caption reference](/docs/iphone#captions) covers choosing the audio source and editing, splitting, styling or moving a caption. The moving plate in the linked example is a way to check the result.
 
 The [official App Store listing and version history](https://apps.apple.com/us/app/vyra-ai-video-editor/id6808889012) support the native controls named above. [Caleb’s mobile release post](https://www.usevyra.com/blog/vyra-mobile) explains the app’s chat and reference workflows. Checked November 15, 2026. The example brief and review method are practical suggestions for your own material, not reported product-test results.
 
